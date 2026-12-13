@@ -1,0 +1,1553 @@
+{
+ "segment": "s07-search-mode",
+ "window": [
+  27.7,
+  31.0
+ ],
+ "shots": [
+  {
+   "t0": 27.7,
+   "t1": 27.8,
+   "description": "Tail of previous dark teal itinerary segment; hard cut out at 27.800 (measured)."
+  },
+  {
+   "t0": 27.8,
+   "t1": 28.217,
+   "description": "A: light search homepage; logo/bar 2:1 parallax lift, arrow->hand at 27.883, hover glow grows, chrome dims from 28.133."
+  },
+  {
+   "t0": 28.217,
+   "t1": 28.783,
+   "description": "B: macro push 1.77x->3.0x on the mode pill, roll -1.29deg->0, conic glow arc rotates ~90deg CCW."
+  },
+  {
+   "t0": 28.783,
+   "t1": 29.283,
+   "description": "C: light phone 'Hi Jordan'; input card slides up 198px, phone dolly-out 0.87, greeting reveal, comet sweeps top edge clockwise."
+  },
+  {
+   "t0": 29.283,
+   "t1": 29.75,
+   "description": "D: soft input card build; comet sweeps 1.13 laps clockwise, fill white->#ECF0F3, controls pop in, caret appears."
+  },
+  {
+   "t0": 29.75,
+   "t1": 30.9,
+   "description": "E: voice state (state change, same shot); +->stop, mic fades, dotted track + gradient bars scroll left; push 1.08 then pull 0.85; rim fades."
+  },
+  {
+   "t0": 30.8,
+   "t1": 30.95,
+   "description": "Exit: rotateY ~9deg, shrink to ~0.49, blur, crossfade into next segment's tilted aurora photo card."
+  }
+ ],
+ "elements": [
+  {
+   "id": "E01",
+   "name": "page-canvas-light",
+   "kind": "background",
+   "t0": 27.8,
+   "t1": 30.95,
+   "geometry": {
+    "size": "1920x1080"
+   },
+   "colors": [
+    "#FFFFFF (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "none; no texture/noise (measured)"
+   ],
+   "motion": [],
+   "recipe": "background:#fff",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E02",
+   "name": "homepage-header",
+   "kind": "navigation",
+   "t0": 27.8,
+   "t1": 28.217,
+   "geometry": {
+    "about_bbox": [
+     24,
+     40,
+     82,
+     56
+    ],
+    "store_bbox": [
+     123,
+     41,
+     171,
+     56
+    ],
+    "gmail_bbox": [
+     1497,
+     40,
+     1550,
+     56
+    ],
+    "images_bbox": [
+     1591,
+     42,
+     1659,
+     61
+    ],
+    "flask_icon": [
+     1702,
+     36,
+     1730,
+     62
+    ],
+    "apps_grid": [
+     1779,
+     37,
+     1802,
+     61
+    ],
+    "apps_dot_d_px": "7 (measured)",
+    "apps_pitch_px": "9.5 (measured)",
+    "avatar": [
+     1846,
+     24,
+     1895,
+     74
+    ],
+    "avatar_d_px": "50 (measured)",
+    "tag": "(measured)"
+   },
+   "colors": [
+    "#333333 text core (measured)",
+    "#454545 icon ink (measured)"
+   ],
+   "typography": [
+    {
+     "copy": "About",
+     "face": "Google Sans Text",
+     "weight": 400,
+     "size_px": "23 (estimated)",
+     "cap_px": "16-17 (measured)"
+    },
+    {
+     "copy": "Store"
+    },
+    {
+     "copy": "Gmail"
+    },
+    {
+     "copy": "Images"
+    }
+   ],
+   "effects": [],
+   "motion": [
+    {
+     "property": "opacity",
+     "t0": 28.133,
+     "t1": "28.217+ (cut)",
+     "from": 1,
+     "to": "~0.4 at cut (measured)",
+     "easing": "linear (estimated)"
+    }
+   ],
+   "recipe": "flex row, padding 0 24px, height 100px, font 400 23px Google Sans Text, color #1f1f1f; avatar 50px circle; transition opacity 250ms linear on mode-pill hover",
+   "trademark": true,
+   "neutral_variant": "Generic links (Docs, Pricing), beaker icon, 3x3 grid, initials avatar"
+  },
+  {
+   "id": "E03",
+   "name": "wordmark",
+   "kind": "brand-mark",
+   "t0": 27.8,
+   "t1": 28.217,
+   "geometry": {
+    "bbox_27.800": [
+     709,
+     385,
+     1206,
+     535
+    ],
+    "bbox_28.200": [
+     709,
+     359,
+     1206,
+     508
+    ],
+    "size": "498x151 (measured)"
+   },
+   "colors": [
+    "#4888E8 blue (measured)",
+    "#D84B55 red (measured)",
+    "#EEC62B yellow (measured)",
+    "#0DC95B green (measured)"
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "translateY",
+     "from": 0,
+     "to": "-27px (measured)",
+     "duration_ms": 400,
+     "easing": "cubic-bezier(0.10,1.00,1.00,1.00) (measured fit)"
+    }
+   ],
+   "recipe": "DO NOT reproduce. Neutral wordmark in geometric sans 500 weight with per-letter tints.",
+   "trademark": true,
+   "neutral_variant": "Single word (e.g. 'energy') in geometric sans, letters tinted #4C8DF6/#F06A6A/#F4C23C/#34C77B or a 4-stop gradient fill"
+  },
+  {
+   "id": "E04",
+   "name": "search-bar",
+   "kind": "input",
+   "t0": 27.8,
+   "t1": 28.783,
+   "geometry": {
+    "bbox_27.800": [
+     327,
+     620,
+     1592,
+     717
+    ],
+    "size": "1265x97 (measured)",
+    "radius": "48.5 full pill (measured)",
+    "bbox_28.200": [
+     327,
+     567,
+     1592,
+     664
+    ],
+    "plus_glyph": [
+     361,
+     658,
+     386,
+     683
+    ],
+    "plus_stroke_px": "4 (measured)",
+    "caret": [
+     415,
+     647,
+     418,
+     690
+    ],
+    "caret_size": "3.5x44 (measured)",
+    "left_padding_px": "34 (measured)"
+   },
+   "colors": [
+    "#FFFFFF fill (measured)",
+    "#EBEBEB hairline (measured)",
+    "#2E2E2E plus ink (measured)",
+    "#4B78B7 caret (blended; intent ~#1A73E8) (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "drop shadow offset ~2px, visible spread ~18px (measured) -> box-shadow:0 3px 14px rgba(32,33,36,.10) (estimated)"
+   ],
+   "motion": [
+    {
+     "property": "translateY",
+     "from": 0,
+     "to": "-53px (measured)",
+     "duration_ms": 400,
+     "easing": "cubic-bezier(0.10,1.00,1.00,1.00) (measured fit, rmse .009)",
+     "note": "2:1 parallax vs wordmark"
+    }
+   ],
+   "recipe": "width:1265px;height:97px;border-radius:999px;background:#fff;border:1px solid #ebebeb;box-shadow:0 3px 14px rgba(32,33,36,.10);display:flex;align-items:center;padding:0 12px 0 34px;gap:30px",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E05",
+   "name": "mode-pill-button",
+   "kind": "button",
+   "t0": 27.8,
+   "t1": 28.783,
+   "geometry": {
+    "bbox_27.800": [
+     1398,
+     634,
+     1580,
+     702
+    ],
+    "size": "182x68 (measured)",
+    "radius": "34 full (measured)",
+    "inset_in_bar": "14 top/bottom, 12 right (measured)",
+    "icon_bbox": [
+     1424,
+     653,
+     1451,
+     680
+    ],
+    "icon_px": "28 (measured)",
+    "icon_stroke_px": "3.5 (measured)",
+    "label_bbox": [
+     1459,
+     660,
+     1554,
+     678
+    ],
+    "bbox_shotB_28.767": [
+     690,
+     440,
+     1237,
+     646
+    ]
+   },
+   "colors": [
+    "#FFFFFF fill (measured)",
+    "#E9E9E9 border top-left fading to #FBFBFB bottom-right (measured)",
+    "#1B1B1B label (measured)",
+    "#141414 icon (measured)"
+   ],
+   "typography": [
+    {
+     "copy": "AI Mode",
+     "face": "Google Sans",
+     "weight": "500 (stem/cap .157 measured)",
+     "size_px": "25 (estimated)",
+     "cap_px": "18 (measured)"
+    }
+   ],
+   "effects": [
+    "outer soft shadow 0 2px 10px rgba(0,0,0,.06) (estimated)"
+   ],
+   "motion": [],
+   "recipe": "height:68px;padding:0 26px 0 26px;border-radius:999px;background:#fff;border:1px solid;border-image or gradient border #e9e9e9->transparent;gap:8px;font:500 25px Google Sans",
+   "trademark": true,
+   "neutral_variant": "Label 'Ask' or 'Deep mode', generic magnifier + separate 4-point star icon"
+  },
+  {
+   "id": "E06",
+   "name": "pointer-cursor",
+   "kind": "cursor",
+   "t0": 27.8,
+   "t1": 28.783,
+   "geometry": {
+    "arrow_tip_27.800": [
+     1447,
+     717
+    ],
+    "hand_tip_28.200": [
+     1451,
+     635
+    ],
+    "hand_size_shotB": "78x105 at 3x (measured)"
+   },
+   "colors": [
+    "#000 fill, #fff outline (arrow); white fill black outline (hand) (measured)"
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "sprite swap arrow->hand",
+     "t": 27.883,
+     "global_frame": 1673,
+     "duration_ms": 0,
+     "note": "swap when tip crosses pill bottom edge (measured)"
+    },
+    {
+     "property": "translate",
+     "from": [
+      1447,
+      717
+     ],
+     "to": [
+      1451,
+      635
+     ],
+     "duration_ms": 400
+    }
+   ],
+   "recipe": "cursor:pointer; for demos an SVG sprite with 1-frame swap",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E07",
+   "name": "edge-glow-conic (pill hover)",
+   "kind": "glow",
+   "t0": 27.9,
+   "t1": 28.783,
+   "geometry": {
+    "core_fwhm_1x_px": "~5 (measured)",
+    "outer_50pct_1x_px": "+4 (measured)",
+    "outer_10pct_1x_px": "+22 (measured)",
+    "inner_bleed_1x_px": "~3 (measured)",
+    "arc_coverage": "70-80% of perimeter, top-left quadrant clear (measured)"
+   },
+   "colors": [
+    "#97E8B6 green peak (blended) (measured)",
+    "#F5EDA9 yellow (measured)",
+    "#FAE0B0 orange (measured)",
+    "#F7C2C5 red (measured)",
+    "#86D2CD cyan (measured)",
+    "#93C5E9 blue (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "clockwise order blue->violet->red->orange->yellow->green->cyan (measured)",
+    "blurred ring behind opaque pill, blur ~6px at 1x (estimated)",
+    "faint bloom 100px+ below at 3x (measured)"
+   ],
+   "motion": [
+    {
+     "property": "opacity/intensity",
+     "t0": 27.9,
+     "t1": 28.3,
+     "note": "chroma 7->59 (measured)"
+    },
+    {
+     "property": "conic rotation",
+     "from": "red at 95deg (bottom)",
+     "to": "red at 5deg (right)",
+     "delta": "-90deg CCW (measured)",
+     "duration_ms": 570,
+     "easing": "cubic-bezier(0.20,1.00,0.50,0.90) (estimated)"
+    }
+   ],
+   "recipe": "::before inset:-3px; conic-gradient(from var(--a), #4C8DF6 0, #9B72F2 40deg, #F06A6A 80deg, #F7A23B 115deg, #F4D23C 140deg, #34C77B 185deg, #3BC3C3 230deg, transparent 260deg 360deg); filter:blur(6px); z-index:-1 behind opaque white pill; animate @property --a 290deg->200deg over 600ms cubic-bezier(.2,1,.5,.9)",
+   "trademark": false,
+   "neutral_variant": "same technique, neutral source stops"
+  },
+  {
+   "id": "E08",
+   "name": "camera-push-tilt",
+   "kind": "camera",
+   "t0": 28.217,
+   "t1": 28.783,
+   "geometry": {
+    "scale_from": "1.77x (measured)",
+    "scale_to": "3.00x (measured)",
+    "roll_from_deg": "-1.29 (measured)",
+    "roll_to_deg": "0 by 28.583 (measured)",
+    "center": [
+     962,
+     543
+    ]
+   },
+   "colors": [],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "scale",
+     "duration_ms": 550,
+     "easing": "cubic-bezier(0.20,1.00,0.50,0.90) (measured fit, rmse .006)"
+    },
+    {
+     "property": "rotate",
+     "duration_ms": 370,
+     "easing": "ease-out (estimated)"
+    }
+   ],
+   "recipe": "stage transform-origin at pill centre; keyframes scale(1.77) rotate(-1.3deg) -> scale(3) rotate(0), 550ms cubic-bezier(.2,1,.5,.9)",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E09",
+   "name": "logo-bar-lift-parallax",
+   "kind": "motion",
+   "t0": 27.8,
+   "t1": 28.2,
+   "geometry": {
+    "bar_dy": "-53 (measured)",
+    "logo_dy": "-27 (measured)",
+    "ratio": "2:1 (measured)"
+   },
+   "colors": [],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "translateY",
+     "duration_ms": 400,
+     "easing": "cubic-bezier(0.10,1.00,1.00,1.00)",
+     "samples": [
+      0,
+      0.23,
+      0.36,
+      0.45,
+      0.53,
+      0.58,
+      0.64,
+      0.7,
+      0.74,
+      0.75,
+      0.79,
+      0.83,
+      1.0
+     ]
+    }
+   ],
+   "recipe": "bar translateY(-53px), logo translateY(-27px), 400ms expo-out, simultaneous",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E10",
+   "name": "homepage-footer",
+   "kind": "footer",
+   "t0": 27.8,
+   "t1": 28.217,
+   "geometry": {
+    "band_y": [
+     1006,
+     1080
+    ],
+    "height_px": "74 (measured)",
+    "items_x": {
+     "Advertising": [
+      24,
+      132
+     ],
+     "Business": [
+      174,
+      258
+     ],
+     "How Search works": [
+      300,
+      478
+     ],
+     "leaf": [
+      698,
+      725
+     ],
+     "Applying...": [
+      744,
+      1226
+     ],
+     "Privacy": [
+      1611,
+      1679
+     ],
+     "Terms": [
+      1719,
+      1777
+     ],
+     "Settings": [
+      1817,
+      1894
+     ]
+    }
+   },
+   "colors": [
+    "#F2F6F7 band (measured)",
+    "#323637 text (measured)",
+    "#26863E leaf (measured)"
+   ],
+   "typography": [
+    {
+     "copy": "Advertising | Business | How Search works",
+     "size_px": "23 (estimated)",
+     "cap_px": "16 (measured)",
+     "weight": 400
+    },
+    {
+     "copy": "Applying AI towards science and the environment"
+    },
+    {
+     "copy": "Privacy | Terms | Settings"
+    }
+   ],
+   "effects": [
+    "hard top edge, no shadow (measured)"
+   ],
+   "motion": [
+    {
+     "property": "opacity",
+     "t0": 28.133,
+     "note": "fades with header (measured)"
+    }
+   ],
+   "recipe": "position:fixed;bottom:0;height:74px;background:#f2f6f7;display:flex;justify-content:space-between;padding:0 24px;font:400 23px Google Sans Text;color:#323637",
+   "trademark": true,
+   "neutral_variant": "Neutral links + centre sentence + sprout icon"
+  },
+  {
+   "id": "E11",
+   "name": "device-frame-light",
+   "kind": "device-frame",
+   "t0": 28.783,
+   "t1": 29.283,
+   "geometry": {
+    "width_px": "1030->895 (measured)",
+    "bezel_px": "~26 (measured)",
+    "outer_radius_px": "104 at 895w (measured)",
+    "radius_pct_of_width": "11.6 (measured)",
+    "inner_radius_px": "78 (estimated)",
+    "top_fade": "alpha 0 at y20 -> 1 at y300 (measured)"
+   },
+   "colors": [
+    "#EFF3F6 bezel (measured)",
+    "#FFFFFF screen (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "vertical mask fade to white at top (measured)"
+   ],
+   "motion": [
+    {
+     "property": "scale",
+     "from": 1.0,
+     "to": 0.87,
+     "duration_ms": 480,
+     "easing": "cubic-bezier(0.20,1.00,0.90,0.90) (measured fit)"
+    }
+   ],
+   "recipe": "border:26px solid #eff3f6;border-radius:104px;background:#fff;mask:linear-gradient(to bottom,transparent 2%,#000 28%)",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E12",
+   "name": "greeting-gradient-text",
+   "kind": "typography",
+   "t0": 28.8,
+   "t1": 29.283,
+   "geometry": {
+    "bbox_29.267": [
+     830,
+     378,
+     1088,
+     424
+    ],
+    "cap_px": "45 (measured)"
+   },
+   "colors": [
+    "#090909 'Hi' (measured)",
+    "#5B89E4 J (measured)",
+    "#668ADE o (measured)",
+    "#5787E2 d (measured)",
+    "#678ADF n (measured)",
+    "#7184CD alt periwinkle mid-shot (measured)"
+   ],
+   "typography": [
+    {
+     "copy": "Hi Jordan",
+     "face": "Google Sans",
+     "weight": "500 (stem/cap .162 measured)",
+     "size_px": "63 (estimated)"
+    }
+   ],
+   "effects": [
+    "gradient text fill blue<->periwinkle drifting (estimated)"
+   ],
+   "motion": [
+    {
+     "property": "opacity",
+     "t0": 28.8,
+     "t1": 28.85,
+     "duration_ms": 80
+    },
+    {
+     "property": "gradient reveal from black",
+     "t0": 28.85,
+     "t1": 28.95,
+     "duration_ms": 100,
+     "samples": [
+      "#29293C",
+      "#4C466E",
+      "#6F6AA4",
+      "#5B87DE"
+     ]
+    }
+   ],
+   "recipe": ".name{background:linear-gradient(90deg,#4F86E8,#7A86D8 45%,#4F86E8 90%);background-size:200% 100%;-webkit-background-clip:text;color:transparent;animation:shimmer 2.4s linear infinite}",
+   "trademark": false,
+   "neutral_variant": "Any greeting + first name"
+  },
+  {
+   "id": "E13",
+   "name": "prompt-card-light (phone)",
+   "kind": "card/input",
+   "t0": 28.783,
+   "t1": 29.283,
+   "geometry": {
+    "bbox_29.267": [
+     566,
+     675,
+     1357,
+     898
+    ],
+    "size": "791x223 (measured)",
+    "radius_px": "58-60 (measured)",
+    "placeholder_bbox": [
+     619,
+     724,
+     805,
+     755
+    ],
+    "plus_chip": [
+     593,
+     804,
+     686,
+     872
+    ],
+    "plus_chip_size": "94x68 (measured)",
+    "mic": [
+     1193,
+     817,
+     1221,
+     855
+    ],
+    "lens_icon": [
+     1272,
+     817,
+     1311,
+     855
+    ],
+    "padding_left_px": "53 (measured)"
+   },
+   "colors": [
+    "#FFFFFF fill (measured)",
+    "#828388 placeholder (measured)",
+    "#F6F8F8 chip (measured)",
+    "#090909 icons (measured)"
+   ],
+   "typography": [
+    {
+     "copy": "Ask anything",
+     "face": "Google Sans Text",
+     "weight": 400,
+     "size_px": "33 (estimated)",
+     "cap_px": "24 (measured)"
+    }
+   ],
+   "effects": [
+    "faint outer shadow ~25px spread -> 0 6px 24px rgba(30,40,60,.06) (estimated)"
+   ],
+   "motion": [
+    {
+     "property": "translateY",
+     "from": "+198px",
+     "to": 0,
+     "duration_ms": 133,
+     "easing": "cubic-bezier(0.30,1.00,0.80,1.00) (measured fit, rmse .006)"
+    }
+   ],
+   "recipe": "width:791px;height:223px;border-radius:59px;background:#fff;box-shadow:0 6px 24px rgba(30,40,60,.06);padding:49px 53px 26px",
+   "trademark": true,
+   "neutral_variant": "Replace Lens icon with a generic scan/camera glyph"
+  },
+  {
+   "id": "E14",
+   "name": "comet-edge-glow (phone card)",
+   "kind": "glow",
+   "t0": 28.817,
+   "t1": 29.283,
+   "geometry": {
+    "outer_50pct_px": "12 (measured)",
+    "outer_10pct_px": "50 (measured)",
+    "inner": "none, card stays white (measured)"
+   },
+   "colors": [
+    "#EFB6A7 red (measured)",
+    "#E9BE94 orange (measured)",
+    "#E5DA99 yellow (measured)",
+    "#93E0AF green (measured)",
+    "#B5D2F1 blue (measured)",
+    "#DFC0D3 pink at top edge (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "clockwise travel, head green/yellow, tail blue (measured)"
+   ],
+   "motion": [
+    {
+     "property": "arc head",
+     "t0": 28.85,
+     "t1": 29.08,
+     "duration_ms": 230,
+     "path": "top edge left->top-right corner",
+     "easing": "ease-out (expo family) (estimated)"
+    },
+    {
+     "property": "tail retract",
+     "t0": 29.0,
+     "t1": 29.25,
+     "duration_ms": 170
+    }
+   ],
+   "recipe": "same as E16 with shorter path: --head 270deg->40deg(+360), --len 0->160deg->10deg",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E15",
+   "name": "soft-input-card",
+   "kind": "card/input",
+   "t0": 29.283,
+   "t1": 30.95,
+   "geometry": {
+    "bbox_29.683": [
+     406,
+     379,
+     1514,
+     690
+    ],
+    "size": "1108x311 (measured)",
+    "radius_px": "83 (measured)",
+    "radius_ratio_h": "0.267 (measured)",
+    "pad_left_px": "36 (measured)",
+    "pad_right_px": "35 (measured)",
+    "pad_bottom_px": "33 (measured)",
+    "entry_scale": "~1.1->1.0 in 130ms (measured)"
+   },
+   "colors": [
+    "#FEFEFE start fill (measured)",
+    "#F8F8FA (measured)",
+    "#F0F4F5 (measured)",
+    "#ECF0F3 settled fill (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "inset bottom/right shading during white phase (estimated)",
+    "drop shadow 0 8px 24px rgba(40,60,90,.06) (estimated)",
+    "left-to-right opacity ramp on entry (measured)"
+   ],
+   "motion": [
+    {
+     "property": "background-color",
+     "from": "#FEFEFE",
+     "to": "#ECF0F3",
+     "duration_ms": 330,
+     "easing": "cubic-bezier(0.20,1.00,0.90,1.00) (estimated)"
+    },
+    {
+     "property": "scale",
+     "from": 1.1,
+     "to": 1.0,
+     "duration_ms": 130
+    }
+   ],
+   "recipe": "width:1108px;height:311px;border-radius:83px;background:#ecf0f3;box-shadow:0 8px 24px rgba(40,60,90,.06);isolation:isolate; .is-new{background:#fefefe;box-shadow:inset 0 -10px 24px rgba(120,140,180,.10)}",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E16",
+   "name": "comet-edge-glow (soft card) signature",
+   "kind": "glow",
+   "t0": 29.283,
+   "t1": 30.45,
+   "geometry": {
+    "laps": "1.13 (measured)",
+    "head_speed_start_px_per_frame": "~180 (measured)",
+    "red_top_50pct_px": "17 (measured)",
+    "red_top_10pct_px": "60 (measured)",
+    "blue_tail_50pct_px": "30 (measured)",
+    "blue_tail_10pct_px": "85 (measured)",
+    "inner_bleed_px": "10-15 (measured)",
+    "rim_px": "2-3 (measured)",
+    "conic_positions": "right=green, bottom=blue/cyan, left=blue, top-left=violet/magenta, top=red, top-right=orange/yellow (measured)"
+   },
+   "colors": [
+    "#95BDF8 blue (measured)",
+    "#AD88F3 violet (measured)",
+    "#EBA4BE magenta (measured)",
+    "#ED8C8B red (measured)",
+    "#EBA266 orange (measured)",
+    "#F0E171 yellow (measured)",
+    "#6DD89C green (measured)",
+    "#69C4B9 cyan (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "fixed conic gradient revealed by moving arc mask (measured)",
+    "broad blurred halo + crisp rim layer (measured)",
+    "glow behind opaque fill (outward only) (measured)"
+   ],
+   "motion": [
+    {
+     "property": "arc head",
+     "t0": 29.283,
+     "t1": 30.0,
+     "duration_ms": 720,
+     "easing": "cubic-bezier(0.10,0.60,0.20,0.80) (measured fit, rmse .019)",
+     "samples_idx72": [
+      25,
+      50,
+      70,
+      74,
+      80,
+      89,
+      94,
+      96,
+      101,
+      103,
+      106
+     ]
+    },
+    {
+     "property": "tail retract",
+     "t0": 30.0,
+     "t1": 30.15,
+     "duration_ms": 150
+    },
+    {
+     "property": "rim fade",
+     "t0": 30.0,
+     "t1": 30.45,
+     "duration_ms": 450,
+     "easing": "linear (estimated)"
+    }
+   ],
+   "recipe": "@property --head/--len angles; ::before conic-gradient(#F06A6A 0,#F7A23B 35deg,#F4D23C 60deg,#34C77B 95deg,#3BC3C3 130deg,#4C8DF6 160deg 250deg,#9B72F2 300deg,#E46AA6 330deg,#F06A6A 360deg) masked by conic(from head-len, transparent, #000 .35len, #000 len, transparent), blur(18px); ::after same with 3px ring mask blur(2px); animate --head 120deg->530deg 720ms cubic-bezier(.1,.6,.2,.8), --len 30->200->20deg 870ms. SVG alternative: rect rx pathLength=100 with animated dasharray on blurred (stdDev 9) + sharp (3px) copies.",
+   "trademark": false,
+   "neutral_variant": "same technique with neutral source stops"
+  },
+  {
+   "id": "E17",
+   "name": "add-chip / stop-chip",
+   "kind": "button",
+   "t0": 29.5,
+   "t1": 30.95,
+   "geometry": {
+    "chip_bbox_29.683": [
+     442,
+     553,
+     579,
+     657
+    ],
+    "chip_size": "138x105 (measured)",
+    "plus_glyph_px": "40 (measured)",
+    "plus_stroke_px": "7 (measured)",
+    "stop_square_px": "40 base (43 at 1.08x) (measured)",
+    "stop_radius_px": "4-5 (estimated)"
+   },
+   "colors": [
+    "#DBDFE2 chip (measured)",
+    "#0A0E10 plus (measured)",
+    "#070808 stop (measured)"
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "glyph swap + -> stop",
+     "t": 29.75,
+     "global_frame": 1785,
+     "duration_ms": 0
+    }
+   ],
+   "recipe": "width:138px;height:104px;border-radius:52px;background:#dbdfe2;display:grid;place-items:center; stop: 40x40 r5 #070808",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E18",
+   "name": "mic-icon",
+   "kind": "icon",
+   "t0": 28.783,
+   "t1": 29.833,
+   "geometry": {
+    "bbox_29.683": [
+     1248,
+     576,
+     1289,
+     632
+    ],
+    "body_w_px": "18 (measured)"
+   },
+   "colors": [
+    "#0C0D0F (measured)"
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "opacity in",
+     "t0": 29.5,
+     "t1": 29.567,
+     "duration_ms": 80
+    },
+    {
+     "property": "opacity out",
+     "t0": 29.75,
+     "t1": 29.833,
+     "duration_ms": 90
+    }
+   ],
+   "recipe": "generic mic glyph 42x57",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E19",
+   "name": "send-button",
+   "kind": "button",
+   "t0": 29.5,
+   "t1": 30.93,
+   "geometry": {
+    "bbox_29.700": [
+     1346,
+     554,
+     1479,
+     655
+    ],
+    "size": "134x102 (measured)",
+    "radius": "51 full (measured)",
+    "arrow_bbox": [
+     1394,
+     582,
+     1434,
+     624
+    ],
+    "arrow_shaft_px": "6 (measured)"
+   },
+   "colors": [
+    "#347FF5 / #307DF7 fill (measured)",
+    "#FFFFFF arrow (measured)"
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "scale",
+     "from": 0.64,
+     "to": 1.0,
+     "duration_ms": 170,
+     "easing": "cubic-bezier(0.20,1.00,0.90,1.00) (measured fit)",
+     "width_samples": [
+      86,
+      109,
+      120,
+      128,
+      130,
+      134
+     ]
+    }
+   ],
+   "recipe": "width:134px;height:102px;border-radius:51px;background:#347ff5;color:#fff; pop scale(.64)->1 170ms",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E20",
+   "name": "text-caret (soft card)",
+   "kind": "input-detail",
+   "t0": 29.55,
+   "t1": 29.8,
+   "geometry": {
+    "bbox": [
+     459,
+     440,
+     463,
+     500
+    ],
+    "size": "4x61 (measured)"
+   },
+   "colors": [
+    "#5D99E2 (blended) (measured)"
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "opacity out",
+     "t0": 29.75,
+     "t1": 29.8
+    }
+   ],
+   "recipe": "4x61 rounded bar #1A73E8",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E21",
+   "name": "dotted-voice-track",
+   "kind": "data-viz/voice",
+   "t0": 29.733,
+   "t1": 30.93,
+   "geometry": {
+    "center_y": "534 (measured)",
+    "pitch_px": "29.7 at 1.08x (measured)",
+    "pitch_base_px": "27.5 (estimated)",
+    "dot_d_px": "12 core (measured)",
+    "end_fade_cells": "2-3 (measured)"
+   },
+   "colors": [
+    "#7285BD near dots (measured)",
+    "#C9CFE6 far dots (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "horizontal end fade mask (measured)"
+   ],
+   "motion": [
+    {
+     "property": "reveal from two seeds",
+     "t0": 29.733,
+     "t1": 29.833,
+     "duration_ms": 100
+    },
+    {
+     "property": "translateX scroll",
+     "speed": "~270 px/s (~4.5px/frame, ~9 cells/s) (measured)",
+     "easing": "linear"
+    }
+   ],
+   "recipe": "canvas row of dots, offset -= 270*dt, mask linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E22",
+   "name": "waveform-bars",
+   "kind": "data-viz/voice",
+   "t0": 29.833,
+   "t1": 30.93,
+   "geometry": {
+    "dash_size": "24x20 (measured)",
+    "bar_w_px": "28 (measured)",
+    "bar_h_px": "20-150 (burst 149, typical max ~100) (measured)",
+    "overlap_px": "~2 (measured)",
+    "heights_30.000": [
+     120,
+     82,
+     100,
+     85,
+     83
+    ]
+   },
+   "colors": [
+    "#4176E8 dash (measured)",
+    "#BA8AF2 bar top (measured)",
+    "#4A7DEE bar mid (measured)",
+    "#7E83E8 bar bottom (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "soft edge blur ~1.5px (estimated)",
+    "symmetric about centre line (measured)"
+   ],
+   "motion": [
+    {
+     "property": "height attack",
+     "duration_ms": 67,
+     "easing": "ease-out",
+     "samples_px": [
+      48,
+      83,
+      101,
+      107
+     ]
+    },
+    {
+     "property": "decay",
+     "duration_ms": "~400 (estimated)"
+    },
+    {
+     "property": "voiced region spread left",
+     "speed": "5-6 px/frame vs track 4-4.5 (measured)"
+    }
+   ],
+   "recipe": "cells: amp<.08 dot r6; amp<.2 dash 24x20 #4176E8; else roundRect w28 h=20+amp*130 r14 fill linearGradient(#BA8AF2,#4A7DEE 50%,#7E83E8); attack 67ms, release tau 400ms",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "E23",
+   "name": "voice-camera-and-exit",
+   "kind": "camera/transition",
+   "t0": 29.75,
+   "t1": 30.95,
+   "geometry": {
+    "push": "1.00->1.08 by 29.85 (measured)",
+    "pull": "1.06(30.0)->0.91(30.5)->0.85(30.8)->0.78(30.867)->0.49(30.9) (measured)",
+    "rotateY": "left h 267->277, right 264->255 => ~8-10deg (estimated)",
+    "blur_px": "8-12 (estimated)"
+   },
+   "colors": [],
+   "typography": [],
+   "effects": [
+    "crossfade ~3 frames into tilted aurora card (measured)"
+   ],
+   "motion": [
+    {
+     "property": "scale push",
+     "duration_ms": 120,
+     "easing": "ease-out"
+    },
+    {
+     "property": "scale pull",
+     "duration_ms": 850,
+     "easing": "linear then accelerating"
+    },
+    {
+     "property": "exit rotateY+scale+blur+opacity",
+     "duration_ms": 150,
+     "easing": "cubic-bezier(0.60,0.00,1.00,1.00) (estimated)"
+    }
+   ],
+   "recipe": "transform:perspective(1600px) rotateY(9deg) scale(.78); filter:blur(10px); opacity:0; 150ms cubic-bezier(.6,0,1,1); overlap next 50ms",
+   "trademark": false,
+   "neutral_variant": "same"
+  }
+ ],
+ "palette": [
+  {
+   "name": "canvas",
+   "hex": "#FFFFFF",
+   "role": "page background"
+  },
+  {
+   "name": "footer-band",
+   "hex": "#F2F6F7",
+   "role": "footer strip"
+  },
+  {
+   "name": "hairline",
+   "hex": "#EBEBEB",
+   "role": "search bar border"
+  },
+  {
+   "name": "pill-border",
+   "hex": "#E9E9E9",
+   "role": "mode pill border"
+  },
+  {
+   "name": "ink",
+   "hex": "#0B0B0B",
+   "role": "display text, icons"
+  },
+  {
+   "name": "ink-ui",
+   "hex": "#1F1F1F",
+   "role": "button label"
+  },
+  {
+   "name": "ink-chrome",
+   "hex": "#333333",
+   "role": "header/footer links"
+  },
+  {
+   "name": "ink-cool",
+   "hex": "#323637",
+   "role": "footer links"
+  },
+  {
+   "name": "placeholder",
+   "hex": "#828388",
+   "role": "input placeholder"
+  },
+  {
+   "name": "bezel",
+   "hex": "#EFF3F6",
+   "role": "light device frame"
+  },
+  {
+   "name": "chip-soft",
+   "hex": "#F6F8F8",
+   "role": "+ chip on white card"
+  },
+  {
+   "name": "card-tint",
+   "hex": "#ECF0F3",
+   "role": "soft input card fill"
+  },
+  {
+   "name": "chip-tint",
+   "hex": "#DBDFE2",
+   "role": "+/stop chip"
+  },
+  {
+   "name": "action-blue",
+   "hex": "#347FF5",
+   "role": "send button"
+  },
+  {
+   "name": "caret-blue",
+   "hex": "#5D99E2",
+   "role": "caret (blended)"
+  },
+  {
+   "name": "stop-black",
+   "hex": "#070808",
+   "role": "stop square"
+  },
+  {
+   "name": "name-blue",
+   "hex": "#5B89E4",
+   "role": "greeting gradient"
+  },
+  {
+   "name": "name-periwinkle",
+   "hex": "#7184CD",
+   "role": "greeting gradient alt"
+  },
+  {
+   "name": "glow-blue",
+   "hex": "#95BDF8",
+   "role": "blended glow (source ~#4C8DF6)"
+  },
+  {
+   "name": "glow-violet",
+   "hex": "#AD88F3",
+   "role": "blended glow (source ~#9B72F2)"
+  },
+  {
+   "name": "glow-magenta",
+   "hex": "#EBA4BE",
+   "role": "blended glow (source ~#E46AA6)"
+  },
+  {
+   "name": "glow-red",
+   "hex": "#ED8C8B",
+   "role": "blended glow (source ~#F06A6A)"
+  },
+  {
+   "name": "glow-orange",
+   "hex": "#EBA266",
+   "role": "blended glow (source ~#F7A23B)"
+  },
+  {
+   "name": "glow-yellow",
+   "hex": "#F0E171",
+   "role": "blended glow (source ~#F4D23C)"
+  },
+  {
+   "name": "glow-green",
+   "hex": "#6DD89C",
+   "role": "blended glow (source ~#34C77B)"
+  },
+  {
+   "name": "glow-cyan",
+   "hex": "#69C4B9",
+   "role": "blended glow (source ~#3BC3C3)"
+  },
+  {
+   "name": "wave-dot",
+   "hex": "#7285BD",
+   "role": "near dots"
+  },
+  {
+   "name": "wave-dash",
+   "hex": "#4176E8",
+   "role": "dash cells"
+  },
+  {
+   "name": "wave-top",
+   "hex": "#BA8AF2",
+   "role": "bar top"
+  },
+  {
+   "name": "wave-mid",
+   "hex": "#4A7DEE",
+   "role": "bar middle"
+  },
+  {
+   "name": "wave-bottom",
+   "hex": "#7E83E8",
+   "role": "bar bottom"
+  }
+ ],
+ "motion_tokens": [
+  {
+   "name": "lift-parallax",
+   "duration_ms": 400,
+   "easing": "cubic-bezier(0.10,1.00,1.00,1.00)",
+   "used_for": "logo/bar lift 2:1"
+  },
+  {
+   "name": "macro-push",
+   "duration_ms": 550,
+   "easing": "cubic-bezier(0.20,1.00,0.50,0.90)",
+   "used_for": "3x push + roll"
+  },
+  {
+   "name": "card-slide-up",
+   "duration_ms": 133,
+   "easing": "cubic-bezier(0.30,1.00,0.80,1.00)",
+   "used_for": "input card rise"
+  },
+  {
+   "name": "dolly-out",
+   "duration_ms": 480,
+   "easing": "cubic-bezier(0.20,1.00,0.90,0.90)",
+   "used_for": "phone scale 0.87"
+  },
+  {
+   "name": "pop-in",
+   "duration_ms": 170,
+   "easing": "cubic-bezier(0.20,1.00,0.90,1.00)",
+   "used_for": "send button"
+  },
+  {
+   "name": "glow-hover-in",
+   "duration_ms": 300,
+   "easing": "ease-out",
+   "used_for": "pill glow appear"
+  },
+  {
+   "name": "glow-spin",
+   "duration_ms": 570,
+   "easing": "cubic-bezier(0.20,1.00,0.50,0.90)",
+   "used_for": "pill glow -90deg"
+  },
+  {
+   "name": "comet-sweep",
+   "duration_ms": 720,
+   "easing": "cubic-bezier(0.10,0.60,0.20,0.80)",
+   "used_for": "soft card comet head"
+  },
+  {
+   "name": "comet-sweep-short",
+   "duration_ms": 230,
+   "easing": "ease-out",
+   "used_for": "phone card comet"
+  },
+  {
+   "name": "comet-retract",
+   "duration_ms": 160,
+   "easing": "ease-in-out",
+   "used_for": "tail catches head"
+  },
+  {
+   "name": "rim-fade",
+   "duration_ms": 450,
+   "easing": "linear",
+   "used_for": "thin rim fade"
+  },
+  {
+   "name": "fill-tint",
+   "duration_ms": 330,
+   "easing": "cubic-bezier(0.20,1.00,0.90,1.00)",
+   "used_for": "card fill tint"
+  },
+  {
+   "name": "text-reveal",
+   "duration_ms": 180,
+   "easing": "linear",
+   "used_for": "greeting opacity+gradient"
+  },
+  {
+   "name": "chrome-dim",
+   "duration_ms": 120,
+   "easing": "linear",
+   "used_for": "header/footer dim"
+  },
+  {
+   "name": "cursor-swap",
+   "duration_ms": 0,
+   "easing": "steps(1)",
+   "used_for": "arrow->hand"
+  },
+  {
+   "name": "state-swap",
+   "duration_ms": 0,
+   "easing": "steps(1)",
+   "used_for": "+ -> stop"
+  },
+  {
+   "name": "track-reveal",
+   "duration_ms": 100,
+   "easing": "ease-out",
+   "used_for": "dots from two seeds"
+  },
+  {
+   "name": "bar-rise",
+   "duration_ms": 67,
+   "easing": "ease-out",
+   "used_for": "bar attack"
+  },
+  {
+   "name": "bar-decay",
+   "duration_ms": 400,
+   "easing": "exponential",
+   "used_for": "bar release (estimated)"
+  },
+  {
+   "name": "wave-scroll",
+   "duration_ms": 0,
+   "easing": "linear 270px/s",
+   "used_for": "track scroll (continuous)"
+  },
+  {
+   "name": "exit-recede",
+   "duration_ms": 150,
+   "easing": "cubic-bezier(0.60,0.00,1.00,1.00)",
+   "used_for": "rotateY shrink blur dissolve (estimated)"
+  }
+ ],
+ "components": [
+  {
+   "name": "energy-search-bar",
+   "purpose": "White pill input with hairline, soft shadow, leading +, caret, trailing mode pill"
+  },
+  {
+   "name": "energy-mode-pill",
+   "purpose": "Raised pill button whose hover ignites a rotating conic edge glow"
+  },
+  {
+   "name": "edge-glow-conic",
+   "purpose": "Fixed-conic, arc-masked blurred halo + crisp rim layer for any rounded shape"
+  },
+  {
+   "name": "comet-sweep",
+   "purpose": "Animation controller for edge glow head/tail, laps, retract, rim fade"
+  },
+  {
+   "name": "soft-input-card",
+   "purpose": "Tinted #ECF0F3 prompt card r=0.27h with add/stop chip, mic, blue send"
+  },
+  {
+   "name": "prompt-card-light",
+   "purpose": "White phone-style prompt card with placeholder, + chip, mic, scan icon"
+  },
+  {
+   "name": "greeting-gradient-text",
+   "purpose": "Greeting with animated blue-periwinkle gradient on the name"
+  },
+  {
+   "name": "device-frame-light",
+   "purpose": "Light grey bezel phone frame with top fade mask"
+  },
+  {
+   "name": "voice-waveform-track",
+   "purpose": "Canvas scrolling dot/dash/bar waveform with lilac-blue gradient bars"
+  },
+  {
+   "name": "action-send-button",
+   "purpose": "Blue pill send with pop-in"
+  },
+  {
+   "name": "stop-chip",
+   "purpose": "Grey chip with black rounded stop square"
+  },
+  {
+   "name": "pointer-hover-demo",
+   "purpose": "Scripted cursor sprite with arrow->hand swap"
+  },
+  {
+   "name": "macro-push-camera",
+   "purpose": "Stage wrapper for expo-out scale+roll pushes and parallax lifts"
+  },
+  {
+   "name": "chrome-dim",
+   "purpose": "Fade header/footer while a primary control is hovered"
+  },
+  {
+   "name": "perspective-exit",
+   "purpose": "rotateY + shrink + blur + crossfade handoff"
+  }
+ ],
+ "notes": {
+  "tags": "Values suffixed (measured) were computed from decoded frames; (estimated) are inferred.",
+  "frame_map": "local f60_NNNN -> t=27.5+(NNNN-1)/60; global frame = round(t*60)",
+  "refs": [
+   "work/s07-search-mode/ref/s07_01_home_f019_t27.800.png",
+   "work/s07-search-mode/ref/s07_02_aimode_zoom_f077_t28.767.png",
+   "work/s07-search-mode/ref/s07_03_aimode_glow_crop2x_f060.png",
+   "work/s07-search-mode/ref/s07_04_phone_hi_f090_t28.983.png",
+   "work/s07-search-mode/ref/s07_05_softcard_blue_sweep_f116_t29.417.png",
+   "work/s07-search-mode/ref/s07_06_input_card_f132_t29.683.png",
+   "work/s07-search-mode/ref/s07_07_voice_wave_crop2x_f150_t30.000.png",
+   "work/s07-search-mode/ref/s07_08_exit_f201_f206.png",
+   "work/s07-search-mode/kymo.png"
+  ]
+ }
+}

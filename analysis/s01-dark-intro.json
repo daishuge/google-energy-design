@@ -1,0 +1,785 @@
+{
+ "segment": "s01-dark-intro",
+ "window": [
+  0.0,
+  4.35
+ ],
+ "notes": "Times in seconds; frame n (0-based, 60 fps) => t=n/60. All px at 1920x1080. Every number tagged (measured) or (estimated). Hard cut to white at frame 262 (t=4.367); last dark frame 261 (t=4.350).",
+ "shots": [
+  {
+   "t0": 0.0,
+   "t1": 0.083,
+   "description": "Pure black #000000 (frames 0-4). (measured)"
+  },
+  {
+   "t0": 0.083,
+   "t1": 1.5,
+   "description": "Spectral aurora: a horizontal rainbow strip glowing up from the bottom edge enters from bottom-right and slides left (blue-teal lead, green, yellow, orange, red, magenta, violet, blue tail), peaks 0.27-0.40 s, fades to a dim violet haze. (measured)"
+  },
+  {
+   "t0": 0.9,
+   "t1": 1.65,
+   "description": "A tapered light streak pops in on the right at y=631 (t=0.900) and races left: needle-thin blue head, fat bloomy warm tail; the whole pill group slides left while the head draws along the bottom edge and curls up the left cap. (measured)"
+  },
+  {
+   "t0": 1.62,
+   "t1": 2.95,
+   "description": "Top edge lights up (1.68-1.83), plus icon de-blurs in (1.62-1.95), 'Ask anything' reveals left-to-right with per-letter blur-to-sharp (1.70-2.95). Violet haze fades out 2.5-3.25. (measured)"
+  },
+  {
+   "t0": 1.83,
+   "t1": 4.35,
+   "description": "Steady comet: a fixed-length (about 1190 px, 50.7% of perimeter) multicolour comet orbits clockwise around the otherwise invisible pill outline, decelerating to ~140 px/s near t=3.0 then accelerating to >1300 px/s; from 2.9 s the whole group slowly scales down ~3.7% (pull-back, ease-in). Head reaches the right cap at ~4.25. (measured)"
+  },
+  {
+   "t0": 4.35,
+   "t1": 4.367,
+   "description": "Hard cut (no transition frames) to a white frame with large blurred multicolour arcs (next segment). (measured)"
+  }
+ ],
+ "elements": [
+  {
+   "id": "bg",
+   "name": "Black stage",
+   "kind": "background",
+   "t0": 0.0,
+   "t1": 4.35,
+   "geometry": {
+    "fullFrame": true
+   },
+   "colors": [
+    "#000000 (measured) — corners stay 0,0,0 throughout; compression floor #010101"
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [],
+   "recipe": "body/stage background:#000; no vignette, no noise, no grain (measured: corners exactly 0).",
+   "trademark": false,
+   "neutral_variant": "Same."
+  },
+  {
+   "id": "aurora",
+   "name": "Spectral aurora strip (bottom-edge bloom)",
+   "kind": "light/gradient",
+   "t0": 0.083,
+   "t1": 3.25,
+   "geometry": {
+    "anchor": "bottom edge, full width",
+    "verticalFalloff": "exponential in encoded value, I(h)=I0*exp(-h/215px) (measured: 75%@65px, 50%@140px, 25%@305px, 10%@520px above bottom)",
+    "hueBoundaries": "vertical, no fan (measured)",
+    "stripLength_px": "~3500 (estimated)",
+    "stripCoords_px_relative_to_red": {
+     "black_lead": -2000,
+     "navy_lead": -1700,
+     "teal": -1500,
+     "green": -1190,
+     "lime": -950,
+     "yellow": -700,
+     "orange": -360,
+     "red": 0,
+     "crimson": 120,
+     "magenta": 330,
+     "violet": 520,
+     "blue": 700,
+     "deep_blue": 950,
+     "navy_tail": 1200,
+     "black_tail": 1500
+    }
+   },
+   "colors": [
+    "navy lead #1b436d",
+    "teal #127763",
+    "green #1ba24d",
+    "lime #9bbe2e",
+    "yellow #cbaf15",
+    "orange #c88715",
+    "red-orange #c04a25",
+    "red #b52632",
+    "crimson #b32844",
+    "magenta #a03677",
+    "violet #6e4aae",
+    "blue #3754b0",
+    "deep blue #214992",
+    "navy tail #183567",
+    "residual haze #150a17 (all measured on bottom 12px strip at peak brightness)"
+   ],
+   "typography": [],
+   "effects": [
+    "additive light on black; no visible texture/banding (measured)",
+    "peak encoded value 205/255 at yellow (measured)"
+   ],
+   "motion": [
+    {
+     "property": "translateX of strip (red anchor x)",
+     "from": "4099px (t=0.083)",
+     "to": "-205px (t=1.50)",
+     "duration_ms": 1417,
+     "easing": "cubic-bezier(0.25,0.9,0.55,1) (measured fit, RMS 26px)",
+     "note": "red at x=1891@0.333, 1131@0.5, 742@0.6, 448@0.7, 211@0.8, 79@0.9, 6@1.0 (measured)"
+    },
+    {
+     "property": "opacity",
+     "keys": "0@0.083, 1@0.27-0.40, 0.9@0.6, 0.75@0.8, 0.53@1.0, 0.30@1.2, 0.13@1.37, hold ~0.1 to 2.5, 0@3.25",
+     "easing": "ease-in-out (estimated from peak values 205->26)"
+    }
+   ],
+   "recipe": "Layer: position:absolute; left:0; bottom:0; width:3500px; height:100vh; background:linear-gradient(90deg, transparent 0%, #183567 9%, #127763 14%, #1ba24d 23%, #9bbe2e 30%, #cbaf15 37%, #c88715 47%, #b52632 57%, #a03677 67%, #6e4aae 72%, #3754b0 77%, #214992 84%, #183567 91%, transparent 100%); mask-image:linear-gradient(to top, #000 0, rgba(0,0,0,.75) 65px, rgba(0,0,0,.5) 140px, rgba(0,0,0,.25) 305px, rgba(0,0,0,.1) 520px, transparent 900px); filter:blur(20px) (estimated, hue transitions ~300px wide). The red stop sits at 57% = 1995px inside the strip, so translateX = redX - 1995: animate translateX from 2104px (t=0.083) to -2200px (t=1.50) with cubic-bezier(0.25,0.9,0.55,1); opacity keys as listed; mix-blend-mode:screen.",
+   "trademark": false,
+   "neutral_variant": "Generic spectral sweep; to distance from the Google four-colour feel, reorder stops (e.g. violet->cyan->lime->amber) or use a two-hue duotone; technique unchanged."
+  },
+  {
+   "id": "pill-outline",
+   "name": "Prompt pill (invisible outline, defined only by the comet)",
+   "kind": "ui/input-field",
+   "t0": 0.9,
+   "t1": 4.35,
+   "geometry": {
+    "shape": "full stadium/pill, radius = height/2",
+    "centrelineAtRest": "cap centres (516.6,538.8) and (1399.6,538.8) (measured +-1.5px); r=92.5 (measured); width 1068, height 185 (measured centreline)",
+    "outerBoxWithStroke": "~1072 x 189 (estimated: centreline + 4px stroke)",
+    "centre": "(958-960, 538.8) — horizontally and vertically centred on frame (measured)",
+    "perimeter_px": 2347.2,
+    "fill": "none / transparent — interior equals background #000 where no comet light falls (measured #000000 at (1300,540) t=3.0)"
+   },
+   "colors": [
+    "no static stroke colour; see comet"
+   ],
+   "typography": [],
+   "effects": [
+    "Interior picks up a faint inner glow only near lit stroke (#182615->#0d1212 over 65px at t=2.5) (measured)"
+   ],
+   "motion": [
+    {
+     "property": "translateX (whole group: pill+plus+text)",
+     "from": "+443px",
+     "to": "0",
+     "t0": 0.9,
+     "t1": 3.4,
+     "duration_ms": 2500,
+     "easing": "cubic-bezier(0.1,0.8,0.05,1) (measured fit to plus/tail positions, RMS 3.2px)"
+    },
+    {
+     "property": "scale (whole group, origin frame centre 960,538)",
+     "keys": "1.0027@2.9, 1.0@3.1, 0.996@3.3, 0.992@3.5, 0.987@3.7, 0.981@3.9, 0.974@4.1, 0.965@4.3, ~0.964@4.333",
+     "easing": "ease-in, still accelerating at the cut (measured from text width 256.26->246.72px)"
+    }
+   ],
+   "recipe": "<div class=prompt-pill> width:1068px;height:185px;border-radius:92.5px; position centred; background:transparent. Draw the outline only as an SVG/canvas path (two arcs + two lines) used for the comet stroke; no CSS border. Group transform: translateX(443px)->0 over 2500ms cubic-bezier(0.1,0.8,0.05,1) starting at 0.90 s; then scale 1->0.963 from 2.9 s to 4.35 s with cubic-bezier(0.55,0,0.9,0.5).",
+   "trademark": true,
+   "neutral_variant": "The centred 'Ask anything' pill with a rainbow comet reads as Google AI Mode / Gemini prompt. Neutral: same geometry and light technique, generic placeholder (e.g. 'Describe what you need'), non-Google hue order or monochrome-to-accent comet, and no Google wordmark/G nearby."
+  },
+  {
+   "id": "comet-stroke",
+   "name": "Multicolour comet stroke orbiting the pill",
+   "kind": "light/stroke-animation",
+   "t0": 0.9,
+   "t1": 4.35,
+   "geometry": {
+    "pathStart": "bottom-right tangent point (arc 0); direction clockwise on screen: bottom straight right->left, left cap, top straight left->right, right cap",
+    "coreWidth": "~4px bright core (measured: 83%/100%/71% across 446-452)",
+    "tightHalo": "symmetric, 50% at +-7px, 25% at +-15px, 10% at +-35px on head/tail portions (measured)",
+    "outerFlare": "outward-only bloom in the comet body: rel. intensity 0.85@15px, 0.6-0.75@30px, 0.3-0.4@60px outside; inside 0.25-0.5@15px, 0.2-0.3@30px (measured)",
+    "steadyLength": "~1190px between 50% points = 50.7% of perimeter (measured, constant 1.83-4.33 s)",
+    "endFalloff": "50%->3% within ~60px at both ends (measured); head tapers in width to a needle (FWHM 3px at tip, 11px at 150px behind, 20-28px at tail incl. bloom) (measured on streak at t=1.25)"
+   },
+   "colors": [
+    "head blue #438ac2 / #3f7cbb",
+    "cyan #39acb2",
+    "sea-green #37ad84",
+    "green #43ac6a",
+    "lime #779d36",
+    "olive-yellow #8f9025",
+    "amber #977021",
+    "orange #93562b",
+    "red #8d4441",
+    "rose #873f51",
+    "magenta #7d4063",
+    "violet #67497b",
+    "indigo #474a7d (all measured: brightest 10% of stroke samples per hue)",
+    "last-frame brights: amber #a18c22, green #47bf7a, cyan #3dbcbd, sky #53abdc, cap #4694d0 (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "Colour is NOT rigidly attached to the comet nor to the path: warm hues (red-yellow-green) pile up in the left cap from 2.5 to 3.8 s while the comet slides through, then spread along the top straight at 4.0-4.35 (measured space-time map)",
+    "Compositing: additive/screen on black (estimated)"
+   ],
+   "motion": [
+    {
+     "phase": "draw-on",
+     "t0": 0.9,
+     "t1": 1.68,
+     "property": "head arc position (50% point)",
+     "keys": "295@0.933, 380@0.983, 500@1.083, 615@1.183, 740@1.283, 840@1.333, 965@1.433, 1050@1.533, 1070@1.633, 1085@1.683 (measured)",
+     "tail": "pinned at path start (tail 50% point arc ~100-110) until 1.73 s (measured)",
+     "note": "line pops on at t=0.900 already ~230px long (frame 53 is empty) (measured); head stalls at ~10 o'clock of left cap 1.53-1.68"
+    },
+    {
+     "phase": "top light-up",
+     "t0": 1.68,
+     "t1": 1.83,
+     "duration_ms": 150,
+     "property": "head 50% arc 1085->1355 (soft wipe along top straight) (measured)"
+    },
+    {
+     "phase": "orbit",
+     "t0": 1.83,
+     "t1": 4.35,
+     "property": "comet centre arc c(t) (50% midpoint)",
+     "keys": "765@1.833, 840@1.983, 950@2.233, 1038@2.483, 1100@2.733, 1135@2.983, 1172@3.233, 1220@3.483, 1278@3.733, 1378@3.983, 1528@4.233, 1660@4.333 (measured)",
+     "fit": "c = 751.7 + 706.3*tau - 487.8*tau^2 + 138.5*tau^3, tau=t-1.833 s (RMS 13.6px) (measured fit)",
+     "speed": "~500 px/s @1.9 -> ~140 px/s @2.9-3.1 -> ~400 @3.85 -> ~1300 px/s @4.3 (measured)",
+     "angular": "equivalent 0.21 -> 0.06 -> 0.55 rev/s of the 2347px perimeter (measured)"
+    }
+   ],
+   "colorKeyframes_arcStep100px": [
+    {
+     "t": 1.0,
+     "arc_step_px": 100,
+     "colors": [
+      "#0f1e2d",
+      "#2a5c8f",
+      "#376ca4",
+      "#366092",
+      "#0b1222",
+      "#030710",
+      "#030710",
+      "#030710",
+      "#040710",
+      "#05060f",
+      "#05040b",
+      "#030208",
+      "#030208",
+      "#000308",
+      "#000308",
+      "#000308",
+      "#000407",
+      "#000306",
+      "#000306",
+      "#000306",
+      "#000306",
+      "#000306",
+      "#000307"
+     ]
+    },
+    {
+     "t": 1.5,
+     "arc_step_px": 100,
+     "colors": [
+      "#241709",
+      "#6f5117",
+      "#80711d",
+      "#7c8428",
+      "#6e9438",
+      "#58a04d",
+      "#40a56a",
+      "#33a484",
+      "#329d96",
+      "#408fab",
+      "#1c334c",
+      "#010101",
+      "#000000",
+      "#000000",
+      "#010101",
+      "#010101",
+      "#010102",
+      "#010101",
+      "#010101",
+      "#010101",
+      "#010101",
+      "#010101",
+      "#010101"
+     ]
+    },
+    {
+     "t": 2.0,
+     "arc_step_px": 100,
+     "colors": [
+      "#010003",
+      "#0c0a12",
+      "#493459",
+      "#754166",
+      "#88424b",
+      "#914e35",
+      "#946224",
+      "#91741c",
+      "#8c811b",
+      "#709132",
+      "#348598",
+      "#3e7dba",
+      "#4282c1",
+      "#3e7bb6",
+      "#1e3c5f",
+      "#020305",
+      "#010101",
+      "#010101",
+      "#010101",
+      "#010101",
+      "#000000",
+      "#000000",
+      "#000000"
+     ]
+    },
+    {
+     "t": 2.5,
+     "arc_step_px": 100,
+     "colors": [
+      "#000000",
+      "#000000",
+      "#010102",
+      "#030307",
+      "#3b385c",
+      "#684879",
+      "#7a3e62",
+      "#7e3742",
+      "#7e392f",
+      "#7c541d",
+      "#387551",
+      "#2b6796",
+      "#306ba1",
+      "#3472ab",
+      "#3c7db9",
+      "#4283c0",
+      "#172e49",
+      "#010203",
+      "#000000",
+      "#000000",
+      "#000000",
+      "#000000",
+      "#000000"
+     ]
+    },
+    {
+     "t": 3.0,
+     "arc_step_px": 100,
+     "colors": [
+      "#000000",
+      "#000000",
+      "#000000",
+      "#010102",
+      "#020306",
+      "#32385f",
+      "#4e4272",
+      "#5e3963",
+      "#6c3050",
+      "#773a30",
+      "#477035",
+      "#21677b",
+      "#286990",
+      "#2e699b",
+      "#326fa4",
+      "#3876b1",
+      "#3d7cba",
+      "#18304c",
+      "#010203",
+      "#000000",
+      "#000000",
+      "#000000",
+      "#000000"
+     ]
+    },
+    {
+     "t": 3.5,
+     "arc_step_px": 100,
+     "colors": [
+      "#000000",
+      "#000000",
+      "#010102",
+      "#010103",
+      "#010103",
+      "#080c13",
+      "#32416b",
+      "#464679",
+      "#533e6c",
+      "#6e364b",
+      "#617129",
+      "#1d7562",
+      "#21747d",
+      "#29728f",
+      "#30729e",
+      "#3576aa",
+      "#3b7bb7",
+      "#3974b0",
+      "#16273e",
+      "#010102",
+      "#000000",
+      "#000000",
+      "#000000"
+     ]
+    },
+    {
+     "t": 4.0,
+     "arc_step_px": 100,
+     "colors": [
+      "#010101",
+      "#010102",
+      "#010103",
+      "#010103",
+      "#010102",
+      "#000201",
+      "#04070c",
+      "#192d48",
+      "#2e4b7a",
+      "#494876",
+      "#7d5c29",
+      "#447f33",
+      "#2e8245",
+      "#24855c",
+      "#258578",
+      "#2c8396",
+      "#3481ab",
+      "#3b80b8",
+      "#3d7cb9",
+      "#2c5888",
+      "#0b1726",
+      "#010102",
+      "#000000"
+     ]
+    },
+    {
+     "t": 4.333,
+     "arc_step_px": 100,
+     "colors": [
+      "#000406",
+      "#000303",
+      "#000303",
+      "#000301",
+      "#010300",
+      "#020300",
+      "#010300",
+      "#020300",
+      "#020102",
+      "#040204",
+      "#4b2e47",
+      "#94592a",
+      "#9e7621",
+      "#a18c22",
+      "#9aa02a",
+      "#88ae3d",
+      "#67b858",
+      "#47bf7a",
+      "#3bc09f",
+      "#3dbcbd",
+      "#46b5cd",
+      "#53abdc",
+      "#274e75"
+     ]
+    }
+   ],
+   "lutFile": "work/s01-dark-intro/ref/perimeter_lut.json (69 frames x 117 samples, 0.05s x 20px)",
+   "recipe": "Canvas 2D (or WebGL) at devicePixelRatio. Build the pill path; sample N=470 points every 5px of arc. Per frame: compute comet tail/head arcs (tail=c-595, head=c+595 in orbit phase; draw-on phase: tail=0, head per keys). For each segment set alpha = smoothstep over 60px at both ends, colour from colorKeyframes (lerp in time and arc) or from the LUT. Pass 1 (core): lineWidth 4, lineCap round, width taper to 1px over the last 150px at the head. Pass 2 (halo): same, lineWidth 10, filter blur(6px), alpha 0.5. Pass 3 (outer flare): lineWidth 40, filter blur(28px), alpha = bell(f) peaking 0.9 at f=0.55 of comet length, ~0 at f<0.1 and f>0.95, clipped to OUTSIDE the pill (ctx.clip with evenodd frame-minus-pill). Pass 4 (inner wash): lineWidth 30, blur(24px), alpha 0.25, clipped INSIDE the pill. globalCompositeOperation='lighter'. CSS-only approximation: pill border via mask-composite (padding-box/border-box xor) on a rotating conic-gradient (@property --a, 4px border) plus a blurred duplicate behind with the same conic and a second conic acting as alpha comet (transparent 0 50%, #000 52% 98%, transparent 100%).",
+   "trademark": false,
+   "neutral_variant": "Technique is generic. Neutral palette: e.g. head #7cc4ff -> #9b8cff -> #ff8fb1 -> #ffc66b tail, or brand accent ramp; keep length 50% perimeter and ease-out/ease-in speed profile."
+  },
+  {
+   "id": "plus-icon",
+   "name": "Plus (attach) icon",
+   "kind": "icon",
+   "t0": 1.62,
+   "t1": 4.35,
+   "geometry": {
+    "size": "45.3 x 45.3 px (measured, 50% threshold)",
+    "strokeWidth": "~4.0px (measured)",
+    "caps": "slightly rounded (measured visually at 3x)",
+    "centre": "(516.6-516.9, 539.25) at rest = left cap arc centre (measured)",
+    "gapToText": "50.7px from plus right edge to 'A' left edge; text starts 73.4px right of plus centre (measured)"
+   },
+   "colors": [
+    "#ffffff (measured 254-255)"
+   ],
+   "typography": [],
+   "effects": [
+    "enters blurred"
+   ],
+   "motion": [
+    {
+     "property": "opacity+blur",
+     "t0": 1.62,
+     "t1": 1.95,
+     "duration_ms": 330,
+     "keys": "peak 9%@1.617, 27%@1.717, 65%@1.817, 93%@1.917, 99%@1.967 (measured); blur sigma ~10px@1.667 -> ~4px@1.717 -> ~2px@1.817 -> 0@1.95 (estimated from peak/edge ratios)",
+     "easing": "cubic-bezier(0.2,0,0,1) (estimated)"
+    }
+   ],
+   "recipe": "Inline SVG 45x45 viewBox 0 0 45 45: <path d='M22.5 2v41M2 22.5h41' stroke='#fff' stroke-width='4' stroke-linecap='round'/>; center on left cap centre. Animate filter: blur(10px)->blur(0), opacity 0->1 over 330ms.",
+   "trademark": false,
+   "neutral_variant": "Generic plus; same."
+  },
+  {
+   "id": "placeholder-text",
+   "name": "Placeholder text 'Ask anything'",
+   "kind": "typography",
+   "t0": 1.7,
+   "t1": 4.35,
+   "geometry": {
+    "bbox_at_rest": "x 589.8-845.4, y 521.7-565.2 (measured, 50% threshold, t=3.1)",
+    "capHeight": "32.3px (A/k/h top 522.4, baseline 554.73) (measured)",
+    "xHeight": "23.75px (n) (measured)",
+    "descender": "10.5px (g bottom 565.2) (measured)",
+    "stem": "~3.7px (i stem) (measured)",
+    "advanceWidth": "'Ask anything' ~256px (measured)",
+    "verticalCentre": "cap-height centre 538.6 = pill centre 538.8 (measured)"
+   },
+   "colors": [
+    "#ffffff (measured)"
+   ],
+   "typography": [
+    {
+     "text": "Ask anything",
+     "family": "Google Sans / Google Sans Text (Product Sans geometry: single-storey g, straight-tailed y, slanted t terminal) (estimated)",
+     "weight": 400,
+     "size_px": "46 (estimated from cap 32.3px / 0.70)",
+     "lineHeight": "n/a single line",
+     "tracking": "0 (estimated)",
+     "align": "left, starts 73.4px right of plus centre",
+     "color": "#ffffff"
+    }
+   ],
+   "effects": [
+    "per-letter blur-to-sharp + fade, travelling left-to-right"
+   ],
+   "motion": [
+    {
+     "property": "opacity+blur per character",
+     "stagger_ms": 68,
+     "char_duration_ms": 450,
+     "first_char_complete": 2.15,
+     "last_char_complete": 2.95,
+     "keys": "completion times A 2.15, s 2.25, k 2.30, a 2.35, n 2.45, y 2.55, t 2.60, h 2.65, i 2.75, n 2.80, g 2.95 (measured)",
+     "blur": "~10px -> 0 (estimated)",
+     "easing": "cubic-bezier(0.2,0,0,1) (estimated)"
+    }
+   ],
+   "recipe": "<span class=ph>Ask anything</span> split into chars; each char: animation reveal 450ms cubic-bezier(.2,0,0,1) both, delay = 1.70s + i*68ms (i counts the space). @keyframes reveal{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}. font: 400 46px/1 'Google Sans','Google Sans Text',system-ui; color:#fff.",
+   "trademark": true,
+   "neutral_variant": "'Ask anything' is the Google AI Mode / Gemini placeholder; use generic copy ('Type a question', 'What should we build?'), and an open-source geometric sans (e.g. Inter Tight / Manrope / 'Outfit') instead of Google Sans (proprietary)."
+  },
+  {
+   "id": "cut-to-white",
+   "name": "Hard cut to white",
+   "kind": "transition",
+   "t0": 4.35,
+   "t1": 4.367,
+   "geometry": {},
+   "colors": [
+    "next frame mean 223/255, white bg with blurred green/yellow arcs (measured)"
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "cut",
+     "frame": "261 -> 262",
+     "duration_ms": 0,
+     "note": "no fade/flash; the pull-back scale and comet acceleration are still in motion at the cut, so the energy carries over (measured)"
+    }
+   ],
+   "recipe": "Swap scenes on a frame boundary; do not cross-fade.",
+   "trademark": false,
+   "neutral_variant": "Same."
+  }
+ ],
+ "palette": [
+  {
+   "name": "stage-black",
+   "hex": "#000000",
+   "role": "background"
+  },
+  {
+   "name": "aurora-navy",
+   "hex": "#183567",
+   "role": "aurora lead/tail"
+  },
+  {
+   "name": "aurora-teal",
+   "hex": "#127763",
+   "role": "aurora leading edge"
+  },
+  {
+   "name": "aurora-green",
+   "hex": "#1ba24d",
+   "role": "aurora"
+  },
+  {
+   "name": "aurora-lime",
+   "hex": "#9bbe2e",
+   "role": "aurora"
+  },
+  {
+   "name": "aurora-yellow",
+   "hex": "#cbaf15",
+   "role": "aurora brightest"
+  },
+  {
+   "name": "aurora-orange",
+   "hex": "#c88715",
+   "role": "aurora"
+  },
+  {
+   "name": "aurora-red",
+   "hex": "#b52632",
+   "role": "aurora"
+  },
+  {
+   "name": "aurora-magenta",
+   "hex": "#a03677",
+   "role": "aurora"
+  },
+  {
+   "name": "aurora-violet",
+   "hex": "#6e4aae",
+   "role": "aurora"
+  },
+  {
+   "name": "aurora-blue",
+   "hex": "#3754b0",
+   "role": "aurora trailing"
+  },
+  {
+   "name": "haze-violet",
+   "hex": "#150a17",
+   "role": "residual bottom-left haze 1.5-2.5 s"
+  },
+  {
+   "name": "comet-blue",
+   "hex": "#438ac2",
+   "role": "comet head / top stroke"
+  },
+  {
+   "name": "comet-cyan",
+   "hex": "#39acb2",
+   "role": "comet"
+  },
+  {
+   "name": "comet-green",
+   "hex": "#43ac6a",
+   "role": "comet"
+  },
+  {
+   "name": "comet-yellow",
+   "hex": "#977021",
+   "role": "comet warm band"
+  },
+  {
+   "name": "comet-red",
+   "hex": "#8d4441",
+   "role": "comet warm band"
+  },
+  {
+   "name": "comet-magenta",
+   "hex": "#7d4063",
+   "role": "comet tail"
+  },
+  {
+   "name": "comet-indigo",
+   "hex": "#474a7d",
+   "role": "comet tail end"
+  },
+  {
+   "name": "text-white",
+   "hex": "#ffffff",
+   "role": "placeholder text and plus icon"
+  }
+ ],
+ "motion_tokens": [
+  {
+   "name": "aurora-sweep",
+   "duration_ms": 1417,
+   "easing": "cubic-bezier(0.25,0.9,0.55,1)",
+   "used_for": "rainbow strip translateX right->left (measured fit)"
+  },
+  {
+   "name": "aurora-fade",
+   "duration_ms": 970,
+   "easing": "cubic-bezier(0.45,0,0.55,1)",
+   "used_for": "aurora opacity 1->0.13, 0.40-1.37 s (estimated)"
+  },
+  {
+   "name": "haze-out",
+   "duration_ms": 750,
+   "easing": "linear",
+   "used_for": "residual haze 0.1->0, 2.50-3.25 s (measured)"
+  },
+  {
+   "name": "pill-slide-in",
+   "duration_ms": 2500,
+   "easing": "cubic-bezier(0.1,0.8,0.05,1)",
+   "used_for": "group translateX +443px->0, 0.90-3.40 s (measured fit)"
+  },
+  {
+   "name": "comet-draw",
+   "duration_ms": 780,
+   "easing": "cubic-bezier(0.3,0.6,0.4,1)",
+   "used_for": "head arc 230->1085px, tail pinned, 0.90-1.68 s (estimated curve on measured keys)"
+  },
+  {
+   "name": "edge-light-up",
+   "duration_ms": 150,
+   "easing": "cubic-bezier(0.2,0,0,1)",
+   "used_for": "top straight wipe-on 1.68-1.83 s (measured)"
+  },
+  {
+   "name": "comet-orbit",
+   "duration_ms": 2520,
+   "easing": "cubic polynomial c=751.7+706.3t-487.8t^2+138.5t^3 (ease-out then ease-in)",
+   "used_for": "comet travel 1.83-4.35 s (measured fit)"
+  },
+  {
+   "name": "icon-deblur",
+   "duration_ms": 330,
+   "easing": "cubic-bezier(0.2,0,0,1)",
+   "used_for": "plus icon blur 10px->0 + fade (timing measured, curve estimated)"
+  },
+  {
+   "name": "char-reveal",
+   "duration_ms": 450,
+   "easing": "cubic-bezier(0.2,0,0,1)",
+   "used_for": "per-letter blur/fade, stagger 68 ms (timing measured, curve estimated)"
+  },
+  {
+   "name": "pull-back",
+   "duration_ms": 1450,
+   "easing": "cubic-bezier(0.55,0,0.9,0.5)",
+   "used_for": "group scale 1.0->0.963, 2.9-4.35 s, cut mid-motion (measured values, curve estimated)"
+  },
+  {
+   "name": "hard-cut",
+   "duration_ms": 0,
+   "easing": "step-end",
+   "used_for": "dark -> white at frame 262 (measured)"
+  }
+ ],
+ "components": [
+  {
+   "name": "spectral-aurora",
+   "purpose": "Full-width rainbow light strip blooming up from the bottom edge, sliding sideways and fading — an opening 'energy' backdrop."
+  },
+  {
+   "name": "light-streak",
+   "purpose": "Tapered needle-head light streak with bloomy multicolour tail that races in and becomes an outline."
+  },
+  {
+   "name": "comet-border",
+   "purpose": "Fixed-length multicolour comet that orbits a rounded shape's outline with core + halo + outward flare; the shape has no static border."
+  },
+  {
+   "name": "glow-prompt-pill",
+   "purpose": "Large centred pill prompt field (plus icon centred in left cap, white placeholder) whose only outline is the comet light."
+  },
+  {
+   "name": "blur-reveal-text",
+   "purpose": "Per-character blur-to-sharp fade, left-to-right stagger (68 ms), for placeholders and headlines."
+  },
+  {
+   "name": "icon-deblur",
+   "purpose": "Icon entrance from 10px blur to sharp in ~330 ms."
+  },
+  {
+   "name": "pull-back-camera",
+   "purpose": "Slow ease-in scale-down of the whole composition that continues through a hard cut."
+  },
+  {
+   "name": "hard-cut-to-light",
+   "purpose": "Black-to-white scene change on a frame boundary with motion still in progress."
+  }
+ ]
+}

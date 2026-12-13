@@ -1,0 +1,1145 @@
+{
+  "segment": "s06-agentic-teal",
+  "window": [
+    21.5,
+    27.7
+  ],
+  "measured_window": [
+    21.4,
+    27.783
+  ],
+  "frame_index_note": "Global frame n = round(t*60). Segment starts at n=1284 (21.400 s, hard cut) and ends at n=1667 (27.783 s); n=1668 is the white next scene.",
+  "shots": [
+    {
+      "t0": 21.4,
+      "t1": 22.483,
+      "description": "S1 Pill-blob genesis. Hard cut from the previous blue 'packing list' mosaic (last old frame 21.383 s, n=1283). A mint circle d=220 px appears dead centre on a flat teal-black field, stretches into a pill, double-pulses (second pulse overshoots), then a cyan inner sheen migrates from the left cap to the right cap while a blurred cyan ghost smears out to the right (anticipation of motion)."
+    },
+    {
+      "t0": 22.5,
+      "t1": 23.567,
+      "description": "S2 Dot-column dive. Hard cut to a single vertical column of dots at x=960 whose sizes grow geometrically upward. Camera dives along the column (scale-rate ease-out, then accelerating downward translation). A fixed screen-space 'activation lens' band (centred ~y 820-860) stretches every dot that passes through it into a cyan pill (aspect up to 2.12) and tints it mint->cyan; the band widens as the dive accelerates."
+    },
+    {
+      "t0": 23.583,
+      "t1": 24.5,
+      "description": "S3 Phone bottom / prompt bar. Hard match-cut on motion: the last cyan pill becomes the prompt bar. The bottom of a phone (glowing teal wallpaper, 4 circular dock icons, prompt pill '+ Ask Gemini' with lit mic button and waveform glyph, home indicator) slides down 131 px with exponential ease-out while the prompt pill grows from 0.43x to 1x and its contents un-blur. Halftone flow field in the background."
+    },
+    {
+      "t0": 24.517,
+      "t1": 25.05,
+      "description": "S4 Agent task card. Hard cut to a floating dark-glass notification card (app badge, title, 2-line status, split progress bar, two outlined pill buttons) with a teal rim glow and a halftone-lit bottom edge. Slow push-in 0.80x->1.00x; progress split advances linearly."
+    },
+    {
+      "t0": 25.067,
+      "t1": 25.6,
+      "description": "S5 Round watch. Hard cut on motion to a bezel-less round watch display (d 638->523, zooming out) whose content scrolls up: sender label, incoming message bubble, then an action chip with sparkle glyph ('Add flight to Fairbanks (FAI) / Sun 11:30AM') which glows as it settles at centre; three circular reply buttons (emoji/mic/keyboard) rise from the bottom; scroll indicator on the right edge."
+    },
+    {
+      "t0": 25.617,
+      "t1": 26.683,
+      "description": "S6 Phone mosaic close-up. Hard cut to a grid of phones (centre column tall, two stacked phones per side column) pulling back 0.81x. Centre screen: 'Crafting your itinerary... / NN% complete' (14->31%) and a glossy teal morphing shape: 10-lobe scalloped 'cookie' -> (100 ms morph with spin) rounded square -> (starting 26.60 s) pebble/oval."
+    },
+    {
+      "t0": 26.7,
+      "t1": 27.783,
+      "description": "S7 Five-phone row. Hard cut to a wider row of 5 full phones (pitch 520 px) settling from a pull-back. Centre phone: back arrow, 'Crafting your itinerary...', 'NN% complete' (44->57%), oval->4-leaf clover morph then slow rotation, outlined 'Add now' pill. Neighbours: home screen with task card + dock + search pill; messaging thread with mint outgoing bubble, compose bar and teal keyboard; partial phones at both edges. Hard cut to a white search homepage at 27.800 s (next segment)."
+    }
+  ],
+  "elements": [
+    {
+      "id": "s1-field",
+      "name": "Teal-black field",
+      "kind": "background",
+      "t0": 21.4,
+      "t1": 22.483,
+      "geometry": {
+        "full_bleed": true
+      },
+      "colors": [
+        "#000E0F base (measured)",
+        "#010D0D at 21.45 s, #021212 at 21.95 s (measured)"
+      ],
+      "typography": [],
+      "effects": [
+        "no texture, no vignette above compression noise (measured, 8x contrast check)"
+      ],
+      "motion": [],
+      "recipe": "body{background:#000E0F}. Optional: animate background-color #010D0D->#021212->#000E0F over 1 s.",
+      "trademark": false,
+      "neutral_variant": "Same."
+    },
+    {
+      "id": "s1-pill-blob",
+      "name": "Liquid pill blob",
+      "kind": "shape",
+      "t0": 21.4,
+      "t1": 22.483,
+      "geometry": {
+        "center": [
+          960,
+          540
+        ],
+        "start": "circle d=220 (measured)",
+        "after_stretch": "692x322 at 21.70 s (measured)",
+        "pulse_peak": "962x450 at 21.95 s (measured)",
+        "pulse_trough": "871x409 at 22.08 s (measured)",
+        "end": "940x441 at 22.483 s (measured)",
+        "corner_radius": "h/2 (full stadium) (measured)"
+      },
+      "colors": [
+        "fill #10C9A0 (measured)",
+        "inner sheen #12DDE2 on one cap, ~120 px falloff (measured)"
+      ],
+      "typography": [],
+      "effects": [
+        "inner sheen: cyan crescent hugging the cap; sits on LEFT cap 21.50-21.80 s, TOP-LEFT at 21.92 s, RIGHT cap from 22.15 s (measured)",
+        "ghost smear from 22.05 s: blurred cyan copy offset right/slightly larger, right-edge falloff length 60 px (22.22 s) -> 95 px (22.48 s); gaussian blur ~14 px (estimated)"
+      ],
+      "motion": [
+        "width 220->692 px in 333 ms cubic-bezier(0.20,0.10,0.05,1) (measured fit)",
+        "height 220->320 in 167 ms cubic-bezier(0.35,0.05,0.10,1) (measured fit)",
+        "slow creep 692->716 w until 21.80 s (measured)",
+        "pulse 716->962 w (334->450 h) in 150 ms then spring back to 871 at 22.08 s (overshoot +10%) then linear creep to 940 at 22.48 s (measured)"
+      ],
+      "recipe": "<div class=blob> with width/height animated (not scale, so caps stay round): border-radius:9999px; background: radial-gradient(120px 100% at var(--sheen-x,0%) 50%, #12DDE2 0%, rgba(18,221,226,0) 100%), #10C9A0. Animate --sheen-x 0%->100% (via @property) between 21.80 and 22.20 s. Ghost: ::after same shape, background #12E3EA, filter:blur(14px), transform:translateX(var(--g,0)) scale(1.04), opacity 0->0.9, --g 0->60 px linear 430 ms, z-index below the sharp blob. Keyframes (t relative to cut): 0ms 220x220; 333ms 692x322; 400ms 716x334; 550ms 962x450 (ease-in); 683ms 871x409 (spring); 1083ms 940x441 (linear).",
+      "trademark": false,
+      "neutral_variant": "Generic; reusable as-is."
+    },
+    {
+      "id": "s2-dot-column",
+      "name": "Activation-lens dot column",
+      "kind": "shape-system",
+      "t0": 22.5,
+      "t1": 23.567,
+      "geometry": {
+        "x_center": 960,
+        "at_22.50s": "15 dots; from top: 66,56,48,40,38,30,27,23 px circles then pills 35x21, 40x19, 30x15, then circles 14,11 (measured)",
+        "size_ratio_per_step": "~0.87 downward (~1.15 upward) (measured)",
+        "gap_ratio_per_step": "~0.93 (gap/height grows 1.6->3.2) (measured)",
+        "at_23.48s": "4 elements 272x194, 317x191, 328x161, 303x142 (measured)",
+        "max_aspect": "2.12 (measured)"
+      },
+      "colors": [
+        "inactive #10C9A0 (measured)",
+        "transition #10D2B8 / #10DBD8 (measured)",
+        "active #12E8FA (measured)",
+        "background #000E0F (measured)"
+      ],
+      "typography": [],
+      "effects": [
+        "lens band: screen-space weight w(y); at 22.50-22.80 s centre ~y 860, half-width ~110 px; by 23.40 s ramps from y~100 to saturation at y>=650 (measured). scaleX = 1 + 1.12*w; color = mix(mint, cyan, w)"
+      ],
+      "motion": [
+        "about screen centre: per-frame scale 1.0200 -> 1.0575 (22.55 s) -> decays to 1.005 by 23.30 s; translateY per frame 0 (22.68 s) -> +12 (23.0 s) -> +33 (23.30 s) -> +100 px/frame (23.55 s) downward (measured)",
+        "cumulative zoom ~2.9x over 1.0 s (measured)"
+      ],
+      "recipe": "Canvas 2D or SVG. Generate N=40 dots indexed i (0 at bottom): h_i = h0*1.15^i, y_i = y0 - sum(gap_j) with gap_j = 1.6*h_j*(0.93/0.87)^j. Each frame apply camera transform (scale about (960,540), translateY as table above). For each dot compute screen y, w = smoothstep band (centre 860, half-width 110 growing to 400), draw roundRect(width=h*(1+1.12*w), height=h, radius=h/2) filled lerp(#10C9A0,#12E8FA,w). No blur, no glow.",
+      "trademark": false,
+      "neutral_variant": "Generic; reusable as-is."
+    },
+    {
+      "id": "s3-device-frame",
+      "name": "Phone bottom frame with glowing wallpaper",
+      "kind": "device-frame",
+      "t0": 23.583,
+      "t1": 24.5,
+      "geometry": {
+        "at_24.20s": {
+          "outer_left": 413,
+          "screen_left": 444,
+          "screen_right": 1476,
+          "screen_width": 1032,
+          "screen_bottom": 815,
+          "outer_bottom": 848,
+          "bezel_px": "30-32 (measured)",
+          "screen_corner_radius": "144 (circle fit, measured); corner tangent starts ~131 px above bottom -> continuous-corner squircle (estimated)",
+          "outer_corner_radius": "171 (measured)"
+        },
+        "home_indicator": "x~825-1095 (w 270, estimated), y 772-781 (h 10, measured), radius 5"
+      },
+      "colors": [
+        "bezel #000503 (measured)",
+        "outer rim 1-2 px #1D473D (measured)",
+        "screen inner edge rim #6DBAB2 / bottom #98E7E4 (measured)",
+        "wallpaper: x=960 column #000204 (y10) -> #031A1E (y290) -> #032B34 (y460); x=1400 column #041411 (y10) -> #145E51 (y250) -> #27887D (y490) -> #77CFC8 (y790); x=500 column #000A09 -> #33726A (y430) -> #74BFBB (y730) (measured)",
+        "home indicator #A0E5E2 (measured)"
+      ],
+      "typography": [],
+      "effects": [
+        "wallpaper = dark top + teal inner glow rising from bottom and sides, stronger on right; inset glow ~180 px (estimated)",
+        "fine halftone dots inside the screen near bottom corners (pitch ~4-5 px) (estimated)",
+        "teal haze on the frame sides near the top of frame (estimated)"
+      ],
+      "motion": [
+        "slides down 131 px: screen bottom 690 (23.583) -> 763 (23.733) -> 798 (23.95) -> 821 (24.45) px; exponential ease-out tau~200 ms, initial 18 px/frame, carrying the downward momentum of S2 (measured)"
+      ],
+      "recipe": ".phone{position:absolute;left:413px;width:1094px;height:1400px;bottom:calc(1080px - 848px);background:#000503;border-radius:171px;box-shadow:0 0 0 1.5px #1D473D} .screen{position:absolute;inset:auto 31px 33px 31px;height:1300px;border-radius:144px;background:radial-gradient(60% 45% at 50% 105%, #7BCCC6 0%, #2C897F 35%, rgba(3,43,52,0) 70%), radial-gradient(35% 60% at 100% 55%, #27887D 0%, rgba(20,94,81,0) 70%), radial-gradient(30% 60% at 0% 70%, #63ACA8 0%, rgba(4,26,24,0) 70%), linear-gradient(#000204, #032B34 60%, #123F36); box-shadow: inset 0 0 0 2px #6DBAB2, inset 0 -40px 60px -20px #98E7E4}. Overlay halftone (see s3-halftone-field) masked to bottom corners. Animate translateY(-131px -> 0) with cubic-bezier(0.15,0.75,0.25,1) 900 ms.",
+      "trademark": false,
+      "neutral_variant": "Generic device silhouette is fine; do not add Pixel camera bar or brand marks."
+    },
+    {
+      "id": "s3-dock-icons",
+      "name": "Dock icon discs (Phone, Messages, Chrome, Camera)",
+      "kind": "icon-row",
+      "t0": 23.583,
+      "t1": 24.5,
+      "geometry": {
+        "diameter": "151 px (measured)",
+        "centers_x": [
+          598,
+          839,
+          1081,
+          1322
+        ],
+        "pitch": "241 px (measured)",
+        "center_y": "398 at 24.20 s (measured)",
+        "glyph_size": "~70 px (estimated)"
+      },
+      "colors": [
+        "disc #329C85 top -> #3BAE93 bottom (measured)",
+        "glyph #0F3E36 (measured)"
+      ],
+      "typography": [],
+      "effects": [
+        "flat themed (monochrome) icons; no shadow"
+      ],
+      "motion": [
+        "rides with frame slide"
+      ],
+      "recipe": "4x <div class=dock-icon> 151px circle, background:linear-gradient(#329C85,#3BAE93); glyph as inline SVG fill #0F3E36 at 46% of disc; flex gap 90px.",
+      "trademark": true,
+      "neutral_variant": "Use generic Material Symbols (call, chat_bubble, public/globe, photo_camera) - Chrome's ring-and-dot glyph must be replaced by a generic globe/compass."
+    },
+    {
+      "id": "s3-prompt-pill",
+      "name": "Prompt pill 'Ask Gemini' with mic glow and waveform",
+      "kind": "input",
+      "t0": 23.583,
+      "t1": 24.5,
+      "geometry": {
+        "bounds_at_24.20s": "x 545-1375 (w 830), bottom 715 at 50% edge; height ~190, centre y 620 (measured w/bottom, estimated height)",
+        "edge_feather": "~20-25 px gaussian (estimated)",
+        "plus": "47x47 at (640,618), stroke ~3 px (measured)",
+        "text": "x 715-964, cap height 36 px -> ~50 px Google Sans Regular (measured)",
+        "mic_glyph": "38x49 at (1157,618) (measured)",
+        "mic_disc": "~120 px radial glow centred (1158,628) (estimated)",
+        "waveform": "3 bars at x 1263/1278/1294, heights 26/44/14, width ~3 px, round caps (measured)"
+      },
+      "colors": [
+        "fill #042921 translucent (measured)",
+        "placeholder #9DB9B3 (measured core #99B4AF-#A3C2BC)",
+        "plus #BEE2DA (measured)",
+        "mic glyph #B6F0E3 (measured)",
+        "mic disc core #2B826F -> transparent (measured)",
+        "top glass rim light during grow-in ~#5FA79B (estimated)"
+      ],
+      "typography": [
+        {
+          "text": "Ask Gemini",
+          "family": "Google Sans (Regular 400)",
+          "size_px": 50,
+          "color": "#9DB9B3",
+          "tracking": "0",
+          "note": "(size estimated from 36 px cap height)"
+        }
+      ],
+      "effects": [
+        "soft feathered edges (blur ~20 px) instead of a stroke",
+        "mic disc is a soft radial light, crisp lower edge",
+        "during grow-in the pill has a lighter glassy top rim and content is blurred/dim"
+      ],
+      "motion": [
+        "content span 291 px (23.583) -> 532 (23.65) -> 612 (23.733) -> 669 (23.95) -> 679 px (24.20) = scale 0.43 -> 1.0 (measured)",
+        "content opacity/contrast 33% -> 100% by 23.70 s (measured)"
+      ],
+      "recipe": ".prompt{position:absolute;left:545px;top:525px;width:830px;height:190px;border-radius:95px;background:rgba(2,30,24,.85);filter:none;box-shadow:0 0 24px 10px rgba(2,30,24,.85)} (feather by box-shadow of same colour, no outline). Children flex align center: plus SVG 47px stroke 3 #BEE2DA at left 72px; span 'Ask anything' 50px/1 Google Sans 400 #9DB9B3 margin-left 50px; mic: 120px circle radial-gradient(circle at 50% 60%, #2B826F 0%, rgba(43,130,111,.6) 45%, transparent 72%) with 38x49 line mic SVG #B6F0E3; waveform: 3 rounded rects 3x26/3x44/3x14 #BEE2DA spaced 15.5px. Grow-in: transform scale(.43)->(.78) 67ms linear, ->(1) 550ms cubic-bezier(.2,.7,.2,1); filter blur(6px)->0, opacity .35->1 in 120ms.",
+      "trademark": true,
+      "neutral_variant": "Placeholder 'Ask anything' (no 'Gemini'); keep plus/mic/waveform glyphs (generic)."
+    },
+    {
+      "id": "s3-halftone-field",
+      "name": "Halftone flow field",
+      "kind": "texture",
+      "t0": 23.583,
+      "t1": 25.6,
+      "geometry": {
+        "lattice": "staggered: vertical period 16 px, rows offset by 8 px with horizontal period ~19 px (vectors (dx,dy)=(9.5,8),(-9.5,8)) (measured autocorrelation)",
+        "dot_diameter": "0 -> ~6 px modulated (estimated)",
+        "warp": "lattice bent in long wave bands, wavelength ~300-500 px (estimated)"
+      },
+      "colors": [
+        "dot peak #2A5B56 (top-2% avg #224946) on #02090C (measured)"
+      ],
+      "typography": [],
+      "effects": [
+        "dots brightest in diagonal ribbons at frame edges (top-left, right, bottom-right), fading to nothing behind the hero object",
+        "slow drift of the ribbons (estimated <30 px/s)"
+      ],
+      "motion": [
+        "ribbons slowly flow; S5 shows ribbons strengthening at the left/right edges (measured visually)"
+      ],
+      "recipe": "Fragment shader or Canvas: for each lattice point p (staggered grid above), warped position q = p + 12*vec2(sin(p.y/180+t*.3), cos(p.x/220+t*.25)); intensity I = smoothstep(.35,.9, fbm(q/420 + t*.03)) * edgeMask; draw circle radius 3.2*I px colour #2A5B56 with alpha I. Composite normal over #04090C.",
+      "trademark": false,
+      "neutral_variant": "Generic; reusable as-is."
+    },
+    {
+      "id": "s4-task-card",
+      "name": "Agent task notification card",
+      "kind": "card/notification",
+      "t0": 24.517,
+      "t1": 25.05,
+      "geometry": {
+        "at_24.983s_scale1": {
+          "card": "x ~548-1372 (w ~824), y ~320-745 (h ~425) (measured via rim glow)",
+          "corner_radius": "~64 px (estimated)",
+          "app_badge": "white circle d=85 at (629,421) (measured)",
+          "brand_badge": "yellow circle d=68 at (1282,421) (measured)",
+          "title_baseline": 410,
+          "body_baselines": [
+            458,
+            501
+          ],
+          "text_left": 709,
+          "progress_thin": "x 590-988, y 579-582 (3-4 px) (measured)",
+          "progress_gap": "27 px (measured)",
+          "progress_thick": "x 1015-1334, y 574-587 (13 px, full radius) (measured)",
+          "buttons": "Stop task x 587-941, View progress x 977-1333; y 624-709 (h 85), gap 36, outline ~1.5 px (measured)"
+        }
+      },
+      "colors": [
+        "card fill #121E1A-#13211F, lifting to #366A67 near bottom centre (measured)",
+        "rim glow #223F3B peak at ~8 px inside edge (measured)",
+        "bottom light line #73DAD5 at y~742 with halftone dots spilling ~40 px below (measured)",
+        "title #DEF1EC, body #D9EAE6 (measured)",
+        "button label #5BC3AC, outline L~67 ~#3E5A57 (measured)",
+        "progress thin #435D5B->#5E7C79, thick #849290 (measured)",
+        "brand badge yellow (sampled at AA edge, true colour ~#FEDB00, estimated) with navy arrow #1B1F3B (measured)"
+      ],
+      "typography": [
+        {
+          "text": "Preparing your trip in Expedia",
+          "family": "Google Sans Text / Google Sans Medium 500",
+          "size_px": 29,
+          "color": "#DEF1EC",
+          "note": "cap 21 px (measured) -> 29 px (estimated)"
+        },
+        {
+          "text": "Searching for snowshoe guides / in Fairbanks...",
+          "family": "Google Sans Text Regular 400",
+          "size_px": 30,
+          "line_height_px": 43,
+          "color": "#D9EAE6",
+          "note": "cap ~22 px (measured)"
+        },
+        {
+          "text": "Stop task | View progress",
+          "family": "Google Sans Medium 500-600",
+          "size_px": 30,
+          "color": "#5BC3AC",
+          "note": "cap 21-22 px (measured)"
+        }
+      ],
+      "effects": [
+        "glass card: dark fill + inner rim glow + bottom-edge light with halftone dots (pitch ~4 px) concentrated along the lower edge and corners",
+        "teal bloom under the progress/buttons area (radial #366A67)"
+      ],
+      "motion": [
+        "push-in scale 0.80 (24.55 s) -> 0.93 (24.75) -> 1.00 (24.98 s), about ~(960,560) (measured)",
+        "progress split point moves right linearly ~750 px/s in card space: rel x 67 -> 441 (measured)"
+      ],
+      "recipe": ".task-card{width:824px;padding:58px 38px 36px;border-radius:64px;background:radial-gradient(70% 55% at 55% 100%, #366A67 0%, rgba(54,106,103,0) 70%), #121E1A; box-shadow: inset 0 0 0 1px rgba(80,140,130,.25), inset 0 0 22px 6px rgba(34,63,59,.9), 0 2px 0 0 #73DAD5, 0 10px 40px -10px rgba(115,218,213,.45)} plus a halftone ::after masked by linear-gradient(to top, #000 0 18%, transparent 30%) using radial-gradient(circle,#5FCFC4 0.8px,transparent 1.4px) 0 0/4px 4px. Header grid: 85px badge | text | 68px badge. Progress: flex with .done{height:3px;background:linear-gradient(90deg,#435D5B,#5E7C79);flex:var(--p)} .gap{width:27px} .rest{height:13px;border-radius:7px;background:#849290;flex:calc(1 - var(--p))}. Buttons: grid 2 cols gap 36px; height 85px; border-radius 43px; border 1.5px solid rgba(110,150,145,.35); font 500 30px Google Sans; color #5BC3AC.",
+      "trademark": true,
+      "neutral_variant": "Replace Gemini spark badge with a generic monochrome sparkle/asterisk on white; replace the Expedia yellow arrow badge with a neutral monogram circle (e.g. 'T' on #F2C94C); copy 'Preparing your trip / Searching for local guides...'."
+    },
+    {
+      "id": "s5-watch",
+      "name": "Round watch display",
+      "kind": "device",
+      "t0": 25.067,
+      "t1": 25.6,
+      "geometry": {
+        "center": [
+          961,
+          537
+        ],
+        "diameter": "638 (25.067) -> 597 (25.167) -> 564 (25.30) -> 538 (25.467) -> 523 px (25.60) (measured)",
+        "rim": "1-2 px (measured)",
+        "scroll_indicator": "right edge, thumb ~10x30 px at x~1210-1220, track arcs along edge (measured approx)"
+      },
+      "colors": [
+        "surface #000C0A centre, lighter teal near edge #0B201D-#112825 (measured)",
+        "rim #245349 (measured)",
+        "outer halftone glow around lower rim (estimated)"
+      ],
+      "typography": [
+        {
+          "text": "11:23AM",
+          "family": "Google Sans",
+          "size_px": 18,
+          "color": "#164138",
+          "note": "very dim curved-top time (measured bbox 900-999 x 223-240)"
+        },
+        {
+          "text": "Kim",
+          "family": "Google Sans Medium",
+          "size_px": 38,
+          "color": "#D4EDE7",
+          "note": "cap 28 px (measured)"
+        }
+      ],
+      "effects": [
+        "no bezel; display floats with thin glowing rim",
+        "inner vignette lighter at the edge (lens-like)"
+      ],
+      "motion": [
+        "zoom-out ease-out tau~200 ms, cut mid-flight (measured)",
+        "content scrolls up so the chip settles at the centre: sparkle y rel 0.339 -> 0.0025 of d, exponential tau ~150 ms (measured)"
+      ],
+      "recipe": ".watch{width:var(--d);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#000C0A 55%,#0B201D 85%,#112825 100%);box-shadow:0 0 0 1.5px #245349, 0 0 30px rgba(36,83,73,.35);overflow:hidden} content in a scroller translated with transform; animate --d 638->523 px and translateY with cubic-bezier(0.15,0.75,0.25,1) 600 ms.",
+      "trademark": false,
+      "neutral_variant": "Generic round watch; ok."
+    },
+    {
+      "id": "s5-watch-bubble",
+      "name": "Watch incoming message bubble",
+      "kind": "chat-bubble",
+      "t0": 25.067,
+      "t1": 25.6,
+      "geometry": {
+        "at_25.083s_d629": "x 677-1211 (w 534), y 347-609 (h 262), radius ~50 (estimated)",
+        "text_left": 715,
+        "line_baselines": [
+          414,
+          466,
+          519,
+          571
+        ]
+      },
+      "colors": [
+        "bubble #0F2A25 (measured, L~30)",
+        "text #DEFDF7 (measured)"
+      ],
+      "typography": [
+        {
+          "text": "Awesome. I called / and made us a / reservation. I'll see / you then!",
+          "family": "Google Sans Text Regular",
+          "size_px": 46,
+          "line_height_px": 52,
+          "color": "#DEFDF7",
+          "note": "cap 33 px (measured) at d=629"
+        }
+      ],
+      "effects": [],
+      "motion": [
+        "scrolls with content"
+      ],
+      "recipe": ".bubble{background:#0F2A25;border-radius:50px;padding:34px 38px;font:400 46px/52px 'Google Sans Text';color:#DEFDF7}",
+      "trademark": false,
+      "neutral_variant": "Generic copy is fine (no brand)."
+    },
+    {
+      "id": "s5-action-chip",
+      "name": "Watch action chip with sparkle",
+      "kind": "chip/button",
+      "t0": 25.067,
+      "t1": 25.6,
+      "geometry": {
+        "at_25.55s_d528": "x 719-1198 (w 479), y ~455-631 (h ~176), radius ~80 (estimated)",
+        "sparkle": "45 px tall at d=629, 4-point star with concave sides (measured)",
+        "text_left": "811 at d=629",
+        "line_pitch": "51 px (measured)"
+      },
+      "colors": [
+        "interior #010C0D (measured)",
+        "rim light: top #122626, bottom #649793 with halftone sparkle along bottom (measured)",
+        "title #E0FAF6, subtitle #B3E2D9, sparkle #9DD0C5 (measured)"
+      ],
+      "typography": [
+        {
+          "text": "Add flight to / Fairbanks (FAI)",
+          "family": "Google Sans Medium 500",
+          "size_px": 44,
+          "line_height_px": 51,
+          "color": "#E0FAF6",
+          "note": "cap 32 px (measured at d=629)"
+        },
+        {
+          "text": "Sun 11:30AM",
+          "family": "Google Sans Medium",
+          "size_px": 40,
+          "color": "#B3E2D9",
+          "note": "(estimated)"
+        }
+      ],
+      "effects": [
+        "inner rim glow strongest along bottom edge with halftone dot glints (lit-from-below glass)",
+        "slight dark inner shadow at top creating 3D pill"
+      ],
+      "motion": [
+        "settles to watch centre; rim glow intensifies as it reaches centre (estimated)"
+      ],
+      "recipe": ".chip{border-radius:80px;background:#010C0D;box-shadow:inset 0 -3px 0 0 #649793, inset 0 -18px 28px -12px rgba(100,151,147,.55), inset 0 2px 0 rgba(18,38,38,1);padding:28px 40px 28px 110px;position:relative} .chip::before{4-point sparkle SVG 45px fill #9DD0C5 left 40px} + halftone strip masked to bottom 25%.",
+      "trademark": true,
+      "neutral_variant": "The 4-point sparkle is associated with Gemini; use a generic 'spark' variant (e.g. 6-point asterisk or rounded plus) and generic copy 'Add flight to Oslo (OSL)'."
+    },
+    {
+      "id": "s5-reply-buttons",
+      "name": "Watch reply buttons (emoji, mic, keyboard)",
+      "kind": "button-row",
+      "t0": 25.233,
+      "t1": 25.6,
+      "geometry": {
+        "at_25.55s": "3 circles ~115 px at x 835/960/1085, y ~729, clipped by display circle (measured approx)"
+      },
+      "colors": [
+        "disc #1D4E46 / #19423D (measured)",
+        "glyph #3FA08C-#397269 (measured approx)"
+      ],
+      "typography": [],
+      "effects": [
+        "rise in from bottom with scroll"
+      ],
+      "motion": [
+        "scroll"
+      ],
+      "recipe": "3x 115px circles background #1D4E46, gap 10px, Material Symbols mood / mic / keyboard 54px #3FA08C.",
+      "trademark": false,
+      "neutral_variant": "Generic."
+    },
+    {
+      "id": "s6-mosaic",
+      "name": "Phone mosaic close-up",
+      "kind": "layout/camera",
+      "t0": 25.617,
+      "t1": 26.683,
+      "geometry": {
+        "centre_screen_width": "824 (25.617) -> 746 (25.817) -> 702 (26.217) -> 666 px (26.683) at y=540 (measured)",
+        "layout": "centre phone column, side columns with two stacked phones; gutters ~58 px at final scale (estimated)"
+      },
+      "colors": [
+        "screen #0E251F top / #122D26 mid (measured)",
+        "gutter #04090C (measured)",
+        "phone rim teal 1-2 px"
+      ],
+      "typography": [],
+      "effects": [
+        "neighbour phones glow teal at bottoms; top-right phone uses full-colour brand icons (contrast accent)"
+      ],
+      "motion": [
+        "pull-back ease-out into linear drift (0.81x over 1067 ms) (measured)"
+      ],
+      "recipe": "CSS grid of device frames inside a .camera wrapper; animate transform:scale(1)->scale(.81) with cubic-bezier(.2,.6,.35,1) 1067ms.",
+      "trademark": true,
+      "neutral_variant": "Replace colourful Phone/Messages/Chrome icons and the G search pill with generic monochrome glyph discs and a plain search pill."
+    },
+    {
+      "id": "s6-crafting-text",
+      "name": "'Crafting your itinerary...' + percent counter",
+      "kind": "typography/progress",
+      "t0": 25.617,
+      "t1": 27.783,
+      "geometry": {
+        "S6_title": "cap 43-45 px -> ~60 px, line pitch 76 px, centred at x~963 (measured)",
+        "S6_percent": "digit cap 29 px -> ~40 px, y 390-429 (measured)",
+        "S7_title": "cap 26 px -> ~36 px, lines y 186-218 / 229-261 (measured)",
+        "S7_percent": "digit cap 17 px -> ~24 px, y 293-314 (measured)"
+      },
+      "colors": [
+        "title #BFD8D2 (S6) / #D6F1EA (S7) (measured)",
+        "percent #9CB1AC (measured)"
+      ],
+      "typography": [
+        {
+          "text": "Crafting your / itinerary...",
+          "family": "Google Sans Medium 500",
+          "size_px": 60,
+          "line_height_px": 76,
+          "color": "#D6F1EA",
+          "note": "centred"
+        },
+        {
+          "text": "NN% complete",
+          "family": "Google Sans Text Regular 400, slight positive tracking on digits",
+          "size_px": 40,
+          "color": "#9CB1AC"
+        }
+      ],
+      "effects": [],
+      "motion": [
+        "counter 14% (25.617) -> 31% (26.683): +1 every ~62 ms (measured)",
+        "counter 44% (26.75) -> 57% (27.75): +1 every ~77 ms (measured)",
+        "digit swaps are hard cuts, no roll"
+      ],
+      "recipe": "<h2>Crafting your<br>itinerary...</h2><p class=pct><span>14</span>% complete</p>; setInterval(()=>n++, 62) with font-variant-numeric: tabular-nums off (digits proportional), letter-spacing .02em.",
+      "trademark": false,
+      "neutral_variant": "Generic copy 'Planning your trip...'."
+    },
+    {
+      "id": "s6-morph-shape",
+      "name": "Morphing glossy loader shape",
+      "kind": "loader",
+      "t0": 25.617,
+      "t1": 27.783,
+      "geometry": {
+        "S6_center": "(956,740)->(955,709) (measured)",
+        "S6_cookie": "10 lobes, r_mean 152-162, lobe amplitude ~7 px (~4.6%) (measured)",
+        "S6_square": "4-fold, r_mean 149-166, harmonic-4 amplitude 15 px (~9.5%) + harmonic-8 1.5 px -> rounded square, corner radius ~30% of side (estimated)",
+        "S6_pebble": "2-fold oval, h2 amplitude 10 px at r 126 (measured)",
+        "S7_center": "(957,487)",
+        "S7_clover": "4 lobes, r_mean 89-97, amplitude 13.3-14 px (~15%) -> 4-leaf clover / soft cross (measured)"
+      },
+      "colors": [
+        "radial: centre #24F2D0, 0.4r #22E8C8, 0.6r #21DDBA, 0.85r #1BBE9F (lower side) / #20D4B1 (upper), rim highlight #20DEB9-#26E6CA within last 5% (measured)"
+      ],
+      "typography": [],
+      "effects": [
+        "soft inner glow + bright rim (glass gum-drop)",
+        "faint dotted halftone halo just outside the edge on the lit side (S6, measured visually)",
+        "mild motion blur during morph-spin frames 25.80-25.88 s"
+      ],
+      "motion": [
+        "cookie holds until 25.717 s; morph to rounded square over 6 frames (25.717-25.817) with ~+40 deg spin (measured)",
+        "square idles: rotation 28 -> 44 deg over 26.0-26.58 s = ~26 deg/s; size shrinks with camera (measured)",
+        "26.583-26.683 s: square morphs to pebble/oval (h4 15->4, h2 0->10) (measured)",
+        "S7: oval at 26.70 s morphs to clover by 26.80 s; then rotates -18 -> -1.7 deg over 26.95-27.75 s = ~20 deg/s (measured)"
+      ],
+      "recipe": "SVG <path> generated each frame from polar function r(theta)=R*(1 + a10*cos(10(theta-phi)) + a4*cos(4(theta-phi)) + a8*cos(8(theta-phi)) + a2*cos(2(theta-phi))). Keyframes: cookie {a10:.046}, square {a4:.095,a8:.01}, pebble {a2:.08,a4:.03}, clover {a4:.15,a8:.02}; interpolate coefficients with ease-in-out over 100 ms while phi += 40deg; idle phi += 26deg/s. Fill: radialGradient cx50% cy45% stops 0 #24F2D0, .45 #22E8C8, .7 #21D9B6, .92 #1BC09F, 1 #26E6CA; plus filter drop-shadow(0 0 18px rgba(36,242,208,.25)). (Material 3 Expressive shape library names: Cookie, Square, Pill/Oval, Clover-4 - generic geometry.)",
+      "trademark": false,
+      "neutral_variant": "Geometry is generic; reusable as-is."
+    },
+    {
+      "id": "s6-side-phones",
+      "name": "Side phones in mosaic (agent bar, home, status, chat header)",
+      "kind": "screens",
+      "t0": 25.617,
+      "t1": 26.683,
+      "geometry": {
+        "top_left": "dock discs + prompt pill showing '...mating task...' (Estimating task...) with glowing square stop button (measured visually)",
+        "top_right": "white circular full-colour app icons d~130 + dark search pill with G (measured visually)",
+        "bottom_left": "status bar signal/wifi/battery, punch-hole camera",
+        "bottom_right": "'9:30', back arrow, round avatar, '[contact name]'"
+      },
+      "colors": [
+        "prompt bar stop button glow #2B826F-like (estimated)",
+        "icons white #FFFFFF discs"
+      ],
+      "typography": [
+        {
+          "text": "Estimating task... (partially visible)",
+          "family": "Google Sans",
+          "size_px": 34,
+          "color": "#9DB9B3",
+          "note": "(estimated)"
+        }
+      ],
+      "effects": [
+        "prompt pill in 'running' state: placeholder replaced by status text and mic disc replaced by stop-square disc"
+      ],
+      "motion": [
+        "camera only"
+      ],
+      "recipe": "Reuse prompt-pill with state='running': text 'Working on task...', trailing 64px glow disc with 30px rounded-square outline glyph.",
+      "trademark": true,
+      "neutral_variant": "Generic icons; avatar -> initials disc; name -> 'Alex Rivera'; drop the G logo."
+    },
+    {
+      "id": "s7-phone-row",
+      "name": "Five-phone row",
+      "kind": "layout/device",
+      "t0": 26.7,
+      "t1": 27.783,
+      "geometry": {
+        "phone_outer": "466x1002 (x 726-1192, y 38-1040) (measured)",
+        "screen": "434x974 (x 743-1177, y 51-1025) (measured)",
+        "bezel": "~16 px (measured)",
+        "outer_radius": "~70 px (estimated)",
+        "pitch": "520 px, gap ~58 px (measured)",
+        "camera_hole": "~34 px circle at top centre (estimated)"
+      },
+      "colors": [
+        "frame #000 with 1 px teal rim (G 45-80) (measured)",
+        "screens #0E251F-#122D26 with teal bottom glow (measured)"
+      ],
+      "typography": [
+        {
+          "text": "9:30",
+          "family": "Google Sans Medium",
+          "size_px": 17,
+          "color": "#F2FFFE"
+        }
+      ],
+      "effects": [
+        "every screen has a teal glow rising from bottom edge; keyboards' top edge glows"
+      ],
+      "motion": [
+        "centre screen width 514 (26.70) -> 467 (26.80) -> 444 (27.00) -> 433 px (27.50) (measured) - decelerating pull-back then near-static drift"
+      ],
+      "recipe": "flex row gap 58px of 466x1002 frames centred; wrapper scale 1.19->1.0 with cubic-bezier(.1,.7,.2,1) 400 ms then linear .98 over 700 ms.",
+      "trademark": false,
+      "neutral_variant": "Generic."
+    },
+    {
+      "id": "s7-chat-keyboard",
+      "name": "Messaging thread + compose + keyboard",
+      "kind": "screen",
+      "t0": 26.7,
+      "t1": 27.783,
+      "geometry": {
+        "header": "back arrow, 40 px avatar, name cap 19 px (~26 px), call/video/more icons at y~140 (measured)",
+        "incoming_bubble": "dark pill, text cap ~18 px (~24 px) (measured)",
+        "outgoing_bubble": "x 1282-1683 (w 402), y ~397-483, radius ~28 (measured/estimated)",
+        "compose": "dark pill with (+) and 'RCS Message' placeholder; send disc d~60 at (1658,597) (measured)",
+        "keyboard": "4 rows qwerty, key glyph cap ~21 px, rows at y 724/792/860/927 (measured)"
+      },
+      "colors": [
+        "incoming #0B332A (measured)",
+        "outgoing #12C49D-#0ECEA5 with dark text (measured)",
+        "send #12D3A8 (measured)",
+        "compose #032119 (measured)",
+        "keyboard bg #04221A-#0E382E, key caps #2B6D5C-ish, key glyphs #B1F0E1 (measured)",
+        "chat bg #062922-#063127 (measured)"
+      ],
+      "typography": [
+        {
+          "text": "[contact name]",
+          "family": "Google Sans Regular",
+          "size_px": 26,
+          "color": "#CBE9E2"
+        },
+        {
+          "text": "Packing! How cold will it be? / Pack base layers and your heavy coat for sure. Seems like the lights peak at 2AM / Brrr want to shop for gear together?",
+          "family": "Google Sans Text Regular",
+          "size_px": 24,
+          "color": "#A1BFB7 (incoming) / #0B3F33 (outgoing, estimated)"
+        },
+        {
+          "text": "RCS Message",
+          "family": "Google Sans Text",
+          "size_px": 24,
+          "color": "#8CA7A0"
+        }
+      ],
+      "effects": [
+        "glowing teal line along the top of the keyboard panel"
+      ],
+      "motion": [
+        "camera only"
+      ],
+      "recipe": "Standard chat layout: bubbles border-radius 28px (outgoing) / 999px (single-line incoming); keyboard grid 10 columns, key 38x56 at this scale, radius 10, background rgba(43,109,92,.35).",
+      "trademark": true,
+      "neutral_variant": "Avatar of a real person -> initials disc; name -> generic; 'RCS Message' -> 'Message'."
+    },
+    {
+      "id": "s7-home-task",
+      "name": "Home screen with task card, agent status chip, search pill",
+      "kind": "screen",
+      "t0": 26.7,
+      "t1": 27.783,
+      "geometry": {
+        "status_bar": "'9:30' + dark pill (~52x30) with white 4-point sparkle at x~330 (measured visually)",
+        "task_card": "mini agent-task-card (scale ~0.44) at top",
+        "dock": "4 mint discs y~853",
+        "search_pill": "dark pill with G, mic, lens icons y~952"
+      },
+      "colors": [
+        "as s3/s4"
+      ],
+      "typography": [],
+      "effects": [],
+      "motion": [
+        "camera only"
+      ],
+      "recipe": "Compose agent-task-card (scale .44), dock-icon-disc x4, search pill (height 60, radius 30, #021A15).",
+      "trademark": true,
+      "neutral_variant": "Drop G logo and Gemini sparkle colours; status chip uses a generic dot-pulse."
+    },
+    {
+      "id": "s7-add-now",
+      "name": "'Add now' outlined pill + back arrow",
+      "kind": "button",
+      "t0": 26.7,
+      "t1": 27.783,
+      "geometry": {
+        "button": "x ~898-1020, y ~835-892 (h ~57) (measured approx)",
+        "label_cap": "13 px -> ~18 px (measured)"
+      },
+      "colors": [
+        "outline ~#3F6A62 (estimated)",
+        "label #D0EAE4 (measured)"
+      ],
+      "typography": [
+        {
+          "text": "Add now",
+          "family": "Google Sans Medium",
+          "size_px": 18,
+          "color": "#D0EAE4"
+        }
+      ],
+      "effects": [],
+      "motion": [],
+      "recipe": "outlined-pill-button small: height 57px, padding 0 26px, border 1px solid rgba(120,170,160,.35), radius 29px.",
+      "trademark": false,
+      "neutral_variant": "Generic."
+    }
+  ],
+  "palette": [
+    {
+      "name": "field-teal-black",
+      "hex": "#000E0F",
+      "role": "S1/S2 full-bleed background (flat; #010D0D-#021212 drift) (measured)"
+    },
+    {
+      "name": "stage-black",
+      "hex": "#04090C",
+      "role": "S3-S7 background and phone gutters (measured)"
+    },
+    {
+      "name": "mint",
+      "hex": "#10C9A0",
+      "role": "pill blob fill, inactive dots (measured)"
+    },
+    {
+      "name": "mint-cyan-mid",
+      "hex": "#10DBD8",
+      "role": "dot mid-activation tint (measured)"
+    },
+    {
+      "name": "cyan-active",
+      "hex": "#12E8FA",
+      "role": "activated pill in lens band (peak #13E9FB) (measured)"
+    },
+    {
+      "name": "cyan-rim",
+      "hex": "#12DDE2",
+      "role": "inner sheen on blob caps (measured)"
+    },
+    {
+      "name": "shape-core",
+      "hex": "#24F2D0",
+      "role": "morph-shape radial centre (measured)"
+    },
+    {
+      "name": "shape-mid",
+      "hex": "#21D9B6",
+      "role": "morph-shape mid radius (measured)"
+    },
+    {
+      "name": "shape-edge",
+      "hex": "#1BC09F",
+      "role": "morph-shape lower edge (rim light #26E6CA) (measured)"
+    },
+    {
+      "name": "dock-icon",
+      "hex": "#35A58B",
+      "role": "dock icon disc (top #329C85, bottom #3BAE93) (measured)"
+    },
+    {
+      "name": "dock-glyph",
+      "hex": "#0F3E36",
+      "role": "glyph on dock disc (measured)"
+    },
+    {
+      "name": "prompt-fill",
+      "hex": "#042921",
+      "role": "prompt pill translucent dark fill (measured)"
+    },
+    {
+      "name": "prompt-text",
+      "hex": "#9DB9B3",
+      "role": "placeholder text in prompt pill (measured)"
+    },
+    {
+      "name": "prompt-icon",
+      "hex": "#BEE2DA",
+      "role": "plus / waveform glyphs (measured)"
+    },
+    {
+      "name": "mic-glow",
+      "hex": "#2B826F",
+      "role": "lit mic button core (measured)"
+    },
+    {
+      "name": "screen-edge-glow",
+      "hex": "#77CFC8",
+      "role": "phone wallpaper inner glow at bottom/side edges (measured)"
+    },
+    {
+      "name": "home-indicator",
+      "hex": "#A0E5E2",
+      "role": "gesture bar (measured)"
+    },
+    {
+      "name": "device-rim",
+      "hex": "#1D473D",
+      "role": "1-2 px teal rim on device frame outer edge (measured)"
+    },
+    {
+      "name": "card-fill",
+      "hex": "#121E1A",
+      "role": "task card glass interior (measured)"
+    },
+    {
+      "name": "card-rim-glow",
+      "hex": "#223F3B",
+      "role": "task card side rim glow (measured)"
+    },
+    {
+      "name": "card-bottom-glow",
+      "hex": "#73DAD5",
+      "role": "task card bottom edge light line (measured)"
+    },
+    {
+      "name": "text-primary-on-dark",
+      "hex": "#DEF1EC",
+      "role": "titles on dark teal (measured)"
+    },
+    {
+      "name": "text-secondary-on-dark",
+      "hex": "#9CB1AC",
+      "role": "percent counter / secondary (measured)"
+    },
+    {
+      "name": "action-teal",
+      "hex": "#5BC3AC",
+      "role": "outlined button label (measured)"
+    },
+    {
+      "name": "progress-track-thin",
+      "hex": "#435D5B",
+      "role": "elapsed thin line (ramps to #5E7C79) (measured)"
+    },
+    {
+      "name": "progress-remaining",
+      "hex": "#849290",
+      "role": "thick remaining segment (measured)"
+    },
+    {
+      "name": "watch-surface",
+      "hex": "#000C0A",
+      "role": "watch display base (measured)"
+    },
+    {
+      "name": "watch-bubble",
+      "hex": "#0F2A25",
+      "role": "incoming message bubble on watch (measured)"
+    },
+    {
+      "name": "chip-rim",
+      "hex": "#649793",
+      "role": "action chip lit bottom rim (measured)"
+    },
+    {
+      "name": "sparkle",
+      "hex": "#9DD0C5",
+      "role": "4-point sparkle glyph on watch chip (measured)"
+    },
+    {
+      "name": "grid-screen",
+      "hex": "#122D26",
+      "role": "phone mosaic screen background (#0E251F top) (measured)"
+    },
+    {
+      "name": "bubble-out",
+      "hex": "#12C49D",
+      "role": "outgoing chat bubble, send button #12D3A8 (measured)"
+    },
+    {
+      "name": "bubble-in",
+      "hex": "#0B332A",
+      "role": "incoming chat bubble (measured)"
+    },
+    {
+      "name": "key-cap",
+      "hex": "#2B6D5C",
+      "role": "keyboard key highlight (keys sit on #04221A-#0E382E) (measured)"
+    },
+    {
+      "name": "halftone-dot",
+      "hex": "#2A5B56",
+      "role": "flow-field halftone dot peak colour (measured)"
+    }
+  ],
+  "motion_tokens": [
+    {
+      "name": "blob-genesis-stretch",
+      "duration_ms": 333,
+      "easing": "cubic-bezier(0.20,0.10,0.05,1.00) (measured fit, rms 0.009)",
+      "used_for": "pill width 220->692 px"
+    },
+    {
+      "name": "blob-height-settle",
+      "duration_ms": 167,
+      "easing": "cubic-bezier(0.35,0.05,0.10,1.00) (measured fit)",
+      "used_for": "pill height 220->320 px"
+    },
+    {
+      "name": "blob-pulse-spring",
+      "duration_ms": 283,
+      "easing": "spring k~550, c~13, m=1 (estimated from +10% overshoot, 133 ms peak->trough)",
+      "used_for": "second size pulse 716->962->871 px wide"
+    },
+    {
+      "name": "ghost-smear",
+      "duration_ms": 430,
+      "easing": "linear (measured, trail length 0->95 px)",
+      "used_for": "blurred cyan trail off right cap"
+    },
+    {
+      "name": "dot-dive",
+      "duration_ms": 1067,
+      "easing": "scale-rate exponential decay (5.75%/frame -> 0.5%/frame) then translateY accelerating 0 -> 100 px/frame (ease-in) (measured)",
+      "used_for": "camera dive along dot column into match cut"
+    },
+    {
+      "name": "prompt-bar-grow",
+      "duration_ms": 617,
+      "easing": "0.43x->0.78x in first 67 ms, then ease-out to 1.0 (measured approx)",
+      "used_for": "prompt pill scale-in after match cut"
+    },
+    {
+      "name": "momentum-slide",
+      "duration_ms": 900,
+      "easing": "exponential ease-out, tau ~200 ms, starts at 18 px/frame (measured); CSS approx cubic-bezier(0.15,0.75,0.25,1)",
+      "used_for": "phone bottom drifts down 131 px"
+    },
+    {
+      "name": "card-push-in",
+      "duration_ms": 500,
+      "easing": "ease-out ~cubic-bezier(0.25,0.6,0.4,1) (estimated)",
+      "used_for": "task card scale 0.80->1.00"
+    },
+    {
+      "name": "progress-advance",
+      "duration_ms": 533,
+      "easing": "linear ~750 px/s at card scale (measured)",
+      "used_for": "split point of progress bar"
+    },
+    {
+      "name": "watch-settle",
+      "duration_ms": 533,
+      "easing": "exponential ease-out tau ~150-200 ms, cut mid-flight (measured)",
+      "used_for": "watch zoom-out 638->523 px and content scroll to centre"
+    },
+    {
+      "name": "shape-morph",
+      "duration_ms": 100,
+      "easing": "ease-in-out, 6 frames, with +40 deg spin and slight motion blur (measured)",
+      "used_for": "cookie->square, square->pebble, pebble->clover"
+    },
+    {
+      "name": "shape-idle-spin",
+      "duration_ms": 1000,
+      "easing": "linear 26 deg/s (S6) / 20 deg/s (S7) (measured)",
+      "used_for": "loader shape idle rotation"
+    },
+    {
+      "name": "counter-tick",
+      "duration_ms": 62,
+      "easing": "step (hard digit swap) every 62 ms (S6, 16 %/s) / 77 ms (S7, 13 %/s) (measured)",
+      "used_for": "NN% complete label"
+    },
+    {
+      "name": "mosaic-pull-back",
+      "duration_ms": 1067,
+      "easing": "ease-out into constant drift (824->666 px screen width, 0.81x) (measured)",
+      "used_for": "S6 camera"
+    },
+    {
+      "name": "row-settle",
+      "duration_ms": 1083,
+      "easing": "decelerating pull-back 514->444 in 300 ms, then 0.1%/frame drift (measured)",
+      "used_for": "S7 camera"
+    },
+    {
+      "name": "cut-on-motion",
+      "duration_ms": 0,
+      "easing": "hard cut, velocity carried across (measured)",
+      "used_for": "every shot boundary in this segment"
+    }
+  ],
+  "components": [
+    {
+      "name": "liquid-pill-blob",
+      "purpose": "Centre-stage mint pill that is born from a dot, stretches, spring-pulses and smears a cyan ghost trail; the segment's hero 'agent energy' object."
+    },
+    {
+      "name": "activation-lens-column",
+      "purpose": "Vertical column of geometric-scaled dots with a fixed screen-space lens band that turns passing dots into cyan pills; a 'work in progress / thinking' visual."
+    },
+    {
+      "name": "halftone-flow-field",
+      "purpose": "Background staggered dot grid (16 px vertical, ~19 px horizontal pitch) whose dot radius and lattice are warped by slow flow noise."
+    },
+    {
+      "name": "device-frame-glow",
+      "purpose": "Black device frame (30 px bezel, 144 px screen radius at 1032 px width) with 1 px teal outer rim and teal wallpaper inner glow."
+    },
+    {
+      "name": "dock-icon-disc",
+      "purpose": "151 px mint disc with dark teal glyph, 241 px pitch, in a 4-up dock row."
+    },
+    {
+      "name": "prompt-pill",
+      "purpose": "Feather-edged dark translucent pill (830x190) with +, placeholder, lit mic disc and 3-bar waveform glyph."
+    },
+    {
+      "name": "mic-glow-button",
+      "purpose": "Soft radial teal disc (~120 px) behind a line mic glyph; the 'listening/ready' state."
+    },
+    {
+      "name": "agent-task-card",
+      "purpose": "Dark-glass floating card: app badge, bold title, status lines, split progress, two outlined pill actions, rim + halftone bottom glow."
+    },
+    {
+      "name": "split-progress",
+      "purpose": "Elapsed thin 3 px line + 27 px gap + thick 13 px rounded remaining bar; the split slides right linearly."
+    },
+    {
+      "name": "outlined-pill-button",
+      "purpose": "Full-radius 85 px tall button with 1.5 px low-contrast outline and teal medium label."
+    },
+    {
+      "name": "round-watch-display",
+      "purpose": "Bezel-less circular display with 1-2 px teal rim, content scrolling under a circular mask, right-edge scroll indicator."
+    },
+    {
+      "name": "watch-action-chip",
+      "purpose": "Wide rounded chip with sparkle glyph, 2-line title and teal subtitle, inner rim light strongest at the bottom with halftone sparkle."
+    },
+    {
+      "name": "morph-shape-loader",
+      "purpose": "Glossy radial-gradient teal shape that morphs through cookie / rounded-square / pebble / clover and idles with slow spin."
+    },
+    {
+      "name": "progress-counter-label",
+      "purpose": "'NN% complete' secondary label stepping +1 every 62-77 ms with hard swaps."
+    },
+    {
+      "name": "phone-mosaic",
+      "purpose": "Grid/row of phones (58 px gutters, 520 px pitch) with a slow pull-back to show many agent surfaces at once."
+    },
+    {
+      "name": "chat-thread-teal",
+      "purpose": "Messaging screen: incoming dark bubbles, mint outgoing bubble, compose pill, round mint send button."
+    },
+    {
+      "name": "keyboard-teal",
+      "purpose": "Dark teal soft keyboard with lighter key caps and a glowing top edge."
+    },
+    {
+      "name": "status-bar-agent-chip",
+      "purpose": "Status bar with time, a small dark pill holding a sparkle (agent running indicator), signal/wifi/battery."
+    }
+  ],
+  "reference_frames": [
+    "work/s06-agentic-teal/ref/a_blob_ghost_f072.png (t=22.483)",
+    "work/s06-agentic-teal/ref/b_dot_stack_f104.png (t=23.017)",
+    "work/s06-agentic-teal/ref/c_phone_dock_f175.png (t=24.200)",
+    "work/s06-agentic-teal/ref/d_task_notification_f222.png (t=24.983)",
+    "work/s06-agentic-teal/ref/e_watch_reply_f228.png (t=25.083)",
+    "work/s06-agentic-teal/ref/e_watch_chip_f256.png (t=25.550)",
+    "work/s06-agentic-teal/ref/f_crafting_cookie_f262.png (t=25.650)",
+    "work/s06-agentic-teal/ref/g_phone_row_f360.png (t=27.283)"
+  ]
+}

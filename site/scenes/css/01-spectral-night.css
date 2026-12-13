@@ -1,0 +1,67 @@
+/* Scene 01-spectral-night. Stage coordinates are 1920x1080 px; the notes scroll below the stage
+   (page layout from stage.css .ge-stage-page--notes). */
+
+/* The light field (WebGL or 2D fallback) sits under the DOM type. */
+.s01-light { z-index: 0; }
+
+.s01-group {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Plus and placeholder are stacks of fixed-blur copies (see the scene module): the copies add up
+   inside an isolated group, and the group composites normally over the light field. */
+.s01-stack { position: absolute; isolation: isolate; }
+.s01-layer { position: absolute; left: 0; top: 0; mix-blend-mode: plus-lighter; will-change: opacity; }
+.s01-plus .s01-layer { overflow: visible; }
+
+/* "Ask anything": Google Sans Flex, cap height 32.3 px (45.1 px at cap ratio 0.716), optical size 20,
+   weight 330 with 0.15 px tracking. Weight and tracking were fitted to the footage at 3.5 and 4.0 s:
+   stem ink width about 3.8 px (film 3.7; wght 400 gave 4.3) with the ink width kept at 253 px.
+   left/top put the ink box at x 588.2-844.1, cap top 522.4 and baseline 555.3 at rest. Spans stay
+   inline so kerning holds. */
+.s01-text {
+  left: 587.8px;
+  top: 512.4px;
+  margin: 0;
+  color: #fff;
+  font-family: 'Google Sans Flex', 'Inter Tight', Inter, system-ui, sans-serif;
+  font-weight: 330;
+  font-size: 45.1px;
+  line-height: 56px;
+  letter-spacing: 0.15px;
+  white-space: pre;
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  font-variation-settings: 'opsz' 20, 'wght' 330;
+}
+.s01-line { white-space: pre; }
+.s01-line span { position: relative; }
+
+/* ---- notes below the stage */
+.s01-notes {
+  box-sizing: border-box;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  color: #D8D8E0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.s01-eyebrow { margin: 0 0 8px; color: #8A8A96; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.s01-notes h1 { margin: 0 0 12px; color: #F2F2F6; font-size: 32px; line-height: 1.2; font-weight: 500; }
+.s01-lede { margin: 0 0 32px; color: #B9B9C4; font-size: 18px; }
+.s01-shots { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.s01-shots li { padding-left: 16px; border-left: 2px solid #26262E; }
+.s01-shots h2 { margin: 2px 0 6px; color: #F2F2F6; font-size: 20px; font-weight: 500; }
+.s01-shots p { margin: 0 0 8px; }
+.s01-tc { color: #7CC4FF; font-size: 13px; font-variant-numeric: tabular-nums; }
+.s01-tech { color: #9A9AA6; font-size: 14px; }
+.s01-notes code { font-size: .92em; color: #E6E6EE; }
+.s01-foot { margin-top: 40px; color: #8A8A96; font-size: 14px; }
+.s01-foot a { color: #7CC4FF; }

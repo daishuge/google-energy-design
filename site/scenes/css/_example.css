@@ -1,0 +1,10 @@
+/* Scene-local styles for _example. Stage coordinates are 1920x1080 px. */
+.ex-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 720px;
+  text-align: center;
+  color: #5F6368;
+  font-size: 28px;
+}

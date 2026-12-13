@@ -1,0 +1,1585 @@
+{
+ "segment": "s03-component-cloud",
+ "window": [
+  9.5,
+  14.7
+ ],
+ "notes": "frame k => t=9.300+(k-1)/60; cuts at 9.616667 and 10.716667 verified with ffmpeg scene filter. Cloud geometry quoted at frame 130 (t=11.450) unless noted; frame-86 framing is x1/1.42. Every number tagged (measured)/(estimated). 4fps contact-sheet labels appear ~+0.12s ahead of true PTS.",
+ "shots": [
+  {
+   "t0": 9.5,
+   "t1": 9.6,
+   "description": "Tail of previous shot (white field, gradient dome) - belongs to s02"
+  },
+  {
+   "t0": 9.617,
+   "t1": 10.7,
+   "description": "Hard cut to staggered rainbow bubble grid on white; diagonal ripple wave pops flat circles into squircles and settles them as larger gradient circles; centre sparkle bubble zooms in from 10.55"
+  },
+  {
+   "t0": 10.717,
+   "t1": 13.767,
+   "description": "Hard/match cut to black component cloud with additive blue flash (167ms); spring camera: C1 dolly-in x1.42 onto sparkle FAB hero; C2 pan up-right, mic stadium becomes hero (11.63); C3 pan up-left, Generate pressed and morphs into Generating pill with fill sweep, rotating glow rim and avatar carousel (12.70); Ask anything caret blinks"
+  },
+  {
+   "t0": 13.783,
+   "t1": 14.017,
+   "description": "Defocus blur-out 0->16px and fade to black (233ms linear)"
+  },
+  {
+   "t0": 13.933,
+   "t1": 14.7,
+   "description": "Multicolour 4-point spark tossed up from bottom, apex (950,200) at 14.383, spins clockwise and grows, falls out bottom ~14.83 into s04"
+  }
+ ],
+ "elements": [
+  {
+   "id": "grid-bg",
+   "name": "Bubble grid background",
+   "kind": "background",
+   "t0": 9.617,
+   "t1": 10.7,
+   "geometry": {
+    "fill": "full frame"
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "bg",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [],
+   "recipe": "background:#fff",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "ai-bubble",
+   "name": "AI action bubble (x33+)",
+   "kind": "icon-button",
+   "t0": 9.617,
+   "t1": 10.7,
+   "geometry": {
+    "diameter_rest_px": "238 (measured)",
+    "diameter_prewave_px": "206 (measured)",
+    "pitch_x_px": "274 (measured)",
+    "pitch_y_px": "236.5 (measured)",
+    "row_offset_px": "137 (measured)",
+    "row_centres_y": "66,303,540,777,1013 (measured)",
+    "even_row_x": "138+274i (measured)",
+    "odd_row_x": "1+274i (measured)",
+    "glyph_box": "0.36*d (80-88px) (measured)",
+    "glyph_stroke_px": "8 (estimated)",
+    "badge": "filled 4-pt star 28-32px at glyph top-right (estimated)"
+   },
+   "colors": [
+    {
+     "hex": "see md table 2.4 (33 bubbles pre/post)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#F0FFD6",
+     "role": "centre sparkle bubble post-wave",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#363E1F",
+     "role": "ink on light bubble",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#F7FFCB",
+     "role": "ink on dark bubble",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "post-wave two-tone gradient ~135deg + faint radial highlight (estimated)",
+    "inner radial glow during pop (estimated)"
+   ],
+   "motion": [
+    {
+     "property": "scale",
+     "detail": "anticipation 0.95 (~70ms) -> pop 1.26x pre (~130ms) -> hold 67ms -> relax to 1.155x pre",
+     "tag": "(measured)"
+    },
+    {
+     "property": "border-radius",
+     "detail": "circle -> squircle r~0.20-0.28*size -> circle (100ms)",
+     "tag": "(measured)/(estimated)"
+    },
+    {
+     "property": "translate",
+     "detail": "+60..90px along wave (down-right), return tau 160ms",
+     "tag": "(measured)"
+    },
+    {
+     "property": "wave",
+     "detail": "front normal 36deg below +x, 67ms per 274px column, peaks 9.617->10.100",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "absolute 238px circles; JS delay=(x*cos36+y*sin36)/3.3ms; keyframes bubble-pop 620ms (md 2.6); crossfade flat->gradient layers",
+   "trademark": false,
+   "neutral_variant": "Material Symbols or any open icon set + own sparkle badge + own rainbow palette"
+  },
+  {
+   "id": "centre-bubble-zoom",
+   "name": "Centre sparkle bubble end zoom",
+   "kind": "motion",
+   "t0": 10.55,
+   "t1": 10.7,
+   "geometry": {
+    "size_px": "237->267 by 10.683 (measured)",
+    "centre": "(960,540) (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#F2FCDC",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "scale",
+     "detail": "+12.7% in 133ms accelerating (ease-in), cut mid-move",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "scale ease-in into the cut; match-cut to fab-hero at same centre",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "blue-flash",
+   "name": "Additive blue flash at cut",
+   "kind": "effect",
+   "t0": 10.717,
+   "t1": 10.883,
+   "geometry": {
+    "coverage": "full frame"
+   },
+   "colors": [
+    {
+     "hex": "#324BB9",
+     "role": "additive overlay start",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "additive/linear-dodge overlay; components +(50,75,185) per channel (measured)"
+   ],
+   "motion": [
+    {
+     "property": "opacity",
+     "detail": "1->0 linear 167ms",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "full-frame div mix-blend-mode:plus-lighter background:#324BB9, opacity 1->0 167ms linear",
+   "trademark": false,
+   "neutral_variant": "any accent colour"
+  },
+  {
+   "id": "cloud-camera",
+   "name": "Component cloud camera",
+   "kind": "camera",
+   "t0": 10.717,
+   "t1": 13.767,
+   "geometry": {
+    "C1_zoom": "x1.42 about (955,540) (measured)",
+    "C2_pan": "(+380,-200)px, zoom x1.073 (measured)",
+    "C3_pan": "(-380,-270)px, zoom x0.983 (measured)",
+    "parallax_factors": "0.79..1.27 (measured); layers 0.8/0.95/1.05/1.25 (estimated)"
+   },
+   "colors": [
+    {
+     "hex": "#000000",
+     "role": "bg",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "depth darkening on far layers (measured)"
+   ],
+   "motion": [
+    {
+     "property": "zoom C1",
+     "detail": "cubic-bezier(0,.2,.3,1) 800ms / expo-out tau 208ms (cut mid-move)",
+     "tag": "(measured)"
+    },
+    {
+     "property": "pan C2 onset 11.633, C3 onset 12.717",
+     "detail": "spring omega 11-13 rad/s zeta 1.0-1.2, delay 50ms; t50 200-217ms, t90 433-450ms, t98 ~770ms",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "stage transform: translate(T*depth) scale(Z); CSS linear() spring approximation in md 3.1",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "list-group",
+   "name": "List group Create new / Templates",
+   "kind": "list",
+   "t0": 10.717,
+   "t1": 12.7,
+   "geometry": {
+    "row_f86": "417x80 (measured)",
+    "gap_px": "2 (measured)",
+    "outer_radius_f86": "32 (measured)",
+    "inner_radius_f86": "13 (measured)",
+    "f130": "592x114, gap 3, r45/18 (estimated)",
+    "icon_centre_inset_f86": "39 (measured)",
+    "text_inset_f86": "72 (measured)",
+    "arrow_inset_right_f86": "40 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#181C1D",
+     "role": "row fill",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#A8A8AD",
+     "role": "label",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Create new",
+     "size_px_f130": "38 (estimated)",
+     "cap_px": "27 (measured)",
+     "weight": "400 (estimated)",
+     "family": "Google Sans"
+    },
+    {
+     "text": "Templates",
+     "size_px_f130": "37 (estimated)",
+     "cap_px": "26 (measured)",
+     "weight": "400 (estimated)"
+    }
+   ],
+   "effects": [
+    "warm right-side cast after cut decaying 120ms (measured)"
+   ],
+   "motion": [],
+   "recipe": "grid gap 2px; first row radius 32/32/13/13, last 13/13/32/32; leading icon, label, trailing arrow",
+   "trademark": false,
+   "neutral_variant": "generic copy OK"
+  },
+  {
+   "id": "chip-entrance",
+   "name": "Assist chip Entrance",
+   "kind": "chip",
+   "t0": 10.717,
+   "t1": 12.8,
+   "geometry": {
+    "f86": "206x78 r39 (full) (measured)",
+    "f130": "303x114 (measured)",
+    "icon": "filled lightbulb 29x41 at f130 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#17161B",
+     "role": "fill",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#ECEBF1",
+     "role": "label+icon",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Entrance",
+     "size_px_f130": "34 (estimated)",
+     "cap_px": "24 (measured)",
+     "weight": "500 (estimated)"
+    }
+   ],
+   "effects": [],
+   "motion": [],
+   "recipe": "inline-flex pill radius 999px, gap .6em, padding 0 1.1em 0 .9em",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "chip-tune",
+   "name": "Assist chip Tune",
+   "kind": "chip",
+   "t0": 10.717,
+   "t1": 13.767,
+   "geometry": {
+    "f130": "205x98 r49 (measured)",
+    "icon": "tune sliders ~32px (estimated)"
+   },
+   "colors": [
+    {
+     "hex": "#131316",
+     "role": "fill",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#C5C5CA",
+     "role": "label",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Tune",
+     "size_px_f130": "28 (estimated)",
+     "cap_px": "20 (measured)",
+     "weight": "500 (estimated)"
+    }
+   ],
+   "effects": [],
+   "motion": [],
+   "recipe": "pill chip",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "chip-animate",
+   "name": "Assist chip Animate (primary)",
+   "kind": "chip",
+   "t0": 10.717,
+   "t1": 13.767,
+   "geometry": {
+    "f130": "231x79 r40 (full) (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#2F55BF",
+     "role": "fill f130",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#3667DD",
+     "role": "fill f265",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#B6CAF0",
+     "role": "label",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Animate",
+     "size_px_f130": "31 (estimated)",
+     "cap_px": "22 (measured)",
+     "weight": "500 (estimated)"
+    }
+   ],
+   "effects": [],
+   "motion": [],
+   "recipe": "primary pill chip with two-sparkle icon",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "chip-misc-f86",
+   "name": "Imagine / Queue / Express / Create image (blue-phase framing only)",
+   "kind": "chip",
+   "t0": 10.717,
+   "t1": 10.95,
+   "geometry": {
+    "imagine_f86": "170x59 r21 (measured)",
+    "queue_f86": "168x75 (measured)",
+    "express_f86": "127x55 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#67B4F9",
+     "role": "Imagine fill (blue phase)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#496FF8",
+     "role": "Queue fill (blue phase)",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Imagine",
+     "size_px_f86": "~22 (estimated)"
+    },
+    {
+     "text": "Queue"
+    },
+    {
+     "text": "Express"
+    },
+    {
+     "text": "Create image"
+    }
+   ],
+   "effects": [],
+   "motion": [],
+   "recipe": "pill chips with leading icon; Create image is a container-less text button",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "chip-file",
+   "name": "Input chip New_project_...",
+   "kind": "chip",
+   "t0": 10.717,
+   "t1": 12.7,
+   "geometry": {
+    "f130": "342x104 r43 (measured)",
+    "leading_icon": "31px (measured)",
+    "close_button": "43px circle (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#1D1F23",
+     "role": "fill",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#BBBCC0",
+     "role": "label",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#585C5D",
+     "role": "close circle",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "New_project_...",
+     "size_px_f130": "25 (estimated)",
+     "cap_px": "18 (measured)"
+    }
+   ],
+   "effects": [],
+   "motion": [],
+   "recipe": "radius 43px; padding 0 14px 0 30px; close button 43px circle",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "icon-buttons",
+   "name": "Icon button family (circle, wide stadium, tall stadium, rounded tile)",
+   "kind": "icon-button",
+   "t0": 10.717,
+   "t1": 13.767,
+   "geometry": {
+    "glyph_ratio": "0.33-0.40 of short side (measured)",
+    "instances": "md table 3.5.4: heart 93, up-arrow 92x144, crop 73, film 157x89, briefcase 86, lightning 134, pinwheel 133x223 r39, cake 197x137 r33, ... (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#1C2D73",
+     "role": "navy container",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#3866E7",
+     "role": "primary container",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#2A4BA8",
+     "role": "primary-mid (far)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#151419",
+     "role": "neutral tile",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#A1BFF5",
+     "role": "glyph on navy",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "depth darkening on far instances (measured)"
+   ],
+   "motion": [],
+   "recipe": "one centred glyph; shapes: border-radius 50% / 999px / 17-30% of short side",
+   "trademark": false,
+   "neutral_variant": "any open icon set"
+  },
+  {
+   "id": "fab-hero",
+   "name": "Sparkle FAB (hero C1)",
+   "kind": "fab",
+   "t0": 10.717,
+   "t1": 12.0,
+   "geometry": {
+    "f86_d": "146 (measured)",
+    "f130_d": "308 (measured)",
+    "own_scale": "x1.49 (measured)",
+    "glyph": "white 4-pt star 102px = 0.33d (measured)",
+    "after_deactivate_d": "196 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#618FF9",
+     "role": "f86 flat",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#94E4FB",
+     "role": "flash peak f95",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#4678F3",
+     "role": "top",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#4373EA",
+     "role": "centre",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#7BB3FA",
+     "role": "bottom glow",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#1C2D73",
+     "role": "inactive",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "bottom-lit gradient + slight right-edge brightening (measured)"
+   ],
+   "motion": [
+    {
+     "property": "scale+colour on",
+     "detail": "t50 183ms t90 483ms; flash peak +170-200ms",
+     "tag": "(measured)"
+    },
+    {
+     "property": "scale+colour off (C2)",
+     "detail": "308->196, spring omega 20 zeta 1.4, 90% in 350ms",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "radial(120% 70% at 55% 105%, #7BB3FA, #5E8DF7 35%, transparent 65%) over linear(#4678F3,#4373EA,#4F84F0); cyan overlay flash",
+   "trademark": false,
+   "neutral_variant": "generic white sparkle glyph is fine"
+  },
+  {
+   "id": "mic-stadium",
+   "name": "Mic stadium (hero C2)",
+   "kind": "icon-button",
+   "t0": 10.717,
+   "t1": 13.767,
+   "geometry": {
+    "rest_f130": "252x205 r101 (measured)",
+    "hero_f200": "370x300 r149 (measured)",
+    "dim_f265": "287x234 r117 (measured)",
+    "glyph_rest": "31x44 (measured)",
+    "glyph_hero": "46x66 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#1D2F79",
+     "role": "rest",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#70D0FA",
+     "role": "flash f158",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#396AEA",
+     "role": "hero body",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#6B9EF5",
+     "role": "hero bottom",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#CCE8FD",
+     "role": "hero glyph",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "bottom-lit gradient (measured)"
+   ],
+   "motion": [
+    {
+     "property": "grow",
+     "detail": "x1.47 spring omega 8.6 zeta 0.95; t50 233ms t90 500ms",
+     "tag": "(measured)"
+    },
+    {
+     "property": "shrink (C3)",
+     "detail": "x0.77 spring omega 10.8 zeta .93",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "border-radius 999px; same layered gradient as fab-hero",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "slider",
+   "name": "Expressive slider with inset icon",
+   "kind": "slider",
+   "t0": 10.717,
+   "t1": 13.767,
+   "geometry": {
+    "active_f130": "170x86 (measured)",
+    "handle": "14x96 r7 (measured)",
+    "inactive": "152x84 (measured)",
+    "gap_px": "4-6 (estimated)",
+    "outer_r": "24-30 (measured)/(estimated)",
+    "inner_r": "6 (estimated)",
+    "end_icon": "32px, 36px from right end (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#3666E4",
+     "role": "active track",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#3764DE",
+     "role": "handle",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#1D2E76",
+     "role": "inactive track",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#D5E1F9",
+     "role": "end icon",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "none",
+     "detail": "static",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "flex row gap 5px; radii 28/6/6/28 and 6/28/28/6",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "button-generate",
+   "name": "Tonal pill button Generate",
+   "kind": "button",
+   "t0": 10.717,
+   "t1": 12.85,
+   "geometry": {
+    "f130": "291x127 r64 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#151419",
+     "role": "fill",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#A3A3A9",
+     "role": "label",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#F1E6BC",
+     "role": "label pressed",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#221C16",
+     "role": "fill warm press",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Generate",
+     "size_px_f130": "42 (estimated)",
+     "cap_px": "30 (measured)",
+     "weight": "400 (estimated)"
+    }
+   ],
+   "effects": [
+    "warm press highlight (measured)"
+   ],
+   "motion": [
+    {
+     "property": "label colour",
+     "detail": "grey->cream at 12.683-12.717 (50ms), hold ~100ms, -> white by 12.883",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "pill; on press animate color to #F1E6BC and add warm inner gradient",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "generating-pill",
+   "name": "Generating pill (hero C3)",
+   "kind": "loader-pill",
+   "t0": 12.817,
+   "t1": 13.767,
+   "geometry": {
+    "body_px": "556x160 r80 at (688-1245,476-636) f262 (measured)",
+    "pad_left": "65 (measured)",
+    "pad_right": "59 (measured)",
+    "label_avatar_gap": "45 (measured)",
+    "avatar_d": "43-44 (measured)",
+    "avatar_step": "38 (measured)",
+    "width_growth": "296->574 (x1.8+), h 134->160 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#17161B",
+     "role": "body",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#FFFFFF",
+     "role": "label",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#3C8BF9",
+     "role": "sweep left",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#54CFF9",
+     "role": "sweep right cyan",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#4F78D8",
+     "role": "rim core",
+     "tag": "(estimated)"
+    },
+    {
+     "hex": "#376AE7",
+     "role": "rim head sample",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Generating",
+     "size_px": "56 (estimated)",
+     "cap_px": "40 (measured)",
+     "weight": "400 (estimated)",
+     "color": "#FFFFFF"
+    }
+   ],
+   "effects": [
+    "rim glow: 50% at 8px outside, 10% at 19px, inner glow 25% at 16px (measured)",
+    "comet arc ~35-45% perimeter, clockwise (measured)",
+    "left-cap bulge / sloped bottom during sweep (measured)"
+   ],
+   "motion": [
+    {
+     "property": "width",
+     "detail": "start 12.817, full 13.083, overshoot +3-5% ~13.28; cubic-bezier(.7,0,.15,1.05) 450ms from 12.683",
+     "tag": "(measured)"
+    },
+    {
+     "property": "fill sweep",
+     "detail": "blue in L->R 12.85-12.98, cyan peak 13.03, drain L->R 13.10-13.28",
+     "tag": "(measured)"
+    },
+    {
+     "property": "rim rotation",
+     "detail": "period ~1.1s clockwise",
+     "tag": "(estimated)"
+    },
+    {
+     "property": "avatar carousel",
+     "detail": "step 300ms, left insert, ~60ms fades",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "stadium #17161B; ::before/::after masked conic-gradient ring animated via @property --rim 1.1s linear, blurred copy screen-blended; background-size sweep keyframes 470ms; avatars 44px with -6px overlap",
+   "trademark": true,
+   "neutral_variant": "replace product-icon avatars with generic glyph circles or coloured dots (#5B8DEF,#F2B33D,#E8566C,#3CC48F); keep 3-slot 300ms carousel"
+  },
+  {
+   "id": "loader",
+   "name": "Expressive circular loading indicator",
+   "kind": "progress",
+   "t0": 10.717,
+   "t1": 13.767,
+   "geometry": {
+    "outer_d_f130": "172 (measured)",
+    "stroke": "34 (estimated)",
+    "track_capsule": "46x48 (measured)",
+    "arc_deg": "300 -> 240 over segment (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#294BA6",
+     "role": "active arc",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#17255B",
+     "role": "track capsule",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "arc length",
+     "detail": "shrinks ~20deg/s, tail fixed near 12 o clock +10deg",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "SVG circle r69 sw34 round caps pathLength360 dasharray 300 60 -> 240 120; second circle dasharray 18 342",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "toggle-yes",
+   "name": "Toggle with check thumb and label Yes",
+   "kind": "toggle",
+   "t0": 10.717,
+   "t1": 12.7,
+   "geometry": {
+    "track_f130": "164x58 r29 (measured)",
+    "thumb_d": "39 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#142559",
+     "role": "track",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#9FA1AE",
+     "role": "thumb",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#8097C1",
+     "role": "label",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Yes",
+     "size_px_f130": "24 (estimated)",
+     "cap_px": "17 (measured)"
+    }
+   ],
+   "effects": [],
+   "motion": [],
+   "recipe": "pill track, 39px thumb inset 4px, check glyph, label centred",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "segmented-dollars",
+   "name": "Segmented button group $ / $$ / $$$",
+   "kind": "segmented-button",
+   "t0": 10.717,
+   "t1": 12.7,
+   "geometry": {
+    "f86": "159x80, 158x79, 105+ clipped, gap ~3 (measured)",
+    "outer_r": "40 (measured)",
+    "inner_r": "30 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#5C9DF9",
+     "role": "selected (blue phase)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#16235A",
+     "role": "unselected dark f130",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#7790B4",
+     "role": "glyph dark",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "$"
+    },
+    {
+     "text": "$$"
+    },
+    {
+     "text": "$$$"
+    }
+   ],
+   "effects": [],
+   "motion": [],
+   "recipe": "flex gap 3px, outer radius full, inner ~30px, check icon on selected",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "glass-tile",
+   "name": "Glass tile with specular edge",
+   "kind": "tile",
+   "t0": 10.717,
+   "t1": 10.95,
+   "geometry": {
+    "f86": "156x156 r~40 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#445BCB",
+     "role": "body in blue phase (near-transparent)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#69A0FD",
+     "role": "edge highlight",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "bottom-right specular rim (measured)"
+   ],
+   "motion": [],
+   "recipe": "backdrop-filter blur(20px); rgba(255,255,255,.04); inset highlight box-shadows",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "media-stack",
+   "name": "GIF / Main image card stack",
+   "kind": "card",
+   "t0": 10.717,
+   "t1": 10.95,
+   "geometry": {
+    "f86": "~172x167 (measured)",
+    "radius": "~30 (estimated)",
+    "back_card_rotation": "+4deg (estimated)"
+   },
+   "colors": [
+    {
+     "hex": "#445BCB",
+     "role": "blue phase",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "GIF"
+    },
+    {
+     "text": "Main image",
+     "size_px_f86": "~22 (estimated)"
+    }
+   ],
+   "effects": [],
+   "motion": [],
+   "recipe": "two stacked rounded cards, back rotated",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "prompt-field",
+   "name": "Ask anything field with caret",
+   "kind": "text-field",
+   "t0": 12.85,
+   "t1": 13.767,
+   "geometry": {
+    "top_left": "(1384,925) (measured)",
+    "radius": "79 (measured)",
+    "caret": "3x38 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#101012",
+     "role": "fill",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#3A3B3D",
+     "role": "placeholder",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#E6E6E6",
+     "role": "caret",
+     "tag": "(estimated)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Ask anything",
+     "size_px": "37 (estimated)",
+     "cap_px": "26 (measured)"
+    }
+   ],
+   "effects": [],
+   "motion": [
+    {
+     "property": "caret opacity",
+     "detail": "on ~90ms / off ~500ms (period 600ms)",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "rounded textarea; fake caret steps(1) 600ms",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "defocus-out",
+   "name": "Defocus blur-out",
+   "kind": "transition",
+   "t0": 13.783,
+   "t1": 14.017,
+   "geometry": {
+    "blur_sigma_px": "0->16 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#000000",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    {
+     "property": "filter",
+     "detail": "blur 0->16px + brightness 1->0, linear 233ms",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "@keyframes defocus{to{filter:blur(16px) brightness(0)}} 240ms linear; spark layer above",
+   "trademark": false,
+   "neutral_variant": "same"
+  },
+  {
+   "id": "spark-toss",
+   "name": "Multicolour 4-point spark toss",
+   "kind": "sparkle",
+   "t0": 13.933,
+   "t1": 14.7,
+   "geometry": {
+    "valley_ratio": "0.53 (measured)",
+    "tip_R": "49 -> 76 (apex) -> 100 (measured)",
+    "apex": "(950,200) at 14.383 (measured)",
+    "entry": "from below bottom edge ~13.93 (measured)",
+    "exit": "out bottom ~14.83 (measured)"
+   },
+   "colors": [
+    {
+     "hex": "#4B9FDD",
+     "role": "tip upper-right (blue)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#3AD4A2",
+     "role": "tip (green)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#DCD144",
+     "role": "tip (yellow)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#D56386",
+     "role": "tip (red/pink)",
+     "tag": "(measured)"
+    },
+    {
+     "hex": "#64C1FB",
+     "role": "centre",
+     "tag": "(measured)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "bloom: luminance to ~10% within 20-30px (measured)",
+    "vertical motion blur in fast frames (measured)"
+   ],
+   "motion": [
+    {
+     "property": "translateY",
+     "detail": "rise ~450ms ease-out, fall ~450ms ease-in",
+     "tag": "(measured)"
+    },
+    {
+     "property": "rotate",
+     "detail": "clockwise ~230deg total; 550deg/s entry, 190deg/s apex, 245deg/s fall",
+     "tag": "(measured)"
+    },
+    {
+     "property": "scale",
+     "detail": "x2.0 over toss",
+     "tag": "(measured)"
+    }
+   ],
+   "recipe": "SVG star path M0,-1 Q.22,-.22 1,0 Q.22,.22 0,1 Q-.22,.22 -1,0 Q-.22,-.22 0,-1Z clipped conic gradient + radial centre; drop-shadow bloom; WAAPI keyframes from md table",
+   "trademark": true,
+   "neutral_variant": "different silhouette (valley 0.42, rounded tips) with 2-3 colour custom gradient (#7AA2FF->#B48CFF->#FF9FD1); keep toss+spin+bloom"
+  }
+ ],
+ "palette": [
+  {
+   "name": "white",
+   "hex": "#FFFFFF",
+   "role": "bubble grid bg"
+  },
+  {
+   "name": "black",
+   "hex": "#000000",
+   "role": "cloud bg / spark bg"
+  },
+  {
+   "name": "blue-flash",
+   "hex": "#324BB9",
+   "role": "additive cut flash"
+  },
+  {
+   "name": "warm-residual",
+   "hex": "#221D19",
+   "role": "transient warm surface"
+  },
+  {
+   "name": "surface-neutral",
+   "hex": "#151419",
+   "role": "neutral buttons/tiles"
+  },
+  {
+   "name": "surface-neutral-2",
+   "hex": "#17161B",
+   "role": "chips, Generating pill"
+  },
+  {
+   "name": "surface-list",
+   "hex": "#181C1D",
+   "role": "list rows"
+  },
+  {
+   "name": "surface-chip-file",
+   "hex": "#1D1F23",
+   "role": "file chip"
+  },
+  {
+   "name": "surface-deep",
+   "hex": "#101012",
+   "role": "far tiles, prompt field"
+  },
+  {
+   "name": "navy-container",
+   "hex": "#1C2D73",
+   "role": "inactive icon buttons/heroes"
+  },
+  {
+   "name": "primary",
+   "hex": "#3866E7",
+   "role": "primary icon buttons, slider active"
+  },
+  {
+   "name": "primary-mid",
+   "hex": "#2A4BA8",
+   "role": "far primary, loader arc"
+  },
+  {
+   "name": "primary-chip",
+   "hex": "#2F55BF",
+   "role": "Animate chip"
+  },
+  {
+   "name": "hero-top",
+   "hex": "#3C6CEC",
+   "role": "hero gradient top"
+  },
+  {
+   "name": "hero-bottom",
+   "hex": "#73AEF6",
+   "role": "hero gradient bottom glow"
+  },
+  {
+   "name": "hero-flash",
+   "hex": "#94E4FB",
+   "role": "activation flash peak"
+  },
+  {
+   "name": "sweep-blue",
+   "hex": "#3C8BF9",
+   "role": "Generating fill sweep"
+  },
+  {
+   "name": "sweep-cyan",
+   "hex": "#54CFF9",
+   "role": "Generating fill sweep right"
+  },
+  {
+   "name": "rim-glow",
+   "hex": "#4F78D8",
+   "role": "Generating rim core (estimated)"
+  },
+  {
+   "name": "on-neutral",
+   "hex": "#A8A8AD",
+   "role": "labels on neutral"
+  },
+  {
+   "name": "on-neutral-strong",
+   "hex": "#ECEBF1",
+   "role": "strong label"
+  },
+  {
+   "name": "on-neutral-mid",
+   "hex": "#C5C5CA",
+   "role": "chip label"
+  },
+  {
+   "name": "on-primary-soft",
+   "hex": "#B6CAF0",
+   "role": "label on primary chip"
+  },
+  {
+   "name": "on-navy-soft",
+   "hex": "#8097C1",
+   "role": "label on navy"
+  },
+  {
+   "name": "on-navy-glyph",
+   "hex": "#A1BFF5",
+   "role": "glyph on navy"
+  },
+  {
+   "name": "placeholder",
+   "hex": "#3A3B3D",
+   "role": "prompt placeholder"
+  },
+  {
+   "name": "press-cream",
+   "hex": "#F1E6BC",
+   "role": "pressed label"
+  },
+  {
+   "name": "close-chip",
+   "hex": "#585C5D",
+   "role": "chip close circle"
+  },
+  {
+   "name": "spark-blue",
+   "hex": "#4B9FDD",
+   "role": "spark tip"
+  },
+  {
+   "name": "spark-green",
+   "hex": "#3AD4A2",
+   "role": "spark tip"
+  },
+  {
+   "name": "spark-yellow",
+   "hex": "#DCD144",
+   "role": "spark tip"
+  },
+  {
+   "name": "spark-red",
+   "hex": "#D56386",
+   "role": "spark tip"
+  },
+  {
+   "name": "spark-centre",
+   "hex": "#64C1FB",
+   "role": "spark centre"
+  },
+  {
+   "name": "bubble-folder-a",
+   "hex": "#1166A8",
+   "role": "example bubble gradient start"
+  },
+  {
+   "name": "bubble-folder-b",
+   "hex": "#4B7FE6",
+   "role": "example bubble gradient end"
+  },
+  {
+   "name": "bubble-search",
+   "hex": "#EE3367",
+   "role": "example bubble"
+  },
+  {
+   "name": "bubble-send",
+   "hex": "#15FAA1",
+   "role": "example bubble"
+  },
+  {
+   "name": "bubble-wifi",
+   "hex": "#F8FF1D",
+   "role": "example bubble"
+  },
+  {
+   "name": "bubble-moon",
+   "hex": "#9C2AAD",
+   "role": "example bubble"
+  }
+ ],
+ "motion_tokens": [
+  {
+   "name": "cut",
+   "duration_ms": 0,
+   "easing": "none",
+   "used_for": "shot changes 9.617, 10.717"
+  },
+  {
+   "name": "flash-additive-decay",
+   "duration_ms": 167,
+   "easing": "linear",
+   "used_for": "#324BB9 additive overlay at cut"
+  },
+  {
+   "name": "warm-residual-decay",
+   "duration_ms": 120,
+   "easing": "ease-out (estimated)",
+   "used_for": "neutral surfaces warm->neutral"
+  },
+  {
+   "name": "bubble-wave-sweep",
+   "duration_ms": 500,
+   "easing": "linear front, 67ms per 274px column, normal 36deg",
+   "used_for": "grid ripple"
+  },
+  {
+   "name": "bubble-pop",
+   "duration_ms": 300,
+   "easing": "anticipation -5% then fast-out; cubic-bezier(.3,0,.2,1) (estimated)",
+   "used_for": "circle->squircle->circle x1.26"
+  },
+  {
+   "name": "bubble-settle-drift",
+   "duration_ms": 500,
+   "easing": "exponential tau 160ms",
+   "used_for": "offset return after pop"
+  },
+  {
+   "name": "bubble-end-zoom",
+   "duration_ms": 133,
+   "easing": "ease-in",
+   "used_for": "centre bubble zoom before cut"
+  },
+  {
+   "name": "camera-dolly-in",
+   "duration_ms": 800,
+   "easing": "cubic-bezier(0,.2,.3,1) / expo-out tau 208ms",
+   "used_for": "C1 zoom x1.42"
+  },
+  {
+   "name": "camera-pan-spring",
+   "duration_ms": 1100,
+   "easing": "spring omega 12 rad/s zeta 1.1 delay 50ms; linear(0,.192 6%,.464 12%,.668 19%,.8 25%,.881 31%,.929 38%,.958 44%,.975 50%,.986 56%,.991 62%,.995 69%,.997 75%,.998 81%,.999 88%,1)",
+   "used_for": "C2, C3 pans"
+  },
+  {
+   "name": "hero-grow",
+   "duration_ms": 1000,
+   "easing": "spring omega 8.6 zeta 0.95 (t50 233ms, t90 500ms)",
+   "used_for": "hero activation scale"
+  },
+  {
+   "name": "hero-flash",
+   "duration_ms": 350,
+   "easing": "peak at 170-200ms, ease-in-out (estimated)",
+   "used_for": "cyan activation flash"
+  },
+  {
+   "name": "hero-shrink",
+   "duration_ms": 600,
+   "easing": "spring omega 20 zeta 1.4 (90% at 350ms)",
+   "used_for": "previous hero deactivation"
+  },
+  {
+   "name": "press-warm",
+   "duration_ms": 150,
+   "easing": "50ms in, ~100ms hold",
+   "used_for": "Generate press label cream"
+  },
+  {
+   "name": "pill-widen",
+   "duration_ms": 450,
+   "easing": "cubic-bezier(.7,0,.15,1.05)",
+   "used_for": "Generate->Generating width x1.8"
+  },
+  {
+   "name": "fill-sweep",
+   "duration_ms": 470,
+   "easing": "ease-out in / ease-in out (estimated)",
+   "used_for": "blue/cyan wipe and drain L->R"
+  },
+  {
+   "name": "rim-comet",
+   "duration_ms": 1100,
+   "easing": "linear (estimated period)",
+   "used_for": "Generating glow ring clockwise"
+  },
+  {
+   "name": "avatar-step",
+   "duration_ms": 300,
+   "easing": "60ms fades, ease-out (estimated)",
+   "used_for": "3-slot avatar carousel"
+  },
+  {
+   "name": "caret-blink",
+   "duration_ms": 600,
+   "easing": "steps(1), ~90ms on",
+   "used_for": "prompt caret"
+  },
+  {
+   "name": "loader-arc-shrink",
+   "duration_ms": 3000,
+   "easing": "linear ~20deg/s",
+   "used_for": "expressive loader"
+  },
+  {
+   "name": "defocus-out",
+   "duration_ms": 233,
+   "easing": "linear",
+   "used_for": "blur 0->16px + fade to black"
+  },
+  {
+   "name": "spark-toss",
+   "duration_ms": 900,
+   "easing": "rise out-expo 450ms / fall in-cubic 450ms (curves estimated, timings measured)",
+   "used_for": "spark rise/fall, x2 scale, 230deg CW spin"
+  }
+ ],
+ "components": [
+  {
+   "name": "bubble-grid",
+   "purpose": "Staggered rainbow grid of circular AI-action buttons with a diagonal pop/ripple wave."
+  },
+  {
+   "name": "ai-action-bubble",
+   "purpose": "Circular icon button with sparkle badge, flat->gradient energised state and squircle pop."
+  },
+  {
+   "name": "component-cloud",
+   "purpose": "Black stage of floating components on parallax depth layers with a spring camera that hops between heroes."
+  },
+  {
+   "name": "hero-focus",
+   "purpose": "Behaviour: scale x1.5 + cyan flash + bottom-lit blue gradient; inverse for deactivation."
+  },
+  {
+   "name": "fab-sparkle",
+   "purpose": "Large circular FAB with 4-point star glyph and hero gradient."
+  },
+  {
+   "name": "mic-stadium",
+   "purpose": "Wide stadium voice button with hero state."
+  },
+  {
+   "name": "list-group-expressive",
+   "purpose": "Stacked rows, big outer / small inner radii, 2px gap; leading icon, label, trailing arrow."
+  },
+  {
+   "name": "assist-chip",
+   "purpose": "Pill chip with leading filled icon, neutral or primary tone."
+  },
+  {
+   "name": "input-chip-file",
+   "purpose": "File chip with doc icon, truncated name and circular close button."
+  },
+  {
+   "name": "icon-button-shapes",
+   "purpose": "Circle / wide stadium / tall stadium / rounded tile icon buttons in navy, primary, neutral tones."
+  },
+  {
+   "name": "button-tonal-pill",
+   "purpose": "Large neutral pill button with warm press state."
+  },
+  {
+   "name": "generating-pill",
+   "purpose": "Loading pill: fill sweep on enter, rotating glow-rim comet, avatar carousel."
+  },
+  {
+   "name": "glow-rim",
+   "purpose": "Reusable masked conic/dash comet border with blur bloom."
+  },
+  {
+   "name": "avatar-carousel",
+   "purpose": "3-slot overlapping avatar stack, left-insert every 300ms."
+  },
+  {
+   "name": "slider-expressive",
+   "purpose": "Split-track slider with bar handle and inset end icon."
+  },
+  {
+   "name": "segmented-button-group",
+   "purpose": "Connected rounded buttons with check on the selected item."
+  },
+  {
+   "name": "toggle-labeled",
+   "purpose": "Switch with check thumb and inline label."
+  },
+  {
+   "name": "loader-expressive",
+   "purpose": "Thick-stroke circular progress with detached track capsule."
+  },
+  {
+   "name": "prompt-field",
+   "purpose": "Large rounded dark input with dim placeholder and blinking caret."
+  },
+  {
+   "name": "glass-tile",
+   "purpose": "Translucent tile with specular edge highlight."
+  },
+  {
+   "name": "additive-flash",
+   "purpose": "Full-frame additive colour flash that decays linearly (cut sweetener)."
+  },
+  {
+   "name": "defocus-transition",
+   "purpose": "Blur 0->16px + fade to black over ~240ms."
+  },
+  {
+   "name": "spark-toss",
+   "purpose": "4-point gradient star thrown through frame with spin, scale and bloom (neutral palette)."
+  }
+ ]
+}

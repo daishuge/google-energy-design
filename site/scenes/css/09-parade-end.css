@@ -1,0 +1,22 @@
+/* 09-parade-end: shot notes below the stage. The page layout (stage fills the first viewport,
+   notes scroll below it) comes from stage.css `.ge-stage-page--notes`; only the notes are styled here. */
+
+.p09-notes {
+  max-width: 880px; margin: 0 auto; padding: 56px 24px 96px;
+  color: #D9D9E0; font-size: 16px; line-height: 1.6;
+}
+.p09-eyebrow { margin: 0 0 8px; color: #8A8A96; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+.p09-notes h1 { margin: 0 0 12px; color: #F4F4F8; font-size: 40px; line-height: 1.15; font-weight: 500; }
+.p09-notes h2 { margin: 40px 0 12px; color: #F4F4F8; font-size: 22px; font-weight: 500; }
+.p09-lede { margin: 0 0 28px; color: #B8B8C4; font-size: 18px; }
+.p09-shots, .p09-tech { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.p09-shots li { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding-top: 16px; border-top: 1px solid #1F1F26; }
+.p09-shots p { margin: 0; }
+.p09-tc { color: #7CC4FF; font-variant-numeric: tabular-nums; font-size: 14px; padding-top: 2px; }
+.p09-notes b { color: #F4F4F8; font-weight: 500; }
+.p09-notes code, .p09-notes kbd { font: 13px var(--ge-font-mono); background: #17171D; padding: 1px 5px; border-radius: 4px; }
+.p09-muted { margin-top: 32px; color: #8A8A96; font-size: 14px; }
+@media (max-width: 640px) {
+  .p09-shots li { grid-template-columns: 1fr; gap: 4px; }
+  .p09-notes h1 { font-size: 30px; }
+}

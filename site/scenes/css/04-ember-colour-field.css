@@ -1,0 +1,146 @@
+/* 04-ember-colour-field — scene-local styles. Stage coordinates are 1920x1080 px.
+   Phone geometry is the rest pose at 15.483 s (s04 E2-E6); the bar uses H units (s04 E7). */
+
+/* ---------- page: stage + notes use the harness variant (.ge-stage-page--notes, .ge-stage-notes) ---------- */
+.s4-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+
+/* ---------- shared ---------- */
+.s4-root .s4-ico { display: inline-grid; place-items: center; line-height: 0; color: #FFFFFF; }
+.s4-root .s4-ico .ge-icon, .s4-root .s4-ico svg { width: var(--ge-icon-size); height: var(--ge-icon-size); display: block; }
+
+/* ---------- shot 1: phone ---------- */
+.s4-phone {
+  --s4-ink: #FFFFFF; --s4-chrome: 1; --s4-status: 1; --s4-haze: 1;
+  --s4-k: 1; --s4-barin: 1; --s4-bglow: #000000; --s4-bglow-a: 0; --s4-rim: #1E1424;
+  position: absolute; left: 745px; top: 94px; width: 430px; height: 898px; z-index: 1;
+  border-radius: 58px;
+  background: linear-gradient(#180C1D 0, #180C1D 11px, #0B0611 40px, #07040D 50%, #07040D calc(100% - 40px), #0C0612 100%);
+  box-shadow: inset 0 1.5px 0 #36263F, inset 0 0 0 1px var(--s4-rim);
+  transform-origin: 215px 449px;
+}
+.s4-screen {
+  position: absolute; left: 12px; top: 11px; width: 406px; height: 876px; overflow: hidden;
+  border-radius: 47px; background: #000000; color: #FFFFFF;
+}
+.s4-haze {
+  position: absolute; inset: 0; opacity: var(--s4-haze);
+  background: linear-gradient(#000 0, #000 70px, #0A0A0A 150px, #0A0A0A 300px, #09080C 330px, #000 420px);
+}
+.s4-cam { position: absolute; left: 188.5px; top: 15.5px; width: 28px; height: 28px; border-radius: 50%; background: #0F0F0F; z-index: 3; }
+.s4-status { position: absolute; left: 32px; right: 33px; top: 21px; height: 18px; display: flex; align-items: center; justify-content: space-between; z-index: 3; opacity: var(--s4-status); }
+.s4-time { font: 500 14px/1 var(--ge-font-sans); letter-spacing: 0.1px; }
+.s4-status-icons { display: flex; align-items: center; gap: 3px; }
+.s4-batt { display: inline-grid; transform: scaleX(-1); margin-left: 1px; }
+.s4-root .s4-sig svg { width: 17px; height: 12px; fill: currentColor; margin-right: 2px; }
+.s4-topbtn {
+  position: absolute; top: 61.5px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; z-index: 3;
+  background: rgba(31, 31, 31, var(--s4-chrome)); opacity: max(var(--s4-status), 0.25);
+}
+.s4-topbtn .s4-ico { color: #D4D4D6; }
+.s4-topbtn--l { left: 17px; }
+.s4-topbtn--r { left: 345.5px; }
+.s4-greet {
+  position: absolute; left: 0; right: 4px; top: 229px; text-align: center; z-index: 2;
+  font: 400 30.7px/38px var(--ge-font-sans); letter-spacing: 0; color: var(--s4-ink);
+}
+.s4-content { position: absolute; inset: 0; z-index: 1; }
+.s4-glow { z-index: 0; }
+.s4-appbar {
+  /* --s4-k widens the bar about its centre during the snap (contents keep their size) */
+  position: absolute; left: calc(17px + 185.5px * (1 - var(--s4-k))); top: 437px; width: calc(371px * var(--s4-k));
+  height: 78px; border-radius: 39px; z-index: 1; color: var(--s4-ink);
+}
+/* red -> pink inner glow, lit from inside the translucent bar (14.95-15.30) */
+.s4-appbar__glow {
+  position: absolute; inset: 0; border-radius: inherit; opacity: var(--s4-bglow-a);
+  background: radial-gradient(ellipse 64% 85% at 44% 62%, var(--s4-bglow) 0%, color-mix(in srgb, var(--s4-bglow) 60%, transparent) 50%, transparent 100%);
+}
+.s4-appbar__fill {
+  position: absolute; inset: 0; border-radius: inherit; opacity: var(--s4-chrome);
+  background: linear-gradient(rgba(8, 4, 12, 0.82), rgba(10, 8, 20, 0.8));
+}
+.s4-appbar::before, .s4-appbar::after { content: ''; position: absolute; height: 1px; z-index: 1; opacity: var(--s4-barin); }
+.s4-appbar::before { left: 22%; right: 22%; top: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42) 50%, transparent); }
+.s4-appbar::after { left: 28%; right: 28%; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18) 50%, transparent); }
+/* f891 (cut frame): the film shows the bar glyphs at ~60 luma but no rim line and no placeholder (--s4-barin 0) */
+.s4-appbar > span:not(.s4-appbar__fill):not(.s4-appbar__glow) { position: absolute; top: 50%; transform: translateY(-50%); }
+.s4-appbar .s4-ico { color: var(--s4-ink); }
+.s4-appbar__plus { left: calc(39.5px * var(--s4-k) - 10px); }
+.s4-root .s4-plus svg { width: 20px; height: 20px; overflow: visible; }
+.s4-plus path { fill: none; stroke: currentColor; stroke-width: 10; stroke-linecap: round; }
+.s4-appbar > .s4-appbar__ph { left: calc(70px * var(--s4-k)); font: 400 17px/1 var(--ge-font-sans); color: #827C88; opacity: calc(var(--s4-barin) * (0.35 + 0.65 * var(--s4-status))); }
+.s4-appbar__mic { left: calc(283px * var(--s4-k) - 13px); }
+.s4-appbar__wave { left: calc(331px * var(--s4-k) - 11px); }
+
+.s4-kb { position: absolute; left: 0; right: 0; top: 524px; height: 400px; z-index: 2; }
+.s4-kb__bg {
+  position: absolute; left: 6px; right: 6px; top: 0; height: 321px; border-radius: 22px; opacity: var(--s4-chrome);
+  background: linear-gradient(#13142A 0, #141629 25%, #12142A 45%, #0C0F1E 75%, #08091A 100%);
+}
+.s4-kb__row { position: absolute; left: 14px; height: 44px; display: flex; gap: 6.3px; }
+.s4-kb__row:nth-child(2) { top: 25px; }
+.s4-kb__row--2 { top: 80px; left: 33.15px; }
+.s4-kb__row--3 { top: 135px; left: 14px; right: 14px; }
+.s4-kb__row--4 { top: 191px; left: 14px; right: 14px; justify-content: space-between; }
+.s4-key {
+  flex: none; width: 32px; height: 44px; border-radius: 6px; background: rgba(37, 36, 40, var(--s4-chrome)); color: #AAAAAB;
+  display: grid; place-items: center; font: 400 20px/1 var(--ge-font-sans);
+}
+.s4-key .s4-ico { color: #AAAAAB; }
+.s4-kb__row--3 .s4-key--mod { width: 43px; }
+.s4-kb__row--3 .s4-key--mod:first-child { margin-right: 15.8px; }
+.s4-kb__row--3 .s4-key--mod:last-child { margin-left: 15.8px; }
+.s4-key--abc { width: 89px; font-size: 15px; }
+.s4-key--space { width: 185px; }
+.s4-key--ret { width: 89px; }
+.s4-kb__bottom { position: absolute; left: 0; right: 0; top: 274.5px; }
+.s4-kb__bottom > span { position: absolute; top: 0; transform: translate(-50%, -50%); }
+.s4-kb__bottom > span:first-child { left: 53.5px; }
+.s4-kb__bottom > span:last-child { left: 353px; }
+.s4-kb__bottom .s4-ico { color: #D8D8DA; }
+
+/* ---------- shot 2: glass prompt bar ----------
+   Laid out at H = 185 px (the settled camera) and scaled by the camera, so all proportions are
+   fixed multiples of H: "+" centre 0.5 H from the left end, text start 0.91 H, voice centre 0.55 H
+   from the right end, mic centre 0.58 H left of the voice centre (s04 E7, re-measured per frame). */
+.s4-bar {
+  --H: 185px;
+  position: absolute; left: 960px; top: 544.5px; z-index: 1; height: var(--H); width: 852px; box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border-radius: calc(var(--H) / 2);
+  background: rgba(5, 2, 6, 0.92);
+  -webkit-backdrop-filter: blur(calc(var(--H) * 0.25)) saturate(1.2);
+  backdrop-filter: blur(calc(var(--H) * 0.25)) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.012);
+  isolation: isolate;
+}
+/* hairline rim (faint all round, review: the rim continues around the caps) with two moving speculars */
+.s4-bar::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  padding: 1.7px;
+  background:
+    radial-gradient(30% 12% at var(--s4-top-x, 35%) 0%, rgba(255, 255, 255, calc(var(--s4-rim-a, 0.5) * 0.85)), rgba(255, 255, 255, 0) 100%),
+    radial-gradient(21% 12% at var(--s4-bot-x, 71%) 100%, rgba(255, 255, 255, calc(var(--s4-rim-a, 0.5) * 0.6)), rgba(255, 255, 255, 0) 100%),
+    linear-gradient(rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.11)); /* faint full-perimeter hairline */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.s4-bar > span { position: absolute; top: 50%; transform: translateY(-50%); display: block; line-height: 0; }
+.s4-bar__plus { left: calc(var(--H) * 0.37); width: calc(var(--H) * 0.26); height: calc(var(--H) * 0.26); }
+.s4-bar__plus svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.s4-bar__plus path { fill: none; stroke: #FFFFFF; stroke-width: 7.3; stroke-linecap: round; }
+.s4-bar__text {
+  left: calc(var(--H) * 0.91); white-space: pre; line-height: 1 !important;
+  font: 400 calc(var(--H) * 0.2045) / 1 var(--ge-font-sans); letter-spacing: 0; color: #989698;
+  display: flex !important; align-items: center;
+}
+.s4-bar__text .ge-caret {
+  flex: none; width: calc(var(--H) * 0.011); height: calc(var(--H) * 0.21); margin-left: calc(var(--H) * 0.026);
+  background: #939091; border-radius: 0; vertical-align: 0;
+}
+.s4-bar__mic, .s4-bar__wave { color: #FFFFFF; }
+.s4-bar__mic { right: calc(var(--H) * (1.13 - 0.158)); }
+.s4-bar__mic .ge-icon, .s4-bar__mic svg { width: calc(var(--H) * 0.316); height: calc(var(--H) * 0.316); display: block; }
+.s4-bar__wave { right: calc(var(--H) * (0.55 - 0.1325)); }
+.s4-bar__wave .ge-icon, .s4-bar__wave svg { width: calc(var(--H) * 0.265); height: calc(var(--H) * 0.265); display: block; }

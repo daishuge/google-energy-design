@@ -1,0 +1,62 @@
+[
+ {
+  "name": "alaska-mountains",
+  "title": "Denali National Park and Preserve AK2006-0373.jpg",
+  "commons_page_url": "https://commons.wikimedia.org/wiki/File:Denali_National_Park_and_Preserve_AK2006-0373.jpg",
+  "license_short_name": "Public domain",
+  "artist": "National Park Service Digital Image Archives",
+  "credit": "http://www.nps.gov/storage/images/dena/Webpages/originals/369.JPG Gallery http://www.nps.gov/storage/images/dena/Webpages/index.html",
+  "file": "alaska-mountains.webp",
+  "variants": ["sm/alaska-mountains.webp"]
+ },
+ {
+  "name": "red-parka",
+  "title": "Winter hiker walking over creek bridge on BLM Campbell Tract (29588823822).jpg",
+  "commons_page_url": "https://commons.wikimedia.org/wiki/File:Winter_hiker_walking_over_creek_bridge_on_BLM_Campbell_Tract_(29588823822).jpg",
+  "license_short_name": "Public domain",
+  "artist": "BLM Alaska",
+  "credit": "Winter hiker walking over creek bridge on BLM Campbell Tract",
+  "file": "red-parka.webp",
+  "variants": ["sm/red-parka.webp"]
+ },
+ {
+  "name": "fireweed",
+  "title": "A bee prepares to land on fireweed in Sable Pass in Denali National Park and Preserve on July 21, 2019. (57a2cb74-5d4a-4b8c-8b73-dcc318ced389).JPG",
+  "commons_page_url": "https://commons.wikimedia.org/wiki/File:A_bee_prepares_to_land_on_fireweed_in_Sable_Pass_in_Denali_National_Park_and_Preserve_on_July_21,_2019._(57a2cb74-5d4a-4b8c-8b73-dcc318ced389).JPG",
+  "license_short_name": "Public domain",
+  "artist": "NPS Photo / Emily Mesner",
+  "credit": "NPGallery",
+  "file": "fireweed.webp",
+  "variants": ["sm/fireweed.webp"]
+ },
+ {
+  "name": "aurora-lake",
+  "title": "Lake McDonald Dock and Aurora (16994147589).jpg",
+  "commons_page_url": "https://commons.wikimedia.org/wiki/File:Lake_McDonald_Dock_and_Aurora_(16994147589).jpg",
+  "license_short_name": "Public domain",
+  "artist": "GlacierNPS",
+  "credit": "Lake McDonald Dock and Aurora",
+  "file": "aurora-lake.webp",
+  "variants": ["sm/aurora-lake.webp"]
+ },
+ {
+  "name": "aurora-forest",
+  "title": "Aurora- Ghost Walk (6990913154).jpg",
+  "commons_page_url": "https://commons.wikimedia.org/wiki/File:Aurora-_Ghost_Walk_(6990913154).jpg",
+  "license_short_name": "Public domain",
+  "artist": "Denali National Park and Preserve",
+  "credit": "Aurora- Ghost Walk Uploaded by AlbertHerring",
+  "file": "aurora-forest.webp",
+  "variants": ["sm/aurora-forest.webp"]
+ },
+ {
+  "name": "dusk-ridge",
+  "title": "View of snow covered mountains dusk scenics.jpg",
+  "commons_page_url": "https://commons.wikimedia.org/wiki/File:View_of_snow_covered_mountains_dusk_scenics.jpg",
+  "license_short_name": "Public domain",
+  "artist": "David Menke",
+  "credit": "http://www.public-domain-image.com/public-domain-images-pictures-free-stock-photos/nature-landscapes-public-domain-images-pictures/dusk-dawn-public-domain-images-pictures/view-of-snow-covered-mountains-dusk-scenics.jpg",
+  "file": "dusk-ridge.webp",
+  "variants": ["sm/dusk-ridge.webp"]
+ }
+]

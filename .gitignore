@@ -1,0 +1,11 @@
+# Source footage and frame dumps are reference material, never published.
+/source/
+/work/
+# Host-specific deployment (IPs, unit files, keys paths) stays private.
+/ops/
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+__pycache__/
+*.pyc

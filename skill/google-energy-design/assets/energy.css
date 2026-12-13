@@ -1,0 +1,1867 @@
+/*!
+ * energy.css — Google Energy Design (MIT). Unofficial study; not affiliated with Google.
+ *
+ * Layers
+ *   1. @property registrations (animatable angles / numbers)
+ *   2. Tokens (generated from tokens.json by tools/tokens-to-css.py; do not hand-edit the block)
+ *   3. Semantic defaults + nine surface modes (.ge-mode-*)
+ *   4. Type roles (.ge-type-*)
+ *   5. Light primitives (edge light, comet border, underlight, aura, flash, halftone, keylines)
+ *   6. Glyphs (C mark, spark, wordmark, icons)
+ *   7. Components (inputs, buttons, status, cards, conversation, devices, app chrome, selection,
+ *      AI action bubbles, cursor sprite)
+ *   8. Live-page animations (.ge-anim-*, .ge-edge-light--hover) and prefers-reduced-motion
+ *
+ * Conventions
+ *   - Sizes are web px (1 px = 1 dp). For stage-scale UI wrap a group in `zoom: 2` (crisp).
+ *   - Variants are BEM modifiers (.ge-pill-button--glow); states are .is-* classes.
+ *   - Components read semantic variables (--ge-bg, --ge-surface, --ge-ink, --ge-accent ...)
+ *     that the mode classes set, so one markup works on every surface.
+ *   - Glow radii are component-local (00-overview decision #5): set --ge-short to the
+ *     control's short side; --ge-glow-r50 / --ge-glow-r10 derive from it (clamped 4-30 px)
+ *     on .ge-edge-light and .ge-glow-scope elements.
+ *   - Where a component needs a light and a dark value that no semantic variable carries, it uses
+ *     light-dark(), which follows the used color-scheme: every .ge-mode-* sets color-scheme from
+ *     --ge-scheme, so the nearest mode wins. Force one side with style="color-scheme: dark".
+ *   - Scenes (stage.js) must NOT use the .ge-anim-* classes or CSS transitions: drive the
+ *     custom properties (--ge-edge-head, --ge-comet-head, --ge-glow, --ge-cmark-angle ...)
+ *     from update(t) instead.
+ */
+
+/* ---------------------------------------------------------------- 1. @property */
+@property --ge-angle { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ge-cmark-angle { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ge-edge-head { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ge-edge-len { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ge-edge-from { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ge-edge-intensity { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ge-edge-rim { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ge-comet-head { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ge-comet-len { syntax: '<angle>'; inherits: true; initial-value: 180deg; }
+@property --ge-comet-from { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+@property --ge-glow { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --ge-sweep { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@property --ge-progress { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --ge-comet-on { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+/* ---------------------------------------------------------------- 2. tokens */
+/* @tokens:begin */
+:root {
+  /* colour: spectrum (opaque fills) */
+  --ge-spectrum-blue: #3286FF;
+  --ge-spectrum-teal: #06A7BD;
+  --ge-spectrum-green: #0DBC5E;
+  --ge-spectrum-lime: #8CDC3E;
+  --ge-spectrum-yellow: #FECC03;
+  --ge-spectrum-orange: #FF8222;
+  --ge-spectrum-red: #FB423C;
+  --ge-spectrum-pink: #FA4A60;
+  --ge-spectrum-magenta: #F667C9;
+  --ge-spectrum-violet: #B975F1;
+  --ge-spectrum-periwinkle: #6681FF;
+  --ge-spectrum-sky: #1B9EDC;
+  --ge-spectrum-sat-cyan: #39D8F6;
+  --ge-spectrum-sat-mint: #1DCC8B;
+  --ge-spectrum-sat-lemon: #FEEA1E;
+  --ge-spectrum-sat-chartreuse: #E5F460;
+  --ge-spectrum-sat-rose: #FE618B;
+  --ge-spectrum-sat-orchid: #FB5FA8;
+  --ge-spectrum-sat-lavender: #9C9DFE;
+  --ge-spectrum-sat-iris: #637EFF;
+  /* colour: spectrumLight (rendered light on black) */
+  --ge-spectrum-light-navy: #153569;
+  --ge-spectrum-light-teal: #0A6C64;
+  --ge-spectrum-light-green: #11904B;
+  --ge-spectrum-light-lime: #9AB228;
+  --ge-spectrum-light-yellow: #D0A90E;
+  --ge-spectrum-light-orange: #CF870F;
+  --ge-spectrum-light-red: #C13530;
+  --ge-spectrum-light-magenta: #A84478;
+  --ge-spectrum-light-violet: #7053B2;
+  --ge-spectrum-light-blue: #3357B4;
+  --ge-spectrum-light-comet-head: #3C86C5;
+  --ge-spectrum-light-comet-cyan: #2FA1B4;
+  --ge-spectrum-light-comet-green: #3B9E69;
+  --ge-spectrum-light-comet-amber: #9B6F1D;
+  --ge-spectrum-light-comet-red: #934B40;
+  --ge-spectrum-light-comet-magenta: #824864;
+  --ge-spectrum-light-comet-tail: #464D7F;
+  /* colour: edgeLightSource (light on white, 45-70% behind opaque fills) */
+  --ge-edge-source-blue: #458DFB;
+  --ge-edge-blended-blue: #91BDFB;
+  --ge-edge-source-violet: #9D7DF7;
+  --ge-edge-blended-violet: #AF92F7;
+  --ge-edge-source-magenta: #EE79A7;
+  --ge-edge-blended-magenta: #F1ACBE;
+  --ge-edge-source-red: #FC7768;
+  --ge-edge-blended-red: #F5958A;
+  --ge-edge-source-orange: #FFA435;
+  --ge-edge-blended-orange: #F2A662;
+  --ge-edge-source-yellow: #F9CD35;
+  --ge-edge-blended-yellow: #F3DC6C;
+  --ge-edge-source-green: #28B47A;
+  --ge-edge-blended-green: #65CA9B;
+  --ge-edge-source-cyan: #2FB6C5;
+  --ge-edge-blended-cyan: #61BBBA;
+  /* colour: mode spectralNight -> --ge-night-* */
+  --ge-night-bg: #000000;
+  --ge-night-haze: #160C17;
+  --ge-night-text: #FFFFFF;
+  --ge-night-pill-interior-wash: #172414;
+  /* colour: mode paper -> --ge-paper-* */
+  --ge-paper-bg: #FFFFFF;
+  --ge-paper-end: #000000;
+  --ge-paper-cutout: #FFFFFF;
+  /* colour: mode navyField -> --ge-navy-* */
+  --ge-navy-bg: #000000;
+  --ge-navy-surface: #151419;
+  --ge-navy-surface2: #17161B;
+  --ge-navy-surface-list: #181C1D;
+  --ge-navy-surface-chip: #1D1F23;
+  --ge-navy-surface-deep: #101012;
+  --ge-navy-container: #1A2F76;
+  --ge-navy-container-deep: #14255C;
+  --ge-navy-primary: #3269ED;
+  --ge-navy-primary-mid: #264DAC;
+  --ge-navy-hero-top: #366FF2;
+  --ge-navy-hero-bottom: #6DADFA;
+  --ge-navy-hero-flash: #8DDEFD;
+  --ge-navy-on-surface: #A8A8AD;
+  --ge-navy-on-surface-strong: #ECEBF1;
+  --ge-navy-on-surface-mid: #C5C5CA;
+  --ge-navy-on-container: #9EBFF8;
+  --ge-navy-on-primary-soft: #B4CAF2;
+  --ge-navy-placeholder: #3A3B3D;
+  --ge-navy-press-warm: #F3E5BA;
+  --ge-navy-warm-residual: #221D19;
+  --ge-navy-cut-flash: #2E4FBE;
+  --ge-navy-rim-comet: #4A7ADD;
+  --ge-navy-sweep-start: #348AFF;
+  --ge-navy-sweep-end: #49C6FC;
+  /* colour: mode emberHalftone -> --ge-ember-* */
+  --ge-ember-bg: #000000;
+  --ge-ember-dot-ember: #43191A;
+  --ge-ember-dot-magenta: #6C3862;
+  --ge-ember-dot-violet: #4E3C6E;
+  --ge-ember-dot-bottom: #493C74;
+  --ge-ember-accent-early: #A34856;
+  --ge-ember-accent-late: #944B9D;
+  --ge-ember-text: #989698;
+  --ge-ember-caret: #939091;
+  --ge-ember-glass-fill: rgba(6,3,8,0.9);
+  --ge-ember-rim-specular: rgba(255,255,255,0.47);
+  --ge-ember-icon-button: #1F1F1F;
+  --ge-ember-key: #252526;
+  --ge-ember-key-glyph: #AAAAAB;
+  --ge-ember-keyboard-top: #231826;
+  --ge-ember-keyboard-bottom: #090D15;
+  --ge-ember-device-rim: #34283D;
+  --ge-ember-device-bezel: #180C1D;
+  /* colour: mode colorField -> --ge-field-* */
+  --ge-field-sky: #B1E5FE;
+  --ge-field-sky-fog: #82D1ED;
+  --ge-field-signal-red: #FC4D40;
+  --ge-field-signal-red-fog: #23110D;
+  --ge-field-lilac: #E0BDF6;
+  --ge-field-lilac-fog: #FFFFFF;
+  /* colour: mode underglowNight -> --ge-underglow-* */
+  --ge-underglow-bg: #000000;
+  --ge-underglow-slab: #16151A;
+  --ge-underglow-slab-icon: #151B28;
+  --ge-underglow-bubble: #202427;
+  --ge-underglow-rim: #26252A;
+  --ge-underglow-keyline: rgba(255,255,255,0.22);
+  --ge-underglow-text: #EBECF5;
+  --ge-underglow-glow-core: #64A0F5;
+  --ge-underglow-glow-edge: #588CE5;
+  --ge-underglow-glow-mid: #4E82DE;
+  --ge-underglow-glow-low: #3557A7;
+  --ge-underglow-glow-deep: #1D2F55;
+  --ge-underglow-glow-tail: #141B2A;
+  --ge-underglow-glow-ice: #A8CCFC;
+  --ge-underglow-marker: #E97385;
+  /* colour: mode tealAgentic -> --ge-teal-* */
+  --ge-teal-field: #000D0F;
+  --ge-teal-bg: #04090C;
+  --ge-teal-mint: #01B5A1;
+  --ge-teal-mint-mid: #00C7DB;
+  --ge-teal-cyan-active: #00D4FE;
+  --ge-teal-sheen: #00CAE5;
+  --ge-teal-gloss-core: #13DCD1;
+  --ge-teal-gloss-edge: #0DAEA0;
+  --ge-teal-dock: #2C998B;
+  --ge-teal-on-dock: #0B3936;
+  --ge-teal-prompt-fill: #012521;
+  --ge-teal-prompt-running: #0A3232;
+  --ge-teal-placeholder: #9BB6B3;
+  --ge-teal-mic-glow: #24786F;
+  --ge-teal-stop-glow: #149090;
+  --ge-teal-stop-glyph: #ACF3F7;
+  --ge-teal-card: #111D1A;
+  --ge-teal-card-edge-light: #6AD0D6;
+  --ge-teal-text: #DCEFEC;
+  --ge-teal-text-secondary: #9AAFAC;
+  --ge-teal-action: #52B8AD;
+  --ge-teal-progress-spent: #415A5B;
+  --ge-teal-progress-rest: #839190;
+  --ge-teal-bubble-in: #082F2A;
+  --ge-teal-bubble-out: #03B19E;
+  --ge-teal-watch-bubble: #0D2725;
+  --ge-teal-chip-rim: #609294;
+  --ge-teal-device-rim: #1A423D;
+  --ge-teal-halftone-dot: #265656;
+  --ge-teal-key-cap: #26665C;
+  /* colour: mode lightSearch -> --ge-light-* */
+  --ge-light-bg: #FFFFFF;
+  --ge-light-footer: #F2F6F7;
+  --ge-light-hairline: #EBEBEB;
+  --ge-light-card-tint: #ECF0F3;
+  --ge-light-chip: #DBDFE2;
+  --ge-light-chip-soft: #F6F8F8;
+  --ge-light-ink: #0B0B0B;
+  --ge-light-ink-ui: #1F1F1F;
+  --ge-light-ink-chrome: #333333;
+  --ge-light-placeholder: #828388;
+  --ge-light-action: #2C7FFB;
+  --ge-light-caret: #1A73E8;
+  --ge-light-stop: #070808;
+  --ge-light-bezel: #EFF3F6;
+  --ge-light-name-a: #568AE8;
+  --ge-light-name-b: #6E86D0;
+  --ge-light-wave-dot: #7086C0;
+  --ge-light-wave-dot-far: #C8D0E7;
+  --ge-light-wave-dash: #3B78EE;
+  /* colour: mode lavenderVoice -> --ge-lavender-* */
+  --ge-lavender-bg: #FFFFFF;
+  --ge-lavender-bezel: #ECF1F5;
+  --ge-lavender-surface: #F6FAFD;
+  --ge-lavender-app-bg: #E0EAF4;
+  --ge-lavender-status-field: #E9F3FD;
+  --ge-lavender-frost: #EBEFF8;
+  --ge-lavender-aura-mint: #D5F8FA;
+  --ge-lavender-aura-sky: #BDE0FF;
+  --ge-lavender-aura-sky-light: #CAE3FB;
+  --ge-lavender-aura-periwinkle: #A5BFFF;
+  --ge-lavender-aura-lavender: #B8BEFE;
+  --ge-lavender-aura-lavender-deep: #BDC8F9;
+  --ge-lavender-ink-peak: #436AD1;
+  --ge-lavender-ink-secondary: #444746;
+  --ge-lavender-ink-tertiary: #5F6368;
+  --ge-lavender-link: #0B57D0;
+  --ge-lavender-danger: #B3261E;
+  --ge-lavender-icon: #44474A;
+  --ge-lavender-home-bar: #1E1F20;
+  --ge-lavender-comet-head: #F8F8FA;
+  --ge-lavender-sparkle-rest: #92A2FA;
+  --ge-lavender-call-purple: #B980E3;
+  --ge-lavender-call-magenta: #E582C1;
+  --ge-lavender-call-coral: #F77896;
+  --ge-lavender-call-under-red: #D54239;
+  /* colour: C mark conic stops at rest (use: conic-gradient(from var(--ge-cmark-angle), var(--ge-cmark-stops))) */
+  --ge-cmark-stops: #3286FF 0deg, #6681FF 40deg, #B975F1 64deg, #F667C9 90deg, #FA4A60 116deg, #FF8222 150deg, #FECC03 195deg, #8CDC3E 240deg, #0DBC5E 270deg, #06A7BD 310deg, #1B9EDC 340deg, #3286FF 360deg;
+  /* gradients. Conic stop lists are separate so the angle can vary per element. */
+  --ge-spectrum-stops: #1EC15B 0deg, #0DBC5E 15deg, #06A7BD 45deg, #1B9EDC 60deg, #3493F5 75deg, #3A8EFF 90deg, #6681FF 120deg, #B975F1 135deg, #F667C9 150deg, #FA4A60 165deg, #FB423C 195deg, #FF5A32 225deg, #FF8222 240deg, #FEBC07 255deg, #FECC03 270deg, #FFD80D 300deg, #E2DC1B 315deg, #8CDC3E 330deg, #51CE4F 345deg, #1EC15B 360deg;
+  --ge-edge-stops: #FC7768 0deg, #FFA435 35deg, #F9CD35 60deg, #28B47A 95deg, #2FB6C5 130deg, #458DFB 160deg, #458DFB 250deg, #9D7DF7 300deg, #EE79A7 330deg, #FC7768 360deg;
+  --ge-gradient-aurora-strip: linear-gradient(90deg, transparent 0%, #153569 9%, #0A6C64 14%, #11904B 23%, #9AB228 30%, #D0A90E 37%, #CF870F 47%, #C13530 57%, #A84478 67%, #7053B2 72%, #3357B4 77%, #1D4996 84%, #153569 91%, transparent 100%);
+  --ge-gradient-aurora-strip-mask: linear-gradient(to top, #000 0, rgba(0,0,0,.75) 65px, rgba(0,0,0,.5) 140px, rgba(0,0,0,.25) 305px, rgba(0,0,0,.1) 520px, transparent 900px);
+  --ge-gradient-comet-trail: linear-gradient(90deg, #2C6FCD 0%, #2A85E1 55%, #9FA5FC 82%, #F8F8FA 100%);
+  --ge-gradient-hero-lit: radial-gradient(120% 70% at 55% 105%, #75B2FE 0%, #588FFC 35%, transparent 65%), linear-gradient(180deg, #407AF9 0%, #3D75F0 55%, #4985F5 100%);
+  --ge-gradient-generating-sweep: linear-gradient(90deg, #348AFF, #49C6FC);
+  --ge-gradient-macro-sky-green: linear-gradient(180deg, #73C9F4 0%, #56C2CE 17%, #3ABEA5 34%, #25BA81 50%, #14BC69 67%, #0BBC5E 92%);
+  --ge-gradient-live-surface: radial-gradient(60% 45% at 15% 20%, #DAF8F9, transparent 70%), radial-gradient(70% 55% at 85% 35%, #C9E2FB, transparent 75%), radial-gradient(90% 60% at 60% 100%, #BEC8F9, transparent 70%), #F7FBFE;
+  --ge-gradient-screen-aura: radial-gradient(38% 30% at 50% 62%, #fff 0, rgba(255,255,255,0) 100%), linear-gradient(to bottom, #fff 0 35%, var(--ge-aura, #A5BFFF) 85%);
+  --ge-gradient-call-aura: linear-gradient(90deg, #B980E3, #E582C1, #F77896);
+  --ge-gradient-voice-bar: linear-gradient(180deg, #BD95F6 0%, #447FF3 50%, #7C88EC 100%);
+  --ge-gradient-status-shimmer: linear-gradient(90deg, #3C4043 0 20%, #4571D5 40%, #A7AAE9 60% 100%);
+  --ge-gradient-status-shimmer-size: 300% 100%;
+  --ge-gradient-name-shimmer: linear-gradient(90deg, #4986ED, #788ADC 45%, #4986ED 90%);
+  --ge-gradient-teal-gloss: radial-gradient(circle at 50% 45%, #13DCD1 0, #11D3C9 45%, #12C5B7 70%, #0DAEA0 92%, #16D2CC 100%);
+  --ge-gradient-teal-wallpaper: radial-gradient(80% 45% at 50% 105%, #74C4C7, transparent 70%), radial-gradient(40% 50% at 100% 70%, #1F7E7E, transparent 70%), radial-gradient(40% 50% at 0% 70%, #5DA5A9, transparent 70%), linear-gradient(#000204, #002835 60%, #0E3A36);
+  --ge-gradient-ember-keyboard: linear-gradient(180deg, #231826, #090D15);
+  --ge-gradient-underlight: linear-gradient(to top, rgba(100,160,245,.95) 0, rgba(90,150,242,.85) 6px, rgba(78,130,222,.72) 10px, rgba(64,107,196,.55) 15px, rgba(53,87,167,.42) 20px, rgba(39,61,115,.25) 30px, rgba(29,47,85,.16) 40px, rgba(23,34,55,.07) 60px, transparent 120px);
+  /* glow recipes (CSS-valid scalars only; see tokens.json glow.* for prose notes) */
+  --ge-glow-comet-night-core: 4px;
+  --ge-glow-comet-night-halo50: 7px;
+  --ge-glow-comet-night-halo10: 35px;
+  --ge-glow-comet-night-flare-outside-at30px: 0.7;
+  --ge-glow-comet-night-flare-outside-at60px: 0.35;
+  --ge-glow-comet-night-flare-inside-at15px: 0.35;
+  --ge-glow-comet-night-flare-inside-at30px: 0.25;
+  --ge-glow-comet-night-length-of-perimeter: 0.507;
+  --ge-glow-comet-night-blend: lighter;
+  --ge-glow-edge-light-pill-core: 5px;
+  --ge-glow-edge-light-pill-out50: 4px;
+  --ge-glow-edge-light-pill-out10: 22px;
+  --ge-glow-edge-light-pill-in-bleed: 3px;
+  --ge-glow-edge-light-card-head-out50: 17px;
+  --ge-glow-edge-light-card-head-out10: 60px;
+  --ge-glow-edge-light-card-tail-out50: 30px;
+  --ge-glow-edge-light-card-tail-out10: 85px;
+  --ge-glow-rim-comet-color: #4A7ADD;
+  --ge-glow-rim-comet-out50: 8px;
+  --ge-glow-rim-comet-out10: 19px;
+  --ge-glow-rim-comet-in25: 16px;
+  --ge-glow-rim-comet-occupancy: 0.45;
+  --ge-glow-rim-comet-period: 1050ms;
+  --ge-glow-underlight-side-rim-factor: 1.4;
+  --ge-glow-underlight-blend: screen;
+  --ge-glow-underlight-hero-scale: 2;
+  --ge-glow-inset-rim-pill-bottom: inset 0 -12px 30px -6px rgba(92,144,234,.95);
+  --ge-glow-inset-rim-pill-top: inset 0 10px 24px -8px rgba(68,108,193,.75);
+  --ge-glow-hero-focus-scale: 1.48;
+  --ge-glow-teal-edge-side-rim: inset 0 0 22px 6px rgba(32,60,59,.9);
+  --ge-glow-teal-mic-disc-core: #24786F;
+  --ge-glow-teal-stop-disc-core: #149090;
+  --ge-glow-spectrum-halo-out50: 12px;
+  --ge-glow-spectrum-halo-out10: 32px;
+  --ge-glow-spectrum-halo-blend: screen;
+  --ge-glow-tip-glow-blend: screen;
+  --ge-glow-aura-anchor: bottom;
+  --ge-glow-additive-flash-color: #2E4FBE;
+  --ge-glow-additive-flash-duration: 167ms;
+  --ge-glow-additive-flash-blend: plus-lighter;
+  --ge-glow-glass-rim-top: radial-gradient(40% 2px at 33% 0%, rgba(255,255,255,.47), transparent);
+  --ge-glow-glass-rim-bottom: radial-gradient(35% 2px at 70% 100%, rgba(255,255,255,.45), transparent);
+  /* radius */
+  --ge-radius-xs: 4px;
+  --ge-radius-sm: 8px;
+  --ge-radius-md: 12px;
+  --ge-radius-lg: 16px;
+  --ge-radius-xl: 20px;
+  --ge-radius-2xl: 24px;
+  --ge-radius-3xl: 28px;
+  --ge-radius-4xl: 36px;
+  --ge-radius-5xl: 48px;
+  --ge-radius-full: 9999px;
+  --ge-radius-bubble: 14px;
+  /* spacing (4 px base) */
+  --ge-space-0: 0px;
+  --ge-space-px: 2px;
+  --ge-space-1: 4px;
+  --ge-space-2: 8px;
+  --ge-space-3: 12px;
+  --ge-space-4: 16px;
+  --ge-space-5: 20px;
+  --ge-space-6: 24px;
+  --ge-space-8: 32px;
+  --ge-space-10: 40px;
+  --ge-space-12: 48px;
+  --ge-space-16: 64px;
+  /* typography */
+  --ge-font-sans: 'Google Sans Flex', 'Inter Tight', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ge-font-mono: ui-monospace, 'Cascadia Code', 'Cascadia Mono', 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --ge-cap-ratio: 0.716;
+  --ge-type-stage-hero-size: 45px;
+  --ge-type-stage-hero-line: 1.0;
+  --ge-type-stage-hero-weight: 400;
+  --ge-type-display-l-size: 57px;
+  --ge-type-display-l-line: 64px;
+  --ge-type-display-l-weight: 400;
+  --ge-type-headline-size: 28px;
+  --ge-type-headline-line: 36px;
+  --ge-type-headline-weight: 400;
+  --ge-type-headline-name-size: 28px;
+  --ge-type-headline-name-line: 36px;
+  --ge-type-headline-name-weight: 500;
+  --ge-type-title-l-size: 22px;
+  --ge-type-title-l-line: 28px;
+  --ge-type-title-l-weight: 500;
+  --ge-type-title-size: 16px;
+  --ge-type-title-line: 24px;
+  --ge-type-title-weight: 500;
+  --ge-type-body-l-size: 16px;
+  --ge-type-body-l-line: 24px;
+  --ge-type-body-l-weight: 400;
+  --ge-type-body-size: 14px;
+  --ge-type-body-line: 20px;
+  --ge-type-body-weight: 400;
+  --ge-type-list-size: 14px;
+  --ge-type-list-line: 24px;
+  --ge-type-list-weight: 400;
+  --ge-type-label-l-size: 14px;
+  --ge-type-label-l-line: 20px;
+  --ge-type-label-l-weight: 500;
+  --ge-type-label-size: 12px;
+  --ge-type-label-line: 16px;
+  --ge-type-label-weight: 500;
+  --ge-type-label-s-size: 11px;
+  --ge-type-label-s-line: 16px;
+  --ge-type-label-s-weight: 500;
+  --ge-type-placeholder-size: 16px;
+  --ge-type-placeholder-line: 24px;
+  --ge-type-placeholder-weight: 400;
+  /* motion: easings (canonical first) and their measured durations */
+  --ge-ease-settle: cubic-bezier(0.12, 0.5, 0.35, 1);
+  --ge-dur-settle: 930ms;
+  --ge-ease-settle-camera: cubic-bezier(0.21, 0.84, 0.48, 0.96);
+  --ge-dur-settle-camera: 1200ms;
+  --ge-ease-arrive: cubic-bezier(0.08, 0.95, 0.6, 1);
+  --ge-dur-arrive: 870ms;
+  --ge-ease-expo-out-long: cubic-bezier(0.1, 0.8, 0.05, 1);
+  --ge-dur-expo-out-long: 2500ms;
+  --ge-ease-light-sweep: cubic-bezier(0.25, 0.9, 0.55, 1);
+  --ge-dur-light-sweep: 1417ms;
+  --ge-ease-push: cubic-bezier(0.2, 1, 0.5, 0.9);
+  --ge-dur-push: 550ms;
+  --ge-ease-lift: cubic-bezier(0.1, 1, 1, 1);
+  --ge-dur-lift: 400ms;
+  --ge-ease-pop: cubic-bezier(0.2, 1, 0.9, 1);
+  --ge-dur-pop: 170ms;
+  --ge-ease-slide-up: cubic-bezier(0.3, 1, 0.8, 1);
+  --ge-dur-slide-up: 133ms;
+  --ge-ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ge-dur-emphasized-decel: 500ms;
+  --ge-ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ge-dur-emphasized-accel: 380ms;
+  --ge-ease-sheet: cubic-bezier(0.1, 0.1, 0, 1);
+  --ge-dur-sheet: 450ms;
+  --ge-ease-blur-reveal: cubic-bezier(0.2, 0, 0, 1);
+  --ge-dur-blur-reveal: 450ms;
+  --ge-ease-row-reveal: cubic-bezier(0.45, 0, 0.55, 1);
+  --ge-dur-row-reveal: 250ms;
+  --ge-ease-comet-sweep: cubic-bezier(0.1, 0.6, 0.2, 0.8);
+  --ge-dur-comet-sweep: 720ms;
+  --ge-ease-comet-draw: cubic-bezier(0.3, 0.4, 0.4, 0.8);
+  --ge-dur-comet-draw: 550ms;
+  --ge-ease-lineup-settle: cubic-bezier(0.05, 0.2, 0.1, 1);
+  --ge-dur-lineup-settle: 1100ms;
+  --ge-ease-dolly-in: cubic-bezier(0, 0.2, 0.3, 1);
+  --ge-dur-dolly-in: 800ms;
+  --ge-ease-blob-stretch: cubic-bezier(0.2, 0.1, 0.05, 1);
+  --ge-dur-blob-stretch: 333ms;
+  --ge-ease-accelerate-into-cut: cubic-bezier(0.55, 0, 0.9, 0.45);
+  --ge-dur-accelerate-into-cut: 333ms;
+  --ge-ease-collapse: cubic-bezier(0.55, 0, 1, 0.45);
+  --ge-dur-collapse: 170ms;
+  --ge-ease-exit-recede: cubic-bezier(0.6, 0, 1, 1);
+  --ge-dur-exit-recede: 150ms;
+  --ge-ease-tilt-settle: cubic-bezier(0.2, 0, 0, 1);
+  --ge-dur-tilt-settle: 420ms;
+  --ge-ease-pill-widen: cubic-bezier(0.7, 0, 0.15, 1.05);
+  --ge-dur-pill-widen: 450ms;
+  --ge-ease-linear: linear;
+  /* motion: springs as CSS linear() (live pages only; scenes use energy.js springStep) */
+  --ge-spring-camera-pan: linear(0 0.00%, 0 4.17%, 0.0735 8.33%, 0.2438 12.50%, 0.4183 16.67%, 0.5663 20.83%, 0.6822 25.00%, 0.7695 29.17%, 0.8338 33.33%, 0.8807 37.50%, 0.9145 41.67%, 0.9388 45.83%, 0.9563 50.00%, 0.9687 54.17%, 0.9777 58.33%, 0.9841 62.50%, 0.9886 66.67%, 0.9919 70.83%, 0.9942 75.00%, 0.9959 79.17%, 0.9970 83.33%, 0.9979 87.50%, 0.9985 91.67%, 0.9989 95.83%, 0.9992 100.00%);
+  --ge-spring-camera-pan-duration: 1050ms;
+  --ge-spring-hero-grow: linear(0 0.00%, 0.0425 4.17%, 0.1393 8.33%, 0.2581 12.50%, 0.3797 16.67%, 0.4934 20.83%, 0.5941 25.00%, 0.6799 29.17%, 0.7511 33.33%, 0.8089 37.50%, 0.8549 41.67%, 0.8910 45.83%, 0.9190 50.00%, 0.9404 54.17%, 0.9566 58.33%, 0.9687 62.50%, 0.9777 66.67%, 0.9843 70.83%, 0.9891 75.00%, 0.9925 79.17%, 0.9949 83.33%, 0.9966 87.50%, 0.9978 91.67%, 0.9986 95.83%, 0.9992 100.00%);
+  --ge-spring-hero-grow-duration: 900ms;
+  --ge-spring-hero-shrink: linear(0 0.00%, 0.1379 4.17%, 0.3377 8.33%, 0.5041 12.50%, 0.6310 16.67%, 0.7259 20.83%, 0.7964 25.00%, 0.8488 29.17%, 0.8877 33.33%, 0.9166 37.50%, 0.9381 41.67%, 0.9540 45.83%, 0.9659 50.00%, 0.9747 54.17%, 0.9812 58.33%, 0.9860 62.50%, 0.9896 66.67%, 0.9923 70.83%, 0.9943 75.00%, 0.9958 79.17%, 0.9968 83.33%, 0.9977 87.50%, 0.9983 91.67%, 0.9987 95.83%, 0.9990 100.00%);
+  --ge-spring-hero-shrink-duration: 850ms;
+  --ge-spring-shape-stretch: linear(0 0.00%, 0.1211 4.17%, 0.3784 8.33%, 0.6521 12.50%, 0.8745 16.67%, 1.0208 20.83%, 1.0944 25.00%, 1.1131 29.17%, 1.0982 33.33%, 1.0688 37.50%, 1.0380 41.67%, 1.0132 45.83%, 0.9971 50.00%, 0.9891 54.17%, 0.9872 58.33%, 0.9890 62.50%, 0.9924 66.67%, 0.9959 70.83%, 0.9986 75.00%, 1.0004 79.17%, 1.0013 83.33%, 1.0014 87.50%, 1.0012 91.67%, 1.0008 95.83%, 1.0005 100.00%);
+  --ge-spring-shape-stretch-duration: 600ms;
+  --ge-spring-bubble-drift: linear(0 0.00%, 0.0599 4.17%, 0.1867 8.33%, 0.3306 12.50%, 0.4670 16.67%, 0.5855 20.83%, 0.6833 25.00%, 0.7614 29.17%, 0.8222 33.33%, 0.8687 37.50%, 0.9037 41.67%, 0.9299 45.83%, 0.9492 50.00%, 0.9634 54.17%, 0.9737 58.33%, 0.9812 62.50%, 0.9866 66.67%, 0.9905 70.83%, 0.9932 75.00%, 0.9952 79.17%, 0.9966 83.33%, 0.9976 87.50%, 0.9983 91.67%, 0.9988 95.83%, 0.9992 100.00%);
+  --ge-spring-bubble-drift-duration: 1500ms;
+  /* motion: durations, staggers, cadences (ms) */
+  --ge-duration-instant: 0ms;
+  --ge-duration-wash-frame: 17ms;
+  --ge-duration-color-wash: 50ms;
+  --ge-duration-morph-at-peak: 100ms;
+  --ge-duration-blur-in: 100ms;
+  --ge-duration-pop: 170ms;
+  --ge-duration-flash: 167ms;
+  --ge-duration-keyboard: 250ms;
+  --ge-duration-row-reveal: 250ms;
+  --ge-duration-rack-focus: 370ms;
+  --ge-duration-word-reveal: 350ms;
+  --ge-duration-letter-reveal: 450ms;
+  --ge-duration-sheet: 450ms;
+  --ge-duration-dome-beat: 500ms;
+  --ge-duration-comet: 720ms;
+  --ge-duration-settle: 930ms;
+  --ge-duration-arrive: 870ms;
+  --ge-duration-lineup: 1100ms;
+  --ge-duration-camera: 1200ms;
+  --ge-duration-hero-slide: 2500ms;
+  --ge-stagger-letter: 68ms;
+  --ge-stagger-word: 50ms;
+  --ge-stagger-row: 33ms;
+  --ge-stagger-glow-ignite: 70ms;
+  --ge-stagger-grid-column: 67ms;
+  --ge-stagger-hue-step: 67ms;
+  --ge-cadence-type-char: 50ms;
+  --ge-cadence-type-word-user: 150ms;
+  --ge-cadence-type-word-ai: 110ms;
+  --ge-cadence-status-dot: 200ms;
+  --ge-cadence-status-hold: 480ms;
+  --ge-cadence-avatar-step: 300ms;
+  --ge-cadence-counter-tick: 70ms;
+  --ge-cadence-rim-comet-period: 1050ms;
+  --ge-cadence-caret-on: 530ms;
+  --ge-cadence-caret-off: 530ms;
+  --ge-cadence-caret-hold: 500ms;
+  /* elevation (light modes only; dark modes use none) */
+  --ge-elevation-none: none;
+  --ge-elevation-search-bar: 0 3px 14px rgba(32,33,36,.10);
+  --ge-elevation-raised-chip: 0 2px 10px rgba(0,0,0,.06);
+  --ge-elevation-card: 0 8px 24px rgba(40,60,90,.06);
+  --ge-elevation-bubble: 0 10px 48px rgba(70,100,170,.10);
+  --ge-elevation-voice-button: 0 2px 12px rgba(80,100,160,.08);
+  --ge-elevation-pillow-inset: inset 0 -10px 24px rgba(120,140,180,.10), inset -6px 0 18px rgba(120,140,180,.06);
+  /* blur */
+  --ge-blur-glass-backdrop: calc(var(--ge-h, 56px) * 0.25);
+  --ge-blur-frost: 20px;
+  --ge-blur-tray: 16px;
+  --ge-blur-reveal-start: 10px;
+  --ge-blur-icon-deblur: 10px;
+  --ge-blur-icon-deblur-duration: 330ms;
+  --ge-blur-defocus-out: 16px;
+  --ge-blur-defocus-out-duration: 233ms;
+  --ge-blur-blur-dissolve-out: 30px;
+  --ge-blur-blur-dissolve-out-duration: 380ms;
+  --ge-blur-blur-dissolve-in: 16px;
+  --ge-blur-blur-dissolve-in-duration: 100ms;
+  --ge-blur-rack-focus: 80px;
+  --ge-blur-rack-focus-duration: 370ms;
+  --ge-blur-image-reveal: 24px;
+  --ge-blur-image-reveal-duration: 450ms;
+  --ge-blur-ghost-smear: 14px;
+  --ge-blur-exit-recede: 10px;
+}
+/* @tokens:end */
+
+/* ---------------------------------------------------------------- 3. semantic defaults + modes */
+:root {
+  /* glow radius system (decision #5) */
+  --ge-short: 56px;
+  --ge-glow-k: 0.075;
+  --ge-glow-r50: clamp(4px, calc(var(--ge-short) * var(--ge-glow-k)), 30px);
+  --ge-glow-r10: calc(var(--ge-glow-r50) * 3 + 10px);
+  /* night comet ramp used by .ge-comet-border (tail -> head around the conic) */
+  --ge-night-comet-stops: #3C86C5 0deg, #2FA1B4 40deg, #3B9E69 80deg, #9B6F1D 130deg, #934B40 175deg, #824864 220deg, #464D7F 270deg, #3357B4 320deg, #3C86C5 360deg;
+  /* neutral hero-comet ramp (components A1 Neutral) */
+  --ge-neutral-comet-stops: #7CC4FF 0deg, #9B8CFF 90deg, #FF8FB1 180deg, #FFC66B 270deg, #7CC4FF 360deg;
+}
+
+/* Semantic palette contract. Every mode sets all of these. */
+:root,
+.ge-mode-night {
+  --ge-mode: night;
+  --ge-bg: var(--ge-night-bg);
+  --ge-surface: transparent;
+  --ge-surface-2: transparent;
+  --ge-surface-3: #101012;
+  --ge-ink: var(--ge-night-text);
+  --ge-ink-2: rgba(255, 255, 255, 0.72);
+  --ge-ink-3: rgba(255, 255, 255, 0.45);
+  --ge-placeholder: var(--ge-night-text);
+  --ge-accent: var(--ge-spectrum-light-comet-head);
+  --ge-accent-2: var(--ge-spectrum-light-comet-tail);
+  --ge-glow-color: var(--ge-spectrum-light-comet-head);
+  --ge-line: rgba(255, 255, 255, 0.14);
+  --ge-caret: var(--ge-night-text);
+  --ge-chip: #151419;
+  --ge-on-accent: #000;
+  --ge-scheme: dark;
+}
+.ge-mode-paper {
+  --ge-mode: paper;
+  --ge-bg: var(--ge-paper-bg);
+  --ge-surface: #FFFFFF;
+  --ge-surface-2: #F6F8F8;
+  --ge-surface-3: #ECF0F3;
+  --ge-ink: #0B0B0B;
+  --ge-ink-2: #444746;
+  --ge-ink-3: #5F6368;
+  --ge-placeholder: #828388;
+  --ge-accent: var(--ge-spectrum-blue);
+  --ge-accent-2: var(--ge-spectrum-violet);
+  --ge-glow-color: var(--ge-spectrum-blue);
+  --ge-line: #EBEBEB;
+  --ge-caret: #1A73E8;
+  --ge-chip: #ECF0F3;
+  --ge-on-accent: #FFFFFF;
+  --ge-scheme: light;
+}
+.ge-mode-navy {
+  --ge-mode: navy;
+  --ge-bg: var(--ge-navy-bg);
+  --ge-surface: var(--ge-navy-surface);
+  --ge-surface-2: var(--ge-navy-surface2);
+  --ge-surface-3: var(--ge-navy-surface-deep);
+  --ge-ink: var(--ge-navy-on-surface-strong);
+  --ge-ink-2: var(--ge-navy-on-surface-mid);
+  --ge-ink-3: var(--ge-navy-on-surface);
+  --ge-placeholder: var(--ge-navy-placeholder);
+  --ge-accent: var(--ge-navy-primary);
+  --ge-accent-2: var(--ge-navy-container);
+  --ge-glow-color: var(--ge-navy-rim-comet);
+  --ge-line: rgba(255, 255, 255, 0.08);
+  --ge-caret: var(--ge-navy-on-surface);
+  --ge-chip: var(--ge-navy-surface-chip);
+  --ge-on-accent: #FFFFFF;
+  --ge-scheme: dark;
+}
+.ge-mode-ember {
+  --ge-mode: ember;
+  --ge-bg: var(--ge-ember-bg);
+  --ge-surface: var(--ge-ember-glass-fill);
+  --ge-surface-2: var(--ge-ember-icon-button);
+  --ge-surface-3: var(--ge-ember-key);
+  --ge-ink: #FFFFFF;
+  --ge-ink-2: var(--ge-ember-text);
+  --ge-ink-3: #6E6C6F;
+  --ge-placeholder: var(--ge-ember-text);
+  --ge-accent: var(--ge-ember-accent-early);
+  --ge-accent-2: var(--ge-ember-accent-late);
+  --ge-glow-color: var(--ge-ember-dot-magenta);
+  --ge-line: var(--ge-ember-rim-specular);
+  --ge-caret: var(--ge-ember-caret);
+  --ge-chip: var(--ge-ember-icon-button);
+  --ge-on-accent: #FFFFFF;
+  --ge-scheme: dark;
+}
+.ge-mode-field {
+  --ge-mode: field;
+  --ge-field: var(--ge-field-sky);
+  --ge-fog: var(--ge-field-sky-fog);
+  --ge-bg: var(--ge-field);
+  --ge-surface: transparent;
+  --ge-surface-2: transparent;
+  --ge-surface-3: transparent;
+  --ge-ink: #0B0B0B;
+  --ge-ink-2: #1F1F1F;
+  --ge-ink-3: #444746;
+  --ge-placeholder: #444746;
+  --ge-accent: #0B0B0B;
+  --ge-accent-2: #1F1F1F;
+  --ge-glow-color: transparent;
+  --ge-line: transparent;
+  --ge-caret: #0B0B0B;
+  --ge-chip: rgba(255, 255, 255, 0.4);
+  --ge-on-accent: #FFFFFF;
+  --ge-scheme: light;
+}
+.ge-mode-field.ge-field--red { --ge-field: var(--ge-field-signal-red); --ge-fog: var(--ge-field-signal-red-fog); }
+.ge-mode-field.ge-field--lilac { --ge-field: var(--ge-field-lilac); --ge-fog: var(--ge-field-lilac-fog); }
+.ge-mode-underglow {
+  --ge-mode: underglow;
+  --ge-bg: var(--ge-underglow-bg);
+  --ge-surface: var(--ge-underglow-slab);
+  --ge-surface-2: var(--ge-underglow-slab-icon);
+  --ge-surface-3: var(--ge-underglow-bubble);
+  --ge-ink: var(--ge-underglow-text);
+  --ge-ink-2: #A9AAB3;
+  --ge-ink-3: #6E6F78;
+  --ge-placeholder: #6E6F78;
+  --ge-accent: var(--ge-underglow-glow-core);
+  --ge-accent-2: var(--ge-underglow-glow-low);
+  --ge-glow-color: var(--ge-underglow-glow-core);
+  --ge-line: var(--ge-underglow-keyline);
+  --ge-caret: var(--ge-underglow-text);
+  --ge-chip: var(--ge-underglow-bubble);
+  --ge-on-accent: #000;
+  --ge-scheme: dark;
+}
+.ge-mode-teal {
+  --ge-mode: teal;
+  --ge-bg: var(--ge-teal-bg);
+  --ge-surface: var(--ge-teal-card);
+  --ge-surface-2: var(--ge-teal-prompt-fill);
+  --ge-surface-3: var(--ge-teal-bubble-in);
+  --ge-ink: var(--ge-teal-text);
+  --ge-ink-2: var(--ge-teal-text-secondary);
+  --ge-ink-3: #6D8380;
+  --ge-placeholder: var(--ge-teal-placeholder);
+  --ge-accent: var(--ge-teal-mint);
+  --ge-accent-2: var(--ge-teal-cyan-active);
+  --ge-glow-color: var(--ge-teal-card-edge-light);
+  --ge-line: rgba(107, 146, 145, 0.35);
+  --ge-caret: var(--ge-teal-text);
+  --ge-chip: var(--ge-teal-bubble-in);
+  --ge-on-accent: #011E19;
+  --ge-scheme: dark;
+}
+.ge-mode-light {
+  --ge-mode: light;
+  --ge-bg: var(--ge-light-bg);
+  --ge-surface: #FFFFFF;
+  --ge-surface-2: var(--ge-light-card-tint);
+  --ge-surface-3: var(--ge-light-chip);
+  --ge-ink: var(--ge-light-ink);
+  --ge-ink-2: var(--ge-light-ink-ui);
+  --ge-ink-3: var(--ge-light-placeholder);
+  --ge-placeholder: var(--ge-light-placeholder);
+  --ge-accent: var(--ge-light-action);
+  --ge-accent-2: var(--ge-light-name-b);
+  --ge-glow-color: var(--ge-edge-source-blue);
+  --ge-line: var(--ge-light-hairline);
+  --ge-caret: var(--ge-light-caret);
+  --ge-chip: var(--ge-light-chip);
+  --ge-on-accent: #FFFFFF;
+  --ge-scheme: light;
+}
+.ge-mode-lavender {
+  --ge-mode: lavender;
+  --ge-aura: var(--ge-lavender-aura-periwinkle);
+  --ge-bg: var(--ge-lavender-bg);
+  --ge-surface: #FFFFFF;
+  --ge-surface-2: var(--ge-lavender-surface);
+  --ge-surface-3: var(--ge-lavender-frost);
+  --ge-ink: var(--ge-light-ink);
+  --ge-ink-2: var(--ge-lavender-ink-secondary);
+  --ge-ink-3: var(--ge-lavender-ink-tertiary);
+  --ge-placeholder: var(--ge-lavender-ink-tertiary);
+  --ge-accent: var(--ge-lavender-ink-peak);
+  --ge-accent-2: var(--ge-lavender-sparkle-rest);
+  --ge-glow-color: var(--ge-lavender-aura-periwinkle);
+  --ge-line: #E2E8EF;
+  --ge-caret: var(--ge-light-caret);
+  --ge-chip: var(--ge-lavender-frost);
+  --ge-on-accent: #FFFFFF;
+  --ge-scheme: light;
+}
+/* explicit list: an attribute selector would also match .ge-mode-chip */
+.ge-mode-night,
+.ge-mode-paper,
+.ge-mode-navy,
+.ge-mode-ember,
+.ge-mode-field,
+.ge-mode-underglow,
+.ge-mode-teal,
+.ge-mode-light,
+.ge-mode-lavender {
+  background-color: var(--ge-bg);
+  color: var(--ge-ink);
+  color-scheme: var(--ge-scheme);
+}
+
+/* ---------------------------------------------------------------- 4. type roles */
+.ge-font,
+.ge-mode-night,
+.ge-mode-paper,
+.ge-mode-navy,
+.ge-mode-ember,
+.ge-mode-field,
+.ge-mode-underglow,
+.ge-mode-teal,
+.ge-mode-light,
+.ge-mode-lavender,
+[class^='ge-type-'], [class*=' ge-type-'] {
+  font-family: var(--ge-font-sans);
+  letter-spacing: 0;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  font-synthesis: none;
+}
+.ge-type-stage-hero { font-size: var(--ge-type-stage-hero-size); line-height: var(--ge-type-stage-hero-line); font-weight: var(--ge-type-stage-hero-weight); }
+.ge-type-display-l { font-size: var(--ge-type-display-l-size); line-height: var(--ge-type-display-l-line); font-weight: var(--ge-type-display-l-weight); }
+.ge-type-headline { font-size: var(--ge-type-headline-size); line-height: var(--ge-type-headline-line); font-weight: var(--ge-type-headline-weight); }
+.ge-type-headline-name { font-size: var(--ge-type-headline-name-size); line-height: var(--ge-type-headline-name-line); font-weight: var(--ge-type-headline-name-weight); }
+.ge-type-title-l { font-size: var(--ge-type-title-l-size); line-height: var(--ge-type-title-l-line); font-weight: var(--ge-type-title-l-weight); }
+.ge-type-title { font-size: var(--ge-type-title-size); line-height: var(--ge-type-title-line); font-weight: var(--ge-type-title-weight); }
+.ge-type-body-l { font-size: var(--ge-type-body-l-size); line-height: var(--ge-type-body-l-line); font-weight: var(--ge-type-body-l-weight); }
+.ge-type-body { font-size: var(--ge-type-body-size); line-height: var(--ge-type-body-line); font-weight: var(--ge-type-body-weight); }
+.ge-type-list { font-size: var(--ge-type-list-size); line-height: var(--ge-type-list-line); font-weight: var(--ge-type-list-weight); }
+.ge-type-label-l { font-size: var(--ge-type-label-l-size); line-height: var(--ge-type-label-l-line); font-weight: var(--ge-type-label-l-weight); }
+.ge-type-label { font-size: var(--ge-type-label-size); line-height: var(--ge-type-label-line); font-weight: var(--ge-type-label-weight); }
+.ge-type-label-s { font-size: var(--ge-type-label-s-size); line-height: var(--ge-type-label-s-line); font-weight: var(--ge-type-label-s-weight); }
+.ge-type-placeholder { font-size: var(--ge-type-placeholder-size); line-height: var(--ge-type-placeholder-line); font-weight: var(--ge-type-placeholder-weight); }
+/* Size a line from a measured cap height: style="--ge-cap: 32.3px" -> font-size = cap / 0.716 */
+.ge-type-cap { font-size: calc(var(--ge-cap, 11.46px) / 0.716); line-height: 1; }
+
+/* ---------------------------------------------------------------- 5. light primitives */
+
+/* A2 edge light (light grounds): blurred conic halo BEHIND an opaque fill, revealed by an arc
+   mask. Host must set --ge-fill (its opaque fill) and a border-radius. Drive with energy.js
+   edgeLightAt() + applyEdgeLight(), or set the vars directly:
+     --ge-edge-head (angle of the head), --ge-edge-len (arc length deg), --ge-edge-intensity 0..1,
+     --ge-edge-rim 0..1 (crisp 2-3 px rim), --ge-edge-from (conic rotation). */
+/* Glow radii must be re-declared where they are used: a custom property computed on :root would
+   freeze the root --ge-short. Any element can opt in with .ge-glow-scope. */
+.ge-edge-light, .ge-glow-scope {
+  --ge-glow-r50: clamp(4px, calc(var(--ge-short) * var(--ge-glow-k)), 30px);
+  --ge-glow-r10: calc(var(--ge-glow-r50) * 3 + 10px);
+}
+.ge-edge-light {
+  position: relative;
+  isolation: isolate;
+  --ge-edge-stops-use: var(--ge-edge-stops);
+  --ge-edge-spread: calc(var(--ge-glow-r50) * 0.6);
+  --ge-edge-blur: calc(var(--ge-glow-r10) / 2.6);
+  --ge-edge-opacity: 0.7;
+}
+.ge-edge-light.ge-edge-light { background: transparent; }
+.ge-edge-light::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--ge-edge-spread));
+  border-radius: inherit;
+  z-index: -2;
+  pointer-events: none;
+  background: conic-gradient(from var(--ge-edge-from), var(--ge-edge-stops-use));
+  filter: blur(var(--ge-edge-blur));
+  opacity: calc(var(--ge-edge-intensity) * var(--ge-edge-opacity));
+  -webkit-mask: conic-gradient(from calc(var(--ge-edge-head) - var(--ge-edge-len)), transparent 0deg, #000 calc(var(--ge-edge-len) * 0.55), #000 calc(var(--ge-edge-len) - 4deg), transparent var(--ge-edge-len));
+  mask: conic-gradient(from calc(var(--ge-edge-head) - var(--ge-edge-len)), transparent 0deg, #000 calc(var(--ge-edge-len) * 0.55), #000 calc(var(--ge-edge-len) - 4deg), transparent var(--ge-edge-len));
+}
+.ge-edge-light::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+  border: var(--ge-edge-rim-width, 2.5px) solid transparent;
+  background:
+    linear-gradient(var(--ge-fill, #fff), var(--ge-fill, #fff)) padding-box,
+    linear-gradient(color-mix(in srgb, var(--ge-fill, #fff) calc(100% - var(--ge-edge-rim) * 100%), transparent) 0 0) border-box,
+    conic-gradient(from var(--ge-edge-from), var(--ge-edge-stops-use)) border-box;
+  box-shadow: var(--ge-edge-shadow, none);
+}
+/* spectrum-wheel and single-hue variants */
+.ge-edge-light--wheel { --ge-edge-stops-use: var(--ge-spectrum-stops); }
+.ge-edge-light--mono { --ge-edge-stops-use: var(--ge-glow-color) 0deg, var(--ge-glow-color) 360deg; }
+
+/* A1 comet border, CSS fallback (dark grounds; light is the only ink). Markup:
+     <div class="ge-comet-border"><span class="ge-comet-border__glow"></span>...</div>
+   Drive --ge-comet-head (angle) and --ge-comet-len (angle). Conic angle != arc length on long
+   pills; use energy.js createComet() when constant edge speed matters (hero intro, rim comet). */
+.ge-comet-border {
+  position: relative;
+  isolation: isolate;
+  --ge-comet-width: 4px;
+  --ge-comet-stops: var(--ge-night-comet-stops);
+  --ge-comet-glow-width: 14px;
+  --ge-comet-glow-blur: 10px;
+  --ge-comet-mask: conic-gradient(from calc(var(--ge-comet-head) - var(--ge-comet-len)), transparent 0deg, #000 calc(var(--ge-comet-len) * 0.5), #000 calc(var(--ge-comet-len) - 3deg), transparent var(--ge-comet-len));
+}
+.ge-comet-border::before,
+.ge-comet-border__glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--ge-comet-width);
+  background: conic-gradient(from var(--ge-comet-from), var(--ge-comet-stops));
+  -webkit-mask: var(--ge-comet-mask), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask: var(--ge-comet-mask), linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: intersect, exclude;
+  pointer-events: none;
+}
+.ge-comet-border__glow {
+  position: absolute;
+  inset: calc(-0.5 * var(--ge-comet-glow-width));
+  border-radius: inherit;
+  filter: blur(var(--ge-comet-glow-blur));
+  opacity: 0.85;
+  z-index: -1;
+  pointer-events: none;
+}
+.ge-comet-border__glow::before { padding: var(--ge-comet-glow-width); }
+.ge-comet-border--neutral { --ge-comet-stops: var(--ge-neutral-comet-stops); }
+.ge-comet-border--rim { --ge-comet-stops: var(--ge-navy-rim-comet) 0deg, var(--ge-navy-rim-comet) 360deg; --ge-comet-width: 2px; --ge-comet-glow-width: 10px; --ge-comet-glow-blur: 8px; --ge-comet-len: 160deg; }
+.ge-comet-border--wheel { --ge-comet-stops: var(--ge-spectrum-stops); }
+/* Off state. With --ge-comet-len: 0deg the conic mask still anti-aliases a hairline at the seam, so
+   gate the ring explicitly:
+     .ge-comet-border--gated  reads --ge-comet-on (registered number, 0..1, default 1) as the opacity of
+                              the ring and its glow: fade it, and at 0 nothing is painted;
+     .ge-comet-border--off    hard off (ring and glow not rendered). Add/remove it between frames. */
+.ge-comet-border--gated::before { opacity: var(--ge-comet-on); }
+.ge-comet-border--gated > .ge-comet-border__glow { opacity: calc(0.85 * var(--ge-comet-on)); }
+.ge-comet-border--off::before,
+.ge-comet-border--off > .ge-comet-border__glow { display: none; }
+
+/* A5 stroke-draw-glow (s02 42.08-42.35): a thick white round-capped stroke drawn on by dash offset,
+   a screen-blend mint glow riding its head, over the sky-to-green macro field. Markup:
+     <div class="ge-stroke-draw" style="--ge-draw:.6; --ge-tip:1; --ge-tip-x:133px; --ge-tip-y:74px">
+       <svg class="ge-stroke-draw__svg" viewBox="0 0 240 132" aria-hidden="true">
+         <path class="ge-stroke-draw__path" pathLength="1" d="M64 70 L104 102 L178 32"/></svg>
+       <span class="ge-stroke-draw__tip"></span>
+     </div>
+   --ge-draw 0..1: drawn fraction (needs pathLength="1"; film: 280 ms emphasized-decel).
+   --ge-tip 0..1: tip glow opacity (fades out over ~420 ms after the stroke lands).
+   --ge-tip-x / --ge-tip-y: head position in the element's px (JS: path.getPointAtLength(draw * L),
+   times clientWidth / viewBox width). --ge-field-y: field background position (10% -> 50% drifts the
+   sky band up). Size with --ge-stroke-w / --ge-stroke-h; the viewBox scales with it.
+   .ge-stroke-draw--plain drops the field (transparent) and inks the stroke with --ge-accent. */
+.ge-stroke-draw {
+  --ge-draw: 1;
+  --ge-tip: 0;
+  position: relative;
+  width: var(--ge-stroke-w, 240px);
+  height: var(--ge-stroke-h, 132px);
+  flex: none;
+  border-radius: var(--ge-stroke-r, 22px);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ge-stroke-field, var(--ge-gradient-macro-sky-green));
+  background-size: 100% 220%;
+  background-position: 0 var(--ge-field-y, 10%);
+}
+.ge-stroke-draw__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ge-stroke-draw__path {
+  fill: none;
+  stroke: var(--ge-stroke-color, #FFFFFF);
+  stroke-width: var(--ge-stroke-width, 22px);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1px 1px;
+  stroke-dashoffset: calc((1 - var(--ge-draw)) * 1px);
+  /* a zero-length dash still paints its round cap: hide the path until it has length */
+  stroke-opacity: clamp(0, var(--ge-draw) * 1000, 1);
+}
+.ge-stroke-draw__tip {
+  position: absolute;
+  left: var(--ge-tip-x, 50%);
+  top: var(--ge-tip-y, 50%);
+  width: var(--ge-tip-size, 120px);
+  height: var(--ge-tip-size, 120px);
+  translate: -50% -50%;
+  border-radius: 50%;
+  /* glow.tipGlow: #79F1DA +10 px, #52E7B1 +40 px, #3DD09E +80 px */
+  background: radial-gradient(closest-side, #79F1DA 0, #52E7B1 34%, rgb(61 208 158 / 0.5) 66%, transparent);
+  mix-blend-mode: var(--ge-tip-blend, screen);
+  opacity: var(--ge-tip);
+  pointer-events: none;
+}
+.ge-stroke-draw--plain { --ge-stroke-field: transparent; --ge-stroke-color: var(--ge-accent); }
+
+/* A3 underlight: near-black slab lit by a strip light below its baseline (fixed px stops,
+   screen blend). --ge-glow 0..1 ignites it (stagger 70 ms right->left in lineups). */
+.ge-underlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --ge-glow: 1;
+  --ge-underlight-scale: 1;
+}
+.ge-underlight::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--ge-gradient-underlight);
+  background-size: 100% calc(120px * var(--ge-underlight-scale));
+  background-position: bottom;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  opacity: var(--ge-glow);
+}
+.ge-underlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 calc(-3px * var(--ge-underlight-scale)) calc(10px * var(--ge-underlight-scale)) calc(-2px * var(--ge-underlight-scale)) rgba(100, 160, 245, 0.9),
+              inset calc(2px * var(--ge-underlight-scale)) 0 calc(14px * var(--ge-underlight-scale)) calc(-8px * var(--ge-underlight-scale)) rgba(88, 140, 229, 0.75),
+              inset calc(-2px * var(--ge-underlight-scale)) 0 calc(14px * var(--ge-underlight-scale)) calc(-8px * var(--ge-underlight-scale)) rgba(88, 140, 229, 0.75);
+  -webkit-mask: linear-gradient(to top, #000 0, #000 30%, transparent 62%);
+  mask: linear-gradient(to top, #000 0, #000 30%, transparent 62%);
+  opacity: var(--ge-glow);
+  z-index: 1;
+}
+.ge-underlight--hero { --ge-underlight-scale: 2; }
+/* pill variant: all-round inset rim biased to the bottom (s05 19.15). Geometry of
+   --ge-glow-inset-rim-pill-bottom / -top plus two side rims; each side has its own intensity 0..1
+   (a multiplier on the 0.95 peak alpha), so the rim can creep up the sides and stay weak on top:
+     --ge-pill-rim-bottom (1), --ge-pill-rim-top (0.4: the lineup "Create" pill's top rim is about
+     0.4 x its bottom rim), --ge-pill-rim-left (0.8), --ge-pill-rim-right (0.8).
+   They inherit, so a scene can set them on a parent. --ge-glow still scales the whole rim. */
+.ge-underlight--pill::before {
+  box-shadow:
+    inset 0 -12px 30px -6px rgb(92 144 234 / calc(0.95 * var(--ge-pill-rim-bottom, 1))),
+    inset 12px 0 26px -8px rgb(92 144 234 / calc(0.95 * var(--ge-pill-rim-left, 0.8))),
+    inset -12px 0 26px -8px rgb(92 144 234 / calc(0.95 * var(--ge-pill-rim-right, 0.8))),
+    inset 0 10px 24px -8px rgb(68 108 193 / calc(0.95 * var(--ge-pill-rim-top, 0.4)));
+  -webkit-mask: none;
+  mask: none;
+}
+/* teal variant: 2 px edge line + fine halftone spill below */
+.ge-underlight--teal::after { background: linear-gradient(to top, var(--ge-teal-card-edge-light) 0 2px, rgba(106, 208, 214, 0.18) 3px, transparent 40px); mix-blend-mode: normal; }
+.ge-underlight--teal::before { box-shadow: var(--ge-glow-teal-edge-side-rim); -webkit-mask: none; mask: none; }
+
+/* B5 aura field: blurred blobs anchored at the bottom. Children .ge-aura__blob positioned by
+   --x/--y/--s (percent) and coloured by --c. */
+.ge-aura { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ge-aura__blob {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 100%);
+  width: var(--s, 70%);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c, var(--ge-aura, #A5BFFF)), transparent);
+  filter: blur(var(--b, 60px));
+  opacity: var(--o, 1);
+}
+.ge-aura--screen { background: var(--ge-gradient-screen-aura); }
+.ge-aura--live { background: var(--ge-gradient-live-surface); }
+
+/* A7 additive flash overlay: set opacity from energy.js flashAlpha(t). */
+.ge-flash { position: absolute; inset: 0; pointer-events: none; background: var(--ge-flash-color, var(--ge-navy-cut-flash)); mix-blend-mode: plus-lighter; opacity: 0; }
+
+/* B3 fine halftone (4 px pitch) for lit edges; mask it to the edge you light. */
+.ge-halftone-fine { background: radial-gradient(circle, var(--ge-halftone-color, #55C4C5) 0.8px, transparent 1.4px) 0 0 / 4px 4px; }
+
+/* B4 keyline grid: full-bleed hairlines under surfaces (energy.js keylineSVG / drawKeylines). */
+.ge-keyline-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.ge-keyline-grid line { stroke: var(--ge-underglow-keyline); stroke-width: 1; vector-effect: non-scaling-stroke; shape-rendering: crispEdges; }
+.ge-keyline-grid line.h { stroke: rgba(232, 228, 255, 0.22); }
+
+/* B6 colour-field stage */
+.ge-color-field { background: var(--ge-field, var(--ge-field-sky)); }
+
+/* Ember glass (C1 glass variant body) */
+.ge-glass {
+  background: var(--ge-ember-glass-fill);
+  -webkit-backdrop-filter: blur(var(--ge-blur-glass-backdrop));
+  backdrop-filter: blur(var(--ge-blur-glass-backdrop));
+  background-image: var(--ge-glow-glass-rim-top), var(--ge-glow-glass-rim-bottom);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* ---------------------------------------------------------------- 6. glyphs */
+
+/* C mark: crisp silhouette mask over the C conic. Size with --ge-cmark-size (default 232 px).
+   Spin the colours with --ge-cmark-angle (0 = rest: continuous wheel, bridge hidden in the opening). */
+.ge-cmark {
+  display: inline-block;
+  width: var(--ge-cmark-size, 232px);
+  height: var(--ge-cmark-size, 232px);
+  flex: none;
+  background: conic-gradient(from var(--ge-cmark-angle), var(--ge-cmark-stops));
+  -webkit-mask: url('c-mark-mask.svg') center / 100% 100% no-repeat;
+  mask: url('c-mark-mask.svg') center / 100% 100% no-repeat;
+}
+.ge-cmark--ring { background: conic-gradient(from var(--ge-cmark-angle), var(--ge-spectrum-stops)); }
+.ge-cmark--mono { background: currentColor; }
+
+/* Wordmark: "Cameron" in Flex 500 with a spectrum fill (or per-letter edge-light tints). */
+.ge-wordmark {
+  font-family: var(--ge-font-sans);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--ge-spectrum-blue), var(--ge-spectrum-teal) 22%, var(--ge-spectrum-green) 38%, var(--ge-spectrum-yellow) 58%, var(--ge-spectrum-orange) 72%, var(--ge-spectrum-red) 86%, var(--ge-spectrum-magenta));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ge-wordmark--mono { background: none; color: currentColor; }
+
+/* Spark (AI glyph): use energy.js sparkSVG() (it sets --ge-spark-default to its size).
+   Parents may force a size with --ge-spark-size and a colour with --ge-spark-color. */
+.ge-spark { display: inline-block; width: var(--ge-spark-size, var(--ge-spark-default, 24px)); height: var(--ge-spark-size, var(--ge-spark-default, 24px)); color: var(--ge-spark-color, currentColor); flex: none; vertical-align: middle; }
+
+/* Material Symbols Rounded icons fetched by tools/fetch-icon.py */
+.ge-icon { display: inline-block; width: var(--ge-icon-size, 24px); height: var(--ge-icon-size, 24px); fill: currentColor; flex: none; vertical-align: middle; }
+img.ge-icon { object-fit: contain; }
+
+/* ---------------------------------------------------------------- 7. components */
+.ge-c, [class^='ge-'] { box-sizing: border-box; }
+
+/* C4 caret: width 0.011 H (>= 1 px), height 0.21 H. Opacity from energy.js caretOn(). */
+.ge-caret {
+  display: inline-block;
+  width: max(1.5px, calc(var(--ge-h, 56px) * 0.011));
+  height: 1.15em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background: var(--ge-caret);
+  border-radius: 1px;
+}
+
+/* C1 prompt pill. Markup:
+     <div class="ge-prompt-pill" style="--ge-h:64px">
+       <span class="ge-prompt-pill__lead">[+ icon]</span>
+       <span class="ge-prompt-pill__text">Ask anything</span>
+       <span class="ge-prompt-pill__trail">[mic][voice]</span>
+     </div>
+   Proportions from H: icon 0.25 H centred on the cap arc, text 0.24 H, padding-start 0.37 H. */
+.ge-prompt-pill {
+  --ge-h: 56px;
+  --ge-short: var(--ge-h);
+  --ge-fill: var(--ge-surface);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--ge-h);
+  min-width: calc(var(--ge-h) * 3.58);
+  padding: 0 calc(var(--ge-h) * 0.22) 0 0;
+  border-radius: 9999px;
+  background: var(--ge-fill);
+  color: var(--ge-placeholder);
+  font-family: var(--ge-font-sans);
+  font-size: calc(var(--ge-h) * 0.24);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+.ge-prompt-pill__lead { flex: none; width: var(--ge-h); height: var(--ge-h); display: grid; place-items: center; color: var(--ge-ink); --ge-icon-size: calc(var(--ge-h) * 0.38); }
+.ge-prompt-pill__text { flex: 1; min-width: 0; padding-left: calc(var(--ge-h) * 0.02); padding-right: calc(var(--ge-h) * 0.3); overflow: hidden; text-overflow: ellipsis; }
+.ge-prompt-pill__trail { flex: none; display: flex; align-items: center; gap: calc(var(--ge-h) * 0.18); color: var(--ge-ink); --ge-icon-size: calc(var(--ge-h) * 0.38); }
+.ge-prompt-pill.is-typed, .ge-prompt-pill .ge-prompt-pill__text.is-typed { color: var(--ge-ink); }
+.ge-prompt-pill--comet { background: transparent; --ge-fill: transparent; color: var(--ge-night-text); }
+.ge-prompt-pill--glass.is-typed, .ge-prompt-pill--glass .is-typed { color: var(--ge-ember-text); }
+.ge-prompt-pill--glass { --ge-fill: var(--ge-ember-glass-fill); color: var(--ge-ember-text); -webkit-backdrop-filter: blur(calc(var(--ge-h) * 0.25)); backdrop-filter: blur(calc(var(--ge-h) * 0.25)); background-image: var(--ge-glow-glass-rim-top), var(--ge-glow-glass-rim-bottom); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07); }
+.ge-prompt-pill--field { --ge-fill: var(--ge-navy-surface-deep); color: var(--ge-navy-placeholder); }
+.ge-prompt-pill--teal { --ge-fill: var(--ge-teal-prompt-fill); color: var(--ge-teal-placeholder); box-shadow: 0 0 calc(var(--ge-h) * 0.3) calc(var(--ge-h) * 0.05) var(--ge-teal-prompt-fill); }
+.ge-prompt-pill--teal .ge-prompt-pill__trail .ge-icon-button { background: radial-gradient(closest-side, var(--ge-teal-mic-glow), transparent); }
+.ge-prompt-pill--teal.is-running { --ge-fill: var(--ge-teal-prompt-running); color: #E6FDFF; background-image: linear-gradient(to top, #4CA8AA 0, #30777B 12%, #1C4D50 30%, transparent 60%); }
+.ge-prompt-pill--light { --ge-fill: #FFFFFF; color: var(--ge-light-placeholder); border: 1px solid var(--ge-light-hairline); box-shadow: var(--ge-elevation-search-bar); }
+
+/* C2 prompt card (light): r = 0.267 h; bottom row of controls. Markup:
+     <div class="ge-prompt-card"><div class="ge-prompt-card__text">Ask anything</div>
+       <div class="ge-prompt-card__row"><span class="ge-prompt-card__add">+</span><span class="ge-spacer"></span>[mic][scan]<span class="ge-prompt-card__send">[arrow]</span></div></div> */
+.ge-prompt-card {
+  --ge-w: 554px;
+  --ge-h: 156px;
+  --ge-short: var(--ge-h);
+  --ge-fill: #FEFEFE;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: var(--ge-w);
+  min-height: var(--ge-h);
+  padding: calc(var(--ge-h) * 0.15) calc(var(--ge-h) * 0.11) calc(var(--ge-h) * 0.1) calc(var(--ge-h) * 0.15);
+  border-radius: calc(var(--ge-h) * 0.267);
+  background: var(--ge-fill);
+  box-shadow: var(--ge-elevation-card), var(--ge-elevation-pillow-inset);
+  color: var(--ge-light-placeholder);
+  font-family: var(--ge-font-sans);
+  font-size: 16px;
+  line-height: 24px;
+}
+.ge-prompt-card.is-focus { --ge-fill: var(--ge-light-card-tint); }
+.ge-prompt-card__text { min-height: 24px; color: inherit; }
+.ge-prompt-card__text.is-typed { color: var(--ge-light-ink); }
+.ge-prompt-card__row { display: flex; align-items: center; gap: 14px; color: #0C0D0F; --ge-icon-size: 22px; }
+.ge-prompt-card__add { display: grid; place-items: center; width: 52px; height: 40px; border-radius: 9999px; background: var(--ge-light-chip); color: #0A0E10; }
+.ge-prompt-card__add.is-stop::before { content: ''; width: 15px; height: 15px; border-radius: 2px; background: var(--ge-light-stop); }
+.ge-prompt-card__send { display: grid; place-items: center; width: 52px; height: 40px; border-radius: 9999px; background: var(--ge-light-action); color: #FFFFFF; }
+.ge-spacer { flex: 1; }
+
+/* C3 mode chip: raised pill inside a search bar. Label is neutral copy ("C Mode"). */
+.ge-mode-chip {
+  --ge-h: 36px;
+  --ge-short: var(--ge-h);
+  --ge-fill: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ge-h);
+  padding: 0 14px 0 10px;
+  border-radius: 9999px;
+  background: var(--ge-fill);
+  border: 1px solid transparent;
+  background-image: linear-gradient(var(--ge-fill), var(--ge-fill)), linear-gradient(135deg, #E9E9E9, #FBFBFB 60%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--ge-elevation-raised-chip);
+  color: var(--ge-light-ink-ui);
+  font: 500 13px/1 var(--ge-font-sans);
+  white-space: nowrap;
+  --ge-icon-size: 18px;
+}
+
+/* C7 waveform glyph: round-capped bars in currentColor (voice / listening states). Markup:
+     <span class="ge-wave"><i></i><i></i><i></i><i></i><i></i></span>
+   Bar heights: set each <i>'s height (px) per frame from energy.js waveGlyphHeights(t), or a static
+   --h on each bar (default 50%). Size with --ge-wave-h (54px), --ge-wave-w (6px), --ge-wave-gap (6px);
+   colour with color or --ge-wave-color. A bar never shrinks below a dot (its own width). */
+.ge-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ge-wave-gap, 6px);
+  height: var(--ge-wave-h, 54px);
+  flex: none;
+  color: var(--ge-wave-color, currentColor);
+  vertical-align: middle;
+}
+.ge-wave > i { display: block; flex: none; width: var(--ge-wave-w, 6px); height: var(--h, 50%); min-height: var(--ge-wave-w, 6px); border-radius: 9999px; background: currentColor; }
+
+/* C8 virtual keyboard (dark / teal). Markup: .ge-keyboard > .ge-keyboard__row > .ge-key */
+.ge-keyboard { display: grid; gap: 10px; padding: 10px 4px 26px; background: var(--ge-gradient-ember-keyboard); }
+.ge-keyboard__row { display: flex; justify-content: center; gap: 6px; }
+.ge-key { display: grid; place-items: center; width: 31px; height: 42px; border-radius: 6px; background: var(--ge-ember-key); color: var(--ge-ember-key-glyph); font: 400 20px/1 var(--ge-font-sans); }
+.ge-key--wide { width: 44px; }
+.ge-key--space { flex: 1; max-width: 180px; }
+.ge-mode-teal .ge-keyboard, .ge-keyboard--teal { background: linear-gradient(#021F1A, #0B332E); box-shadow: inset 0 1px 0 rgba(106, 208, 214, 0.6); }
+.ge-mode-teal .ge-key, .ge-keyboard--teal .ge-key { background: var(--ge-teal-key-cap); color: #ACE9E1; }
+
+/* D1 icon button: shapes x tones. Glyph 0.33-0.40 of the short side. */
+.ge-icon-button {
+  --ge-size: 48px;
+  --ge-short: var(--ge-size);
+  --ge-fill: var(--ge-chip);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--ge-size);
+  height: var(--ge-size);
+  border-radius: 9999px;
+  border: 0;
+  padding: 0;
+  background: var(--ge-fill);
+  color: var(--ge-ink);
+  --ge-icon-size: calc(var(--ge-size) * 0.4);
+}
+.ge-icon-button--wide { width: calc(var(--ge-size) * 1.65); }
+.ge-icon-button--tall { height: calc(var(--ge-size) * 1.6); }
+.ge-icon-button--tile { border-radius: calc(var(--ge-size) * 0.24); }
+.ge-icon-button--squircle { border-radius: 30%; }
+.ge-icon-button--navy { --ge-fill: var(--ge-navy-container); color: var(--ge-navy-on-container); }
+.ge-icon-button--primary { --ge-fill: var(--ge-navy-primary); color: #FFFFFF; }
+.ge-icon-button--neutral { --ge-fill: var(--ge-navy-surface); color: #D6D8E2; }
+.ge-icon-button--ember { --ge-size: 40px; --ge-fill: var(--ge-ember-icon-button); color: #FFFFFF; --ge-icon-size: 24px; }
+.ge-icon-button--underglow { --ge-fill: var(--ge-underglow-slab-icon); color: var(--ge-underglow-text); }
+.ge-icon-button--dock { --ge-size: 60px; --ge-fill: var(--ge-teal-dock); color: var(--ge-teal-on-dock); }
+.ge-icon-button--light { --ge-size: 64px; --ge-fill: #F5F8FD; color: var(--ge-lavender-icon); box-shadow: var(--ge-elevation-voice-button); }
+.ge-icon-button--close { color: var(--ge-lavender-danger); }
+.ge-icon-button--ghost { --ge-fill: transparent; }
+.ge-icon-button.is-hero { background: var(--ge-gradient-hero-lit); color: #FFFFFF; }
+.ge-icon-button.is-disabled { filter: brightness(0.9); opacity: 0.6; }
+
+/* D2 hero button: navy at rest, bottom-lit blue when hero (A6). Scale it from JS springs. */
+.ge-hero-button {
+  --ge-size: 146px;
+  --ge-short: var(--ge-size);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--ge-size);
+  height: var(--ge-size);
+  border-radius: 9999px;
+  background: var(--ge-navy-container);
+  color: var(--ge-navy-on-container);
+  --ge-icon-size: calc(var(--ge-size) * 0.3);
+  --ge-hero: 0;
+  --ge-flash: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ge-hero-button::before { content: ''; position: absolute; inset: 0; background: var(--ge-gradient-hero-lit); opacity: var(--ge-hero); z-index: -1; }
+.ge-hero-button::after { content: ''; position: absolute; inset: 0; background: var(--ge-navy-hero-flash); opacity: var(--ge-flash); mix-blend-mode: screen; }
+.ge-hero-button.is-hero { --ge-hero: 1; color: #FFFFFF; }
+.ge-hero-button--wide { width: calc(var(--ge-size) * 1.23); }
+
+/* D3 pill button: tonal / glow / outlined / primary / translucent */
+.ge-pill-button {
+  --ge-h: 48px;
+  --ge-short: var(--ge-h);
+  --ge-fill: var(--ge-chip);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--ge-h) * 0.18);
+  height: var(--ge-h);
+  padding: 0 calc(var(--ge-h) * 0.5);
+  border: 0;
+  border-radius: 9999px;
+  background: var(--ge-fill);
+  color: var(--ge-ink);
+  font: 500 calc(var(--ge-h) * 0.3) / 1 var(--ge-font-sans);
+  white-space: nowrap;
+  --ge-icon-size: calc(var(--ge-h) * 0.42);
+}
+.ge-pill-button--tonal { --ge-fill: var(--ge-navy-surface); color: #A3A3A9; }
+.ge-pill-button--tonal.is-pressed { color: var(--ge-navy-press-warm); background: linear-gradient(90deg, var(--ge-navy-surface) 40%, var(--ge-navy-warm-residual)); }
+.ge-pill-button--glow { --ge-fill: var(--ge-underglow-slab); color: var(--ge-underglow-text); font-size: calc(var(--ge-h) * 0.24); }
+.ge-pill-button--outlined { --ge-h: 34px; --ge-fill: transparent; color: var(--ge-teal-action); box-shadow: inset 0 0 0 1.5px rgba(107, 146, 145, 0.35); font-size: 13px; padding: 0 16px; }
+.ge-pill-button--primary { --ge-fill: var(--ge-light-action); color: #FFFFFF; }
+.ge-pill-button--translucent { --ge-h: 56px; width: 78px; padding: 0; --ge-fill: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.8)); background: var(--ge-fill); color: var(--ge-lavender-icon); }
+
+/* D4 assist chip + input chip */
+.ge-assist-chip {
+  --ge-h: 40px;
+  --ge-fill: var(--ge-navy-surface2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  height: var(--ge-h);
+  padding: 0 1.1em 0 0.9em;
+  border-radius: 9999px;
+  background: var(--ge-fill);
+  color: var(--ge-ink-2);
+  font: 500 calc(var(--ge-h) * 0.35) / 1 var(--ge-font-sans);
+  white-space: nowrap;
+  --ge-icon-size: calc(var(--ge-h) * 0.45);
+}
+.ge-assist-chip--primary { --ge-fill: linear-gradient(90deg, #2A58C4, #3069E3); color: var(--ge-navy-on-primary-soft); }
+.ge-assist-chip--light { --ge-fill: var(--ge-light-chip-soft); color: var(--ge-light-ink-ui); box-shadow: inset 0 0 0 1px var(--ge-light-hairline); }
+.ge-input-chip { --ge-h: 40px; display: inline-flex; align-items: center; gap: 8px; height: var(--ge-h); padding: 0 6px 0 12px; border-radius: calc(var(--ge-h) * 0.41); background: var(--ge-navy-surface-chip); color: var(--ge-ink-2); font: 400 14px/1 var(--ge-font-sans); max-width: 240px; }
+.ge-input-chip__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ge-input-chip__close { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #585C5D; color: #101012; flex: none; --ge-icon-size: 16px; }
+
+/* D5 segmented button group: connected pills, 2-3 px gaps, inner radius 0.75 x outer */
+.ge-segmented { --ge-h: 44px; display: inline-flex; gap: 2px; }
+.ge-segmented__item { display: inline-flex; align-items: center; gap: 6px; height: var(--ge-h); padding: 0 18px; background: var(--ge-navy-container-deep); color: #7490B6; font: 500 14px/1 var(--ge-font-sans); border-radius: calc(var(--ge-h) * 0.375); --ge-icon-size: 18px; }
+.ge-segmented__item:first-child { border-radius: 9999px calc(var(--ge-h) * 0.375) calc(var(--ge-h) * 0.375) 9999px; }
+.ge-segmented__item:last-child { border-radius: calc(var(--ge-h) * 0.375) 9999px 9999px calc(var(--ge-h) * 0.375); }
+.ge-segmented__item.is-selected { background: #2A51AA; color: #DBE5FB; }
+
+/* D6 toggle with inline label */
+.ge-toggle { display: inline-flex; align-items: center; gap: 10px; color: #7D97C3; font: 500 14px/1 var(--ge-font-sans); }
+.ge-toggle__track { position: relative; width: 82px; height: 29px; border-radius: 9999px; background: #12265B; flex: none; }
+.ge-toggle__thumb { position: absolute; top: 2px; left: 2px; width: 25px; height: 25px; border-radius: 50%; background: #9FA2AF; display: grid; place-items: center; color: #12265B; --ge-icon-size: 16px; }
+.ge-toggle.is-on .ge-toggle__thumb { left: auto; right: 2px; }
+
+/* D7 expressive slider: active track, gap, bar handle, gap, inactive track. --ge-value 0..1 */
+.ge-slider { --ge-value: 0.55; --ge-w: 260px; position: relative; display: flex; align-items: center; gap: 4px; width: var(--ge-w); height: 48px; }
+.ge-slider__active { height: 32px; flex: 0 0 calc((var(--ge-w) - 16px) * var(--ge-value)); background: #3069EA; border-radius: 14px 3px 3px 14px; }
+.ge-slider__handle { width: 7px; height: 48px; border-radius: 4px; background: #3069EA; flex: none; }
+.ge-slider__rest { height: 32px; flex: 1; background: #1B3179; border-radius: 3px 14px 14px 3px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; color: #D4E1FA; --ge-icon-size: 16px; }
+
+/* D8 expressive list group: 2 px gaps, outer r 16, inner r 6 */
+.ge-list-group { display: grid; gap: 2px; width: var(--ge-list-w, 280px); }
+.ge-list-group__row { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 16px 0 14px; background: var(--ge-navy-surface-list); color: var(--ge-navy-on-surface); font: 400 15px/1 var(--ge-font-sans); border-radius: 6px; --ge-icon-size: 20px; }
+.ge-list-group__row:first-child { border-top-left-radius: 16px; border-top-right-radius: 16px; }
+.ge-list-group__row:last-child { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+.ge-list-group__row > .ge-spacer + * { color: var(--ge-ink-3); }
+
+/* E1 status pill: generating (dark, rim comet) / shimmer (light) / running (teal) */
+.ge-status-pill {
+  --ge-h: 56px;
+  --ge-short: var(--ge-h);
+  --ge-fill: var(--ge-navy-surface2);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--ge-h) * 0.25);
+  height: var(--ge-h);
+  padding: 0 calc(var(--ge-h) * 0.4);
+  border-radius: 9999px;
+  background: var(--ge-fill);
+  color: #FFFFFF;
+  font: 400 calc(var(--ge-h) * 0.3) / 1 var(--ge-font-sans);
+  white-space: nowrap;
+  --ge-icon-size: calc(var(--ge-h) * 0.42);
+}
+.ge-status-pill--generating { --ge-fill: var(--ge-navy-surface2); }
+.ge-status-pill--generating .ge-sweep { position: absolute; inset: 0; border-radius: inherit; background: var(--ge-gradient-generating-sweep); clip-path: inset(0 calc(100% - var(--ge-sweep-to, 0%)) 0 var(--ge-sweep-from, 0%) round 9999px); pointer-events: none; }
+.ge-status-pill--shimmer { --ge-h: 72px; --ge-fill: #FFFFFF; color: #3C4043; font-weight: 500; font-size: calc(var(--ge-h) * 0.25); }
+.ge-status-pill--shimmer .ge-status-pill__text, .ge-shimmer-text {
+  background: var(--ge-gradient-status-shimmer);
+  background-size: 300% 100%;
+  background-position: calc(100% - var(--ge-sweep)) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ge-status-pill--running { --ge-fill: var(--ge-teal-prompt-running); color: #E6FDFF; background-image: linear-gradient(to top, #4CA8AA 0, #30777B 12%, #1C4D50 30%, transparent 60%); }
+.ge-stop-disc { display: grid; place-items: center; width: var(--ge-stop-size, 40px); height: var(--ge-stop-size, 40px); border-radius: 50%; background: radial-gradient(closest-side, #149090, #128285 33%, #10696A 50%, #0F4C4B 66%, transparent); flex: none; }
+.ge-stop-disc::before { content: ''; width: 34%; height: 34%; border: 1.5px solid var(--ge-teal-stop-glyph); border-radius: 22%; }
+
+/* E2 avatar carousel: 3 overlapping white circles (positions from energy.js avatarCarousel) */
+.ge-avatar-carousel { position: relative; display: inline-block; width: calc(var(--ge-avatar-size, 22px) * 2.7); height: var(--ge-avatar-size, 22px); flex: none; }
+.ge-avatar { position: absolute; top: 0; width: var(--ge-avatar-size, 22px); height: var(--ge-avatar-size, 22px); border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; color: #1F1F1F; --ge-icon-size: 62%; box-shadow: 0 0 0 1.5px var(--ge-fill, #17161B); }
+
+/* E3 morph loader host (path from energy.js morphShapePath) */
+.ge-morph-loader { display: inline-block; width: var(--ge-loader-size, 96px); height: var(--ge-loader-size, 96px); filter: drop-shadow(0 0 18px rgba(19, 220, 209, 0.25)); }
+.ge-morph-loader path { fill: url(#ge-teal-gloss); }
+/* E3 halftone halo: a ring of fine (4 px pitch) halftone just outside the loader's lit edge. Markup:
+     <div class="ge-halftone-halo"><svg class="ge-morph-loader" ...></svg></div>
+   --ge-halo-size (128px) host size; --ge-halftone-color dot colour (default: the surface's
+   --ge-glow-color, 65% over --ge-bg, so it reads on every mode); --ge-halo 0..1 opacity (0.8);
+   --ge-halo-in / --ge-halo-peak ring position as % of the radius (62% / 72%). */
+.ge-halftone-halo {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--ge-halo-size, 128px);
+  height: var(--ge-halo-size, 128px);
+  flex: none;
+  isolation: isolate;
+}
+.ge-halftone-halo::before {
+  content: '';
+  position: absolute;
+  inset: var(--ge-halo-inset, 4px);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--ge-halftone-color, color-mix(in srgb, var(--ge-glow-color) 65%, var(--ge-bg))) 0.8px, transparent 1.4px) 0 0 / 4px 4px;
+  -webkit-mask: radial-gradient(closest-side, transparent var(--ge-halo-in, 62%), #000 var(--ge-halo-peak, 72%), transparent 100%);
+  mask: radial-gradient(closest-side, transparent var(--ge-halo-in, 62%), #000 var(--ge-halo-peak, 72%), transparent 100%);
+  opacity: var(--ge-halo, 0.8);
+}
+
+/* E4 expressive loader ring (two SVG circles with pathLength=360) */
+.ge-loader-ring { width: var(--ge-loader-size, 86px); height: var(--ge-loader-size, 86px); }
+.ge-loader-ring circle { fill: none; stroke-width: 17; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.ge-loader-ring .ge-loader-ring__arc { stroke: #254DAA; }
+.ge-loader-ring .ge-loader-ring__track { stroke: #15275D; }
+
+/* E5 split progress (teal default): thin spent line, gap, thick remaining bar. --ge-progress 0..1 */
+.ge-split-progress { --ge-progress: 0.3; --ge-gap: 11px; position: relative; display: flex; align-items: center; height: 6px; width: var(--ge-progress-w, 100%); }
+.ge-split-progress__spent { height: 1.5px; flex: 0 0 calc((100% - var(--ge-gap)) * var(--ge-progress)); background: linear-gradient(90deg, var(--ge-teal-progress-spent), #5B7979); border-radius: 1px; }
+.ge-split-progress__gap { flex: 0 0 var(--ge-gap); }
+.ge-split-progress__rest { height: 6px; flex: 1; background: var(--ge-teal-progress-rest); border-radius: 9999px; }
+.ge-split-progress--thick .ge-split-progress__spent { height: 6px; background: var(--ge-accent); border-radius: 9999px; }
+.ge-split-progress--thick .ge-split-progress__rest { background: color-mix(in srgb, var(--ge-ink) 18%, transparent); }
+
+/* E6 progress counter + title */
+.ge-progress-counter { font: 400 14px/20px var(--ge-font-sans); color: var(--ge-ink-2); font-variant-numeric: proportional-nums; }
+.ge-progress-title { font: 500 22px/28px var(--ge-font-sans); color: var(--ge-ink); }
+
+/* E7 listening indicator: dots (opacity from energy.js listeningDots) + label */
+.ge-listening { display: inline-flex; align-items: center; gap: 10px; color: var(--ge-listening-ink, light-dark(#3F4344, var(--ge-ink-2))); font: 400 13px/1 var(--ge-font-sans); } /* measured #3F4344 on light; the mode's secondary ink on dark grounds */
+.ge-listening__dots { display: inline-flex; gap: 1.5px; }
+.ge-listening__dots i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+
+/* F1 slab surface: underglow / teal-glass / frost / soft. Set --ge-slab-w / --ge-slab-h (px) so the
+   radius (0.168 w portrait, 0.267 h wide) and glow radius (--ge-short) follow the size. */
+.ge-slab {
+  --ge-short: min(var(--ge-slab-w, 320px), var(--ge-slab-h, 420px));
+  --ge-fill: var(--ge-surface);
+  position: relative;
+  border-radius: calc(var(--ge-slab-w, 320px) * 0.168);
+  background: var(--ge-fill);
+  color: var(--ge-ink);
+}
+.ge-slab--underglow { --ge-fill: var(--ge-underglow-slab); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.ge-slab--teal-glass { --ge-fill: var(--ge-teal-card); background: radial-gradient(60% 40% at 50% 100%, #326568, transparent 70%), var(--ge-teal-card); box-shadow: var(--ge-glow-teal-edge-side-rim), inset 0 -2px 0 var(--ge-teal-card-edge-light); }
+.ge-slab--frost { --ge-fill: rgba(255, 255, 255, 0.62); -webkit-backdrop-filter: blur(var(--ge-blur-frost)); backdrop-filter: blur(var(--ge-blur-frost)); }
+.ge-slab--soft { --ge-fill: var(--ge-light-card-tint); box-shadow: var(--ge-elevation-card); }
+.ge-slab--wide { border-radius: calc(var(--ge-slab-h, 160px) * 0.267); }
+
+/* F2 checklist card (lineup 188x262 web; r 0.168 w) */
+.ge-checklist-card { --ge-w: 188px; width: var(--ge-w); padding: 24px 16px 20px; border-radius: calc(var(--ge-w) * 0.168); background: var(--ge-underglow-slab); color: var(--ge-underglow-text); font-family: var(--ge-font-sans); }
+.ge-checklist-card__head { display: flex; justify-content: space-between; align-items: center; color: var(--ge-ink-2); --ge-icon-size: 14px; margin-bottom: 10px; }
+.ge-checklist-card__title { font: 400 17.5px/1.25 var(--ge-font-sans); margin: 0 0 8px; }
+.ge-checklist-card__row { display: flex; align-items: center; gap: 8.5px; height: 20.3px; font: 400 12px/1 var(--ge-font-sans); }
+.ge-checklist-card__row::before { content: ''; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 50%; flex: none; opacity: 0.8; }
+.ge-checklist-card__row.is-done::before { background: currentColor; }
+.ge-checklist-card__row > .ge-spark { margin-left: auto; --ge-spark-size: 11px; }
+/* Row favourite: a five-point star (Material star_fill), not the AI spark. Markup (either form):
+     <svg class="ge-icon ge-checklist-card__star">...star_fill...</svg>
+     <span class="ge-checklist-card__star"><svg class="ge-icon">...</svg></span>
+   --ge-star-size (13.5px: 27 px on the 376 px stage card), --ge-star-color (currentColor). */
+.ge-checklist-card__star {
+  margin-left: auto;
+  flex: none;
+  width: var(--ge-star-size, 13.5px);
+  height: var(--ge-star-size, 13.5px);
+  color: var(--ge-star-color, currentColor);
+  fill: currentColor;
+  --ge-icon-size: var(--ge-star-size, 13.5px);
+}
+.ge-checklist-card__star:not(svg) { display: inline-grid; place-items: center; }
+
+/* F3 suggestion card (+ media variant) */
+.ge-suggestion-card { width: 82px; min-height: 75px; padding: 10px; border-radius: 18px; background: var(--ge-underglow-slab); color: var(--ge-underglow-text); font: 400 9px/11px var(--ge-font-sans); display: flex; flex-direction: column; gap: 6px; }
+.ge-suggestion-card__label { font: 500 5.5px/1 var(--ge-font-sans); color: var(--ge-ink-2); text-transform: none; }
+.ge-suggestion-card--media { width: 130px; padding: 8px 9px 10px; border-radius: 23px; font-size: 12px; line-height: 14.5px; }
+.ge-suggestion-card__media { aspect-ratio: 1 / 1.05; border-radius: 12px; overflow: hidden; background: var(--ge-media-fill, linear-gradient(#98C2EA, #3A5E89)); }
+.ge-suggestion-card__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* F4 agent task card (teal glass) */
+.ge-agent-task-card { --ge-w: 412px; width: var(--ge-w); padding: 22px 24px 20px; border-radius: 32px; background: radial-gradient(60% 40% at 50% 100%, #265253, transparent 70%), var(--ge-teal-card); box-shadow: var(--ge-glow-teal-edge-side-rim), inset 0 -2px 0 var(--ge-teal-card-edge-light); color: var(--ge-teal-text); font-family: var(--ge-font-sans); display: grid; gap: 12px; }
+.ge-agent-task-card__badges { display: flex; justify-content: space-between; align-items: center; }
+.ge-agent-task-card__badge { width: 42px; height: 42px; border-radius: 50%; background: #FFFFFF; color: #0B3936; display: grid; place-items: center; --ge-icon-size: 22px; }
+.ge-agent-task-card__badge--brand { width: 34px; height: 34px; background: #194946; color: #DCEFEC; font: 500 14px/1 var(--ge-font-sans); }
+.ge-agent-task-card__title { font: 500 14.5px/20px var(--ge-font-sans); }
+.ge-agent-task-card__body { font: 400 15px/21.5px var(--ge-font-sans); color: var(--ge-teal-text-secondary); }
+.ge-agent-task-card__actions { display: flex; gap: 18px; justify-content: center; }
+
+/* F5 generative image card: --ge-reveal 0..1 drives blur/fog when not using a shader */
+.ge-image-card { --ge-reveal: 1; --ge-r: 34px; position: relative; overflow: hidden; border-radius: var(--ge-r); background: var(--ge-fog, #82D1ED); aspect-ratio: var(--ge-aspect, 4 / 3); height: var(--ge-hgt, 648px); }
+.ge-image-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(calc((1 - var(--ge-reveal)) * 24px)); opacity: var(--ge-reveal); }
+
+/* F6 sources card (frost container + white rows) */
+.ge-sources-card { width: var(--ge-sources-w, 356px); padding: 7px; border-radius: 24px; background: var(--ge-lavender-frost); font-family: var(--ge-font-sans); color: var(--ge-light-ink); }
+.ge-sources-card__head { display: flex; align-items: center; gap: 8px; height: 23px; padding: 0 9px; font: 500 14px/1 var(--ge-font-sans); --ge-icon-size: 16px; }
+.ge-sources-card__head a, .ge-sources-card__more { margin-left: auto; color: var(--ge-lavender-link); font-weight: 500; text-decoration: none; }
+.ge-sources-card__row { display: grid; grid-template-columns: 24px 1fr; gap: 2px 12px; align-items: center; margin-top: 6px; padding: 12px 14px; border-radius: 20px; background: #FFFFFF; }
+.ge-sources-card__row .ge-icon { grid-row: span 2; --ge-icon-size: 24px; color: var(--ge-accent); }
+.ge-sources-card__title { font: 500 16px/22px var(--ge-font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ge-sources-card__meta { font: 400 12px/16px var(--ge-font-sans); color: var(--ge-lavender-ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The leading slot may be the bare svg or any wrapper (<span class="ge-sources-card__icon">, a link,
+   a favicon <img>): whatever is not the title or the meta sits in column 1 across both rows. */
+.ge-sources-card__title, .ge-sources-card__meta { grid-column: 2; min-width: 0; }
+.ge-sources-card__row > :not(.ge-sources-card__title):not(.ge-sources-card__meta) { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+.ge-sources-card__icon { display: grid; place-items: center; width: 24px; height: 24px; color: var(--ge-accent); --ge-icon-size: 24px; }
+
+/* F7 result sheet (bottom sheet) */
+.ge-result-sheet { width: var(--ge-sheet-w, 360px); padding: 10px 16px 18px; border-radius: 28px 28px 0 0; background: #FFFFFF; font-family: var(--ge-font-sans); color: #1F1F1F; }
+.ge-result-sheet__handle { width: 32px; height: 4px; margin: 0 auto 12px; border-radius: 2px; background: #C4C7C5; }
+.ge-result-sheet__field { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: 9999px; background: #F0F2F5; color: var(--ge-lavender-ink-secondary); font: 400 15px/1 var(--ge-font-sans); --ge-icon-size: 20px; }
+.ge-result-sheet__tabs { display: flex; gap: 18px; margin: 14px 0 12px; font: 400 13px/1 var(--ge-font-sans); color: #444746; }
+.ge-result-sheet__tabs > .is-active { color: #1F1F1F; box-shadow: inset 0 -2px 0 currentColor; padding-bottom: 8px; }
+.ge-result-sheet__summary { display: flex; align-items: center; gap: 6px; font: 500 14px/20px var(--ge-font-sans); margin-bottom: 6px; }
+.ge-result-sheet__body { font: 400 15px/22px var(--ge-font-sans); }
+.ge-result-sheet__chip { display: inline-block; padding: 0 6px; border-radius: 6px; background: #E7EEF9; font-size: 12px; line-height: 18px; }
+.ge-result-sheet__strip { display: flex; gap: 8px; margin-top: 12px; }
+.ge-result-sheet__strip > * { flex: 1; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #E7EEF9; }
+
+/* F8 map result card (s05 21.35): shaded relief from noise + diffuse light, a 2 px route, a dot marker
+   (not a pin) and haloed place labels. The relief colours are CSS (flood-color / lighting-color), so the
+   card follows light / dark (light-dark() on the used color-scheme). Markup (filter id unique per page):
+     <div class="ge-map-card"><svg viewBox="0 0 150 198" role="img" aria-label="Map ...">
+       <defs><filter id="map-relief" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+         <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="4" seed="7" result="n"/>
+         <feDiffuseLighting class="ge-map-card__shade" in="n" surfaceScale="4" result="lit"><feDistantLight azimuth="315" elevation="35"/></feDiffuseLighting>
+         <feFlood class="ge-map-card__ground" result="ground"/>
+         <feComposite in="lit" in2="ground" operator="arithmetic" k2="1" k3="1"/>
+       </filter></defs>
+       <rect class="ge-map-card__relief" width="150" height="198" filter="url(#map-relief)"/>
+       <path class="ge-map-card__route" d="..."/>
+       <circle class="ge-map-card__marker" cx="40" cy="160" r="4.5"/> <circle class="ge-map-card__stop" ... r="2.6"/>
+       <text class="ge-map-card__label" x="48" y="166">Coldfoot</text>
+     </svg></div>
+   Relief = ground + shade x (N.L); dark ground #161B34 + shade #2E2A33 spans #161B34..#454366
+   (s05 relief #222844..#3A3C5B). Vars: --ge-map-w/-h (150/198), --ge-map-ground, --ge-map-shade,
+   --ge-map-route, --ge-map-marker, --ge-map-label, --ge-map-halo. --light / --dark force a side. */
+.ge-map-card {
+  --ge-map-ground: light-dark(#BCC7D3, #161B34);
+  --ge-map-shade: light-dark(#302F2B, #2E2A33);
+  --ge-map-route: light-dark(var(--ge-light-action), #FFFFFF);
+  --ge-map-marker: var(--ge-underglow-marker);
+  --ge-map-label: light-dark(#1F1F1F, #FFFFFF);
+  --ge-map-halo: light-dark(rgb(255 255 255 / 0.9), rgb(20 20 40 / 0.85));
+  position: relative;
+  width: var(--ge-map-w, 150px);
+  height: var(--ge-map-h, 198px);
+  flex: none;
+  border-radius: var(--ge-map-r, 12.5px);
+  overflow: hidden;
+  background: var(--ge-map-ground);
+}
+.ge-map-card > svg { display: block; width: 100%; height: 100%; }
+.ge-map-card__shade { lighting-color: var(--ge-map-shade); }
+.ge-map-card__ground { flood-color: var(--ge-map-ground); }
+.ge-map-card__route { fill: none; stroke: var(--ge-map-route); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+.ge-map-card__marker { fill: var(--ge-map-marker); stroke: #FFFFFF; stroke-width: 1.5px; }
+.ge-map-card__stop { fill: var(--ge-map-route); }
+.ge-map-card__label { font: 500 7px/1 var(--ge-font-sans); fill: var(--ge-map-label); paint-order: stroke; stroke: var(--ge-map-halo); stroke-width: 2px; stroke-linejoin: round; }
+.ge-map-card--dark { color-scheme: dark; }
+.ge-map-card--light { color-scheme: light; }
+
+/* F9 glass tile (s03 10.72): a nearly transparent tile that blurs what is behind it, with a bright
+   specular on its bottom-right edge. Markup: <div class="ge-glass-tile">[icon]</div> over coloured
+   content. --ge-size (78px); --ge-glass-spec / --ge-glass-spec-soft the two inset speculars. */
+.ge-glass-tile {
+  --ge-size: 78px;
+  display: grid;
+  place-items: center;
+  width: var(--ge-size);
+  height: var(--ge-size);
+  flex: none;
+  border-radius: calc(var(--ge-size) * 0.256);
+  color: light-dark(#1F2A44, #DCE6FF);
+  background: light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.04));
+  -webkit-backdrop-filter: blur(var(--ge-blur-frost));
+  backdrop-filter: blur(var(--ge-blur-frost));
+  box-shadow:
+    inset -2px -3px 0 var(--ge-glass-spec, light-dark(rgb(255 255 255 / 0.95), rgb(140 190 255 / 0.7))),
+    inset -10px -14px 24px -12px var(--ge-glass-spec-soft, light-dark(rgb(255 255 255 / 0.8), rgb(90 150 255 / 0.6)));
+  --ge-icon-size: calc(var(--ge-size) * 0.385);
+}
+/* F9 media stack: two overlapping media cards, the back one rotated +4 deg. Markup:
+     <div class="ge-media-stack"><div class="ge-media-stack__card"></div>
+       <div class="ge-media-stack__card"><img src="..." alt=""><span class="ge-media-stack__label">Main image</span></div></div>
+   --ge-size (110px); --ge-media-back (--ge-accent-2), --ge-media-front (--ge-surface-3) fills. */
+.ge-media-stack { --ge-size: 110px; position: relative; width: var(--ge-size); height: var(--ge-size); flex: none; }
+.ge-media-stack__card { position: absolute; inset: 0; border-radius: calc(var(--ge-size) * 0.145); overflow: hidden; background: var(--ge-media-front, var(--ge-surface-3)); }
+.ge-media-stack__card:not(:last-child) { rotate: 4deg; translate: calc(var(--ge-size) * 0.09) calc(var(--ge-size) * -0.036); background: var(--ge-media-back, var(--ge-accent-2)); }
+.ge-media-stack__card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ge-media-stack__label { position: absolute; left: 8px; bottom: 7px; padding: 3px 6px; border-radius: 6px; background: rgb(0 0 0 / 0.45); color: #FFFFFF; font: 500 9px/1 var(--ge-font-sans); white-space: nowrap; }
+
+/* G1 chat bubbles */
+.ge-chat-bubble { display: inline-block; max-width: var(--ge-bubble-w, 300px); padding: 12px 16px; border-radius: var(--ge-radius-bubble); font: 400 16px/24px var(--ge-font-sans); }
+.ge-chat-bubble--query { border-radius: 9999px; padding: 10px 18px; background: var(--ge-underglow-bubble); color: var(--ge-underglow-text); font-size: 9px; line-height: 11.5px; }
+.ge-chat-bubble--transcript { padding: 18px 20px; background: #FFFFFF; color: var(--ge-light-ink); box-shadow: var(--ge-elevation-bubble); }
+.ge-chat-bubble--answer { padding: 18px 20px; background: #FFFFFF; color: var(--ge-light-ink); box-shadow: var(--ge-elevation-bubble); }
+.ge-chat-bubble--teal-in { border-radius: 14px; background: var(--ge-teal-bubble-in); color: var(--ge-teal-text); }
+.ge-chat-bubble--teal-out { border-radius: 14px; background: var(--ge-teal-bubble-out); color: #011E19; }
+.ge-chat-bubble--watch { border-radius: 25px; background: var(--ge-teal-watch-bubble); color: #DBFAF7; font-size: 23px; line-height: 26px; }
+.ge-sparkle-chip { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; box-shadow: var(--ge-elevation-voice-button); color: var(--ge-lavender-sparkle-rest); --ge-spark-size: 18px; }
+
+/* G2 greeting: 400 body, 500 name with a drifting blue <-> periwinkle gradient */
+.ge-greeting { font: 400 var(--ge-type-headline-size) / 1.29 var(--ge-font-sans); color: var(--ge-ink); text-align: center; }
+.ge-greeting__name {
+  font-weight: 500;
+  background: var(--ge-gradient-name-shimmer);
+  background-size: 200% 100%;
+  background-position: var(--ge-name-x, 0%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ge-greeting--hero { font-size: var(--ge-type-display-l-size); line-height: var(--ge-type-display-l-line); }
+
+/* H1 device frame: aspect 0.459, outer r 0.105 w, screen r 0.083 w, bezel 0.025 w (s08 fit).
+   Markup: .ge-device > .ge-device__screen > (.ge-device__status, content..., .ge-device__home) */
+.ge-device {
+  --ge-w: 360px;
+  --ge-device-r: 0.105;
+  --ge-screen-r: 0.083;
+  --ge-bezel: 0.025;
+  position: relative;
+  width: var(--ge-w);
+  aspect-ratio: 0.459;
+  padding: calc(var(--ge-w) * var(--ge-bezel));
+  border-radius: calc(var(--ge-w) * var(--ge-device-r));
+  background: var(--ge-lavender-bezel);
+  flex: none;
+}
+.ge-device__screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: calc(var(--ge-w) * var(--ge-screen-r)); background: var(--ge-device-screen, #FFFFFF); color: var(--ge-ink); container-type: inline-size; }
+.ge-device__status { position: absolute; top: 0; left: 0; right: 0; height: 9.5cqw; display: flex; align-items: center; justify-content: space-between; padding: 0 7cqw; font: 500 3.9cqw/1 var(--ge-font-sans); z-index: 5; color: inherit; }
+.ge-device__status::after { content: ''; position: absolute; left: 50%; top: 2.6cqw; width: 4.2cqw; height: 4.2cqw; translate: -50% 0; border-radius: 50%; background: #0B0B0B; }
+.ge-device__status-icons { display: flex; gap: 1.2cqw; align-items: center; --ge-icon-size: 4.2cqw; }
+.ge-device__home { position: absolute; left: 50%; bottom: 2.2cqw; width: 30cqw; height: 0.9cqw; translate: -50% 0; border-radius: 9999px; background: var(--ge-lavender-home-bar); z-index: 5; }
+.ge-device--light { background: var(--ge-lavender-bezel); }
+.ge-device--dark { background: var(--ge-ember-device-bezel); box-shadow: inset 0 0 0 1.5px var(--ge-ember-device-rim); --ge-device-screen: #000; color: #FFFFFF; }
+.ge-device--dark .ge-device__home { background: #FFFFFF; opacity: 0.6; }
+.ge-device--teal { background: #000403; box-shadow: inset 0 0 0 1.5px var(--ge-teal-device-rim); --ge-device-screen: var(--ge-gradient-teal-wallpaper); --ge-device-r: 0.15; --ge-screen-r: 0.14; }
+.ge-device--teal .ge-device__screen { box-shadow: inset 2px 0 6px -2px #66B2B3, inset -2px 0 6px -2px #66B2B3, inset 0 -3px 8px -3px #91DFE5; color: var(--ge-teal-text); }
+.ge-device--teal .ge-device__home { background: var(--ge-teal-text); opacity: 0.7; }
+.ge-device--slab { --ge-bezel: 0; --ge-device-r: 0.22; --ge-screen-r: 0.22; background: var(--ge-underglow-slab); --ge-device-screen: var(--ge-underglow-slab); color: var(--ge-underglow-text); }
+.ge-device--slab .ge-device__status::after { display: none; }
+.ge-device--fade-bottom { -webkit-mask: linear-gradient(#000 74%, transparent); mask: linear-gradient(#000 74%, transparent); }
+.ge-device--fade-top { -webkit-mask: linear-gradient(transparent, #000 26%); mask: linear-gradient(transparent, #000 26%); }
+/* dp variant: the film's phone at 1 px = 1 dp (s08 E02 fit), for scenes that scale and tilt the whole
+   device with one transform per frame (set transform / transform-origin on .ge-device--dp; no
+   will-change). Outer 434 x 945.5, bezel 10.85, outer r 45.6; screen 412.3 x 923.8, r 36, clipped
+   with clip-path so blended or transformed children stay inside the rounded screen. Status bar 58 dp
+   (time 600 14.3 px, 28 dp camera at top 15), home bar 108 x 3 at 11 dp from the bottom. */
+.ge-device--dp {
+  --ge-w: 434px;
+  width: 434px;
+  height: 945.5px;
+  aspect-ratio: auto;
+  padding: 10.85px;
+  border-radius: 45.6px;
+}
+.ge-device--dp > .ge-device__screen { width: 412.3px; height: 923.8px; border-radius: 36px; isolation: isolate; clip-path: inset(0 round 36px); }
+.ge-device--dp .ge-device__status { height: 58px; padding: 0 29.3px 0 31px; font: 600 14.3px/1 var(--ge-font-sans); letter-spacing: 0.1px; }
+.ge-device--dp .ge-device__status::after { top: 15px; width: 28px; height: 28px; background: #000; }
+.ge-device--dp .ge-device__status-icons { gap: 5px; --ge-icon-size: 14px; }
+.ge-device--dp .ge-device__home { bottom: 11px; width: 108px; height: 3px; border-radius: 2px; }
+
+/* H3 watch: analog listening face / round display */
+.ge-watch { --ge-size: 260px; position: relative; width: var(--ge-size); height: var(--ge-size); border-radius: 50%; overflow: hidden; flex: none; container-type: inline-size; }
+.ge-watch--analog { background: linear-gradient(to top, var(--ge-underglow-glow-ice) 0, #1E264A 22.8%, var(--ge-navy-surface) 48%); color: var(--ge-underglow-text); }
+.ge-watch--display { background: radial-gradient(circle, #000B0A 62%, #0F2625); box-shadow: inset 0 0 0 1.5px #204E49; color: #DEF7F6; }
+.ge-watch__hand { position: absolute; left: 50%; bottom: 50%; width: 2.2cqw; margin-left: -1.1cqw; border-radius: 9999px; background: currentColor; transform-origin: 50% 100%; rotate: var(--a, 0deg); }
+.ge-watch__hand--hour { height: 29.5cqw; --a: 305deg; }
+.ge-watch__hand--minute { height: 38cqw; --a: 60deg; }
+.ge-watch__chip { position: absolute; left: 12cqw; right: 12cqw; top: 36cqw; padding: 5cqw 6cqw; border-radius: 15cqw; background: #000B0D; box-shadow: inset 0 -1.5px 0 #609294; font: 500 6cqw/1.2 var(--ge-font-sans); color: #DEF7F6; }
+
+/* Monogram: a letter in a tinted disc (app bars, inbox rows, account chips). Not .ge-avatar (E2, the
+   white carousel circles). --ge-monogram-size (36px), --ge-monogram-bg, --ge-monogram-ink. */
+.ge-monogram {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ge-monogram-size, 36px);
+  height: var(--ge-monogram-size, 36px);
+  flex: none;
+  border-radius: 50%;
+  background: var(--ge-monogram-bg, light-dark(#C9D7F2, #2D3A57));
+  color: var(--ge-monogram-ink, light-dark(#1F3B73, #D3E0FA));
+  font: 500 calc(var(--ge-monogram-size, 36px) * 0.42) / 1 var(--ge-font-sans);
+}
+
+/* H2 app top bar (s04 15.48 dark, s08 34.12 light mail). Markup:
+     <div class="ge-top-bar">
+       <button class="ge-top-bar__btn" aria-label="Menu">[menu]</button>
+       <span class="ge-top-bar__field">[spark 16]Ask Mail</span>
+       <span class="ge-monogram">J</span></div>
+   Dark two-button form: .ge-top-bar.ge-top-bar--split holding two .ge-icon-button--ember.
+   The field is --ge-surface on light modes, --ge-surface-3 on dark ones (--ge-top-bar-field). */
+.ge-top-bar { display: flex; align-items: center; gap: 10px; width: var(--ge-top-bar-w, 100%); padding: 8px 10px; color: var(--ge-ink-2); font-family: var(--ge-font-sans); }
+.ge-top-bar--split { justify-content: space-between; }
+.ge-top-bar__btn { display: grid; place-items: center; width: 40px; height: 40px; flex: none; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ge-top-bar-icon, light-dark(var(--ge-lavender-icon), var(--ge-ink-2))); font: inherit; --ge-icon-size: 22px; }
+.ge-top-bar__field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  background: var(--ge-top-bar-field, light-dark(var(--ge-surface), var(--ge-surface-3)));
+  color: var(--ge-ink-2);
+  font: 400 14px/1 var(--ge-font-sans);
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: 0 1px 2px light-dark(rgb(60 80 120 / 0.08), transparent);
+  --ge-spark-size: 16px;
+  --ge-icon-size: 18px;
+}
+
+/* H4 inbox rows (s08 34.12-34.98): avatar, sender (+ count), time with unread dot, subject, snippet,
+   attachment chip; lower rows blur. Markup:
+     <div class="ge-inbox ge-inbox--fade">
+       <div class="ge-inbox__row"><span class="ge-monogram">M</span>
+         <span class="ge-inbox__from">Maya Chen <span class="ge-inbox__count">2</span></span>
+         <span class="ge-inbox__time">10:02 AM</span>
+         <span class="ge-inbox__subject">Alaska!</span><span class="ge-inbox__snippet">...</span>
+         <span class="ge-inbox__chip">[description]Trip to Alaska.pdf</span></div>
+       <div class="ge-inbox__row ge-inbox__row--far is-read">...</div></div>
+   Card fill --ge-surface-2 (--ge-inbox-bg); unread colour --ge-inbox-unread (light: the lavender link
+   blue, dark: --ge-accent). .is-read on the row or the time drops the dot. --ge-inbox-w (300px). */
+.ge-inbox { width: var(--ge-inbox-w, 300px); padding: 10px 0 0; border-radius: 22px 22px 0 0; background: var(--ge-inbox-bg, var(--ge-surface-2)); color: var(--ge-ink); font-family: var(--ge-font-sans); }
+.ge-inbox--fade { -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
+.ge-inbox__row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 16px; }
+.ge-inbox__row > .ge-monogram { grid-row: span 3; --ge-monogram-size: 36px; }
+.ge-inbox__from { grid-column: 2; min-width: 0; font: 600 14px/18px var(--ge-font-sans); color: var(--ge-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ge-inbox__count { font-weight: 400; color: var(--ge-ink-3); }
+.ge-inbox__time { grid-column: 3; display: flex; align-items: center; gap: 6px; font: 500 11px/18px var(--ge-font-sans); color: var(--ge-inbox-unread, light-dark(var(--ge-lavender-link), var(--ge-accent))); white-space: nowrap; }
+.ge-inbox__time::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ge-inbox__row.is-read .ge-inbox__time, .ge-inbox__time.is-read { color: var(--ge-ink-3); }
+.ge-inbox__row.is-read .ge-inbox__time::after, .ge-inbox__time.is-read::after { display: none; }
+.ge-inbox__subject, .ge-inbox__snippet { grid-column: 2 / -1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ge-inbox__subject { font: 600 13px/17px var(--ge-font-sans); color: var(--ge-ink); }
+.ge-inbox__snippet { font: 400 13px/17px var(--ge-font-sans); color: var(--ge-ink-3); }
+.ge-inbox__chip { grid-column: 2 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 6px; height: 26px; margin-top: 4px; padding: 0 10px; border-radius: 9999px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ge-ink-3) 70%, transparent); color: var(--ge-ink-2); font: 500 12px/1 var(--ge-font-sans); white-space: nowrap; --ge-icon-size: 15px; }
+.ge-inbox__row--far { filter: blur(var(--ge-inbox-far-blur, 3px)); opacity: 0.7; }
+
+/* H5 search home chrome (s07 27.80-28.22): header links, a centred one-word wordmark, the search bar
+   with its mode chip, a footer band. Markup:
+     <div class="ge-search-home" style="--ge-lift:1; --ge-chrome:1">
+       <div class="ge-search-home__head"><span>Docs</span><span>Pricing</span><span class="ge-spacer"></span>
+         <span>Mail</span><span>Images</span>[grid_view]<span class="ge-monogram">J</span></div>
+       <div class="ge-search-home__mark"><span class="ge-wordmark">Cameron</span></div>
+       <div class="ge-search-home__bar"><div class="ge-prompt-pill ge-prompt-pill--light">...</div></div>
+       <div class="ge-search-home__foot"><span>Privacy</span><span>Terms</span><span>Contact</span></div></div>
+   --ge-lift 0..1: entry lift (ease-lift 400 ms; the mark travels 13.5 px, the bar 26.5 px, 1:2).
+   --ge-chrome 0..1: header and footer opacity (dims to 0.25 when the chip gets intent).
+   Use .ge-prompt-pill--light on light modes, the plain .ge-prompt-pill on dark ones.
+   Size: --ge-home-w / -h (360 / 230), --ge-home-mark-top (62px), --ge-home-bar-top (120px). */
+.ge-search-home { --ge-lift: 1; --ge-chrome: 1; position: relative; width: var(--ge-home-w, 360px); height: var(--ge-home-h, 230px); flex: none; border-radius: var(--ge-home-r, 14px); overflow: hidden; background: var(--ge-bg); color: var(--ge-ink); font-family: var(--ge-font-sans); }
+.ge-search-home__head { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: var(--ge-ink-2); font: 400 11px/1 var(--ge-font-sans); opacity: var(--ge-chrome); --ge-icon-size: 16px; --ge-monogram-size: 22px; }
+.ge-search-home__mark { position: absolute; left: 0; right: 0; top: var(--ge-home-mark-top, 62px); text-align: center; font-size: 38px; line-height: 1; translate: 0 calc((1 - var(--ge-lift)) * 13.5px); }
+.ge-search-home__bar { position: absolute; left: 32px; right: 32px; top: var(--ge-home-bar-top, 120px); translate: 0 calc((1 - var(--ge-lift)) * 26.5px); }
+.ge-search-home__bar > .ge-prompt-pill { width: 100%; min-width: 0; --ge-h: 44px; }
+.ge-search-home__foot { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; display: flex; align-items: center; gap: 14px; padding: 0 14px; background: var(--ge-home-foot, light-dark(var(--ge-light-footer), var(--ge-surface-3))); color: color-mix(in srgb, var(--ge-ink-2) 80%, var(--ge-bg)); font: 400 10px/1 var(--ge-font-sans); opacity: var(--ge-chrome); }
+
+/* H6 overlay tray (s08 31.4-31.9): over a photo or an app, a scrim, a translucent top bar (product
+   name, dark round buttons) and a frosted outer tray holding pills. Markup:
+     <div class="ge-overlay"><img src="..." alt=""><div class="ge-overlay__scrim"></div>
+       <div class="ge-overlay__top"><span class="ge-overlay__btn">[close]</span>
+         <span class="ge-overlay__name">[center_focus_weak]Cameron</span><span class="ge-overlay__btn">[more_vert]</span></div>
+       <div class="ge-tray"><span class="ge-tray__pill">[search]Add to search</span><span class="ge-tray__circle">[mic]</span></div></div>
+   The top bar is white on the photo in every mode; the tray is frosted white on light schemes and
+   frosted graphite on dark ones (--ge-tray-bg, --ge-tray-pill, --ge-tray-ink). --ge-scrim 0..1.
+   .ge-tray also works on its own (static flow); inside .ge-overlay it pins to the bottom. */
+.ge-overlay { position: relative; width: var(--ge-overlay-w, 100%); height: var(--ge-overlay-h, 100%); overflow: hidden; border-radius: var(--ge-overlay-r, 0); background: #11161F; isolation: isolate; font-family: var(--ge-font-sans); }
+.ge-overlay > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ge-overlay__scrim { position: absolute; inset: 0; background: linear-gradient(rgb(211 220 216 / 0.08), rgb(0 0 0 / 0.25)); opacity: var(--ge-scrim, 1); pointer-events: none; }
+.ge-overlay__top { position: absolute; left: 10px; right: 10px; top: 12px; display: flex; align-items: center; justify-content: space-between; color: #FFFFFF; }
+.ge-overlay__name { display: inline-flex; align-items: center; gap: 6px; font: 600 15px/1 var(--ge-font-sans); --ge-icon-size: 18px; }
+.ge-overlay__btn { display: grid; place-items: center; width: 30px; height: 30px; flex: none; padding: 0; border: 0; border-radius: 50%; background: rgb(20 20 24 / 0.42); color: #FFFFFF; --ge-icon-size: 17px; }
+.ge-tray { display: flex; gap: 6px; padding: 6px; border-radius: 9999px; background: var(--ge-tray-bg, light-dark(rgb(255 255 255 / 0.7), rgb(36 37 40 / 0.62))); -webkit-backdrop-filter: blur(var(--ge-blur-tray)); backdrop-filter: blur(var(--ge-blur-tray)); font-family: var(--ge-font-sans); }
+.ge-overlay > .ge-tray { position: absolute; left: 10px; right: 10px; bottom: 12px; }
+.ge-tray__pill, .ge-tray__circle { background: var(--ge-tray-pill, light-dark(#FFFFFF, #303134)); color: var(--ge-tray-ink, light-dark(#444746, #E3E3E3)); }
+.ge-tray__pill { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 9999px; font: 400 12px/1 var(--ge-font-sans); white-space: nowrap; overflow: hidden; --ge-icon-size: 16px; }
+.ge-tray__circle { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; --ge-icon-size: 18px; }
+
+/* I2 selection brackets: 4 corner brackets + darkened outside. Size with --ge-sel-w / --ge-sel-h. */
+.ge-selection-brackets { position: relative; width: var(--ge-sel-w, 200px); height: var(--ge-sel-h, 200px); --ge-arm: 18px; --ge-stroke: 2.5px; --ge-bracket-r: 14px; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, var(--ge-dim, 0.3)); border-radius: var(--ge-bracket-r); }
+.ge-selection-brackets > i { position: absolute; width: calc(var(--ge-arm) + var(--ge-bracket-r)); height: calc(var(--ge-arm) + var(--ge-bracket-r)); border: var(--ge-stroke) solid #FFFFFF; }
+.ge-selection-brackets > i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: var(--ge-bracket-r); }
+.ge-selection-brackets > i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: var(--ge-bracket-r); }
+.ge-selection-brackets > i:nth-child(3) { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: var(--ge-bracket-r); }
+.ge-selection-brackets > i:nth-child(4) { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: var(--ge-bracket-r); }
+.ge-selection-brackets--halo::before { content: ''; position: absolute; inset: -12px; border-radius: calc(var(--ge-bracket-r) + 12px); background: conic-gradient(from 0deg, #8B85FB, #30BCEB, #97D358, #FDB446, #8B85FB); filter: blur(14px); mix-blend-mode: screen; opacity: var(--ge-glow, 1); padding: 12px; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; z-index: -1; }
+
+/* J3 AI action bubble (s03 9.62-10.70): a circle with an outline glyph and a small spark badge. A
+   diagonal ripple pops each into a squircle, flashes it, then relaxes to a two-tone gradient. Markup:
+     <span class="ge-action-bubble ge-action-bubble--green" style="--ge-lit:0">
+       <span class="ge-action-bubble__fill"></span><span class="ge-action-bubble__lit"></span>
+       [icon]<span class="ge-action-bubble__badge">[spark 11]</span></span>
+   Per frame (JS): --ge-lit 0..1 crossfades flat -> two-tone, --ge-inner 0..0.45 white core flash,
+   border-radius 50% -> 26% at the pop peak, transform for scale (1.26 peak) and the 8 px push.
+   .is-lit = rest state after the ripple. Colours: --ge-action-pre (flat), --ge-action-a / -b
+   (two-tone, 135 deg), --ge-action-on (glyph); defaults follow --ge-accent / --ge-accent-2 /
+   --ge-on-accent. Tone modifiers carry the s03 sets (fills converted to BT.709).
+   Badge: the six-point spark, never a four-point star. --ge-bubble-size (64px). */
+.ge-action-bubble {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--ge-bubble-size, 64px);
+  height: var(--ge-bubble-size, 64px);
+  flex: none;
+  border-radius: 50%;
+  isolation: isolate;
+  color: var(--ge-action-on, var(--ge-on-accent));
+  --ge-icon-size: calc(var(--ge-bubble-size, 64px) * 0.36);
+}
+.ge-action-bubble__fill, .ge-action-bubble__lit { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+.ge-action-bubble__fill { background: var(--ge-action-pre, var(--ge-accent)); }
+.ge-action-bubble__lit {
+  background:
+    radial-gradient(60% 60% at 50% 50%, rgb(255 255 255 / var(--ge-inner, 0)), transparent 70%),
+    linear-gradient(135deg, var(--ge-action-a, var(--ge-accent)) 20%, var(--ge-action-b, var(--ge-accent-2)) 85%);
+  opacity: var(--ge-lit, 0);
+}
+.ge-action-bubble__badge { position: absolute; right: 14%; top: 14%; display: grid; line-height: 0; --ge-spark-size: calc(var(--ge-bubble-size, 64px) * 0.17); }
+.ge-action-bubble.is-lit { --ge-lit: 1; }
+.ge-action-bubble--squircle { border-radius: 26%; }
+.ge-action-bubble--green  { --ge-action-pre: #268648; --ge-action-a: #26894C; --ge-action-b: #10AF7D; --ge-action-on: #DFFBEA; }
+.ge-action-bubble--mint   { --ge-action-pre: #01E6D8; --ge-action-a: #0BE7D9; --ge-action-b: #69F1EC; --ge-action-on: #03473D; }
+.ge-action-bubble--teal   { --ge-action-pre: #007C9E; --ge-action-a: #0786A2; --ge-action-b: #2FB3DB; --ge-action-on: #E1F9FF; }
+.ge-action-bubble--blue   { --ge-action-pre: #00479E; --ge-action-a: #0962AC; --ge-action-b: #4580EB; --ge-action-on: #DCE8FF; }
+.ge-action-bubble--cyan   { --ge-action-pre: #06BEFD; --ge-action-a: #13C6F9; --ge-action-b: #5CCDFD; --ge-action-on: #053A4C; }
+.ge-action-bubble--indigo { --ge-action-pre: #304CFE; --ge-action-a: #778CFF; --ge-action-b: #6F93FF; --ge-action-on: #E6E8FF; }
+.ge-action-bubble--pink   { --ge-action-pre: #EBA5FE; --ge-action-a: #E5A2FB; --ge-action-b: #F196F1; --ge-action-on: #4E145E; }
+.ge-action-bubble--yellow { --ge-action-pre: #FDF468; --ge-action-a: #FCF268; --ge-action-b: #E1F360; --ge-action-on: #4A4A06; }
+/* Grid: 4 columns, every second row offset half a cell (the s03 lattice). */
+.ge-action-bubbles { display: grid; grid-template-columns: repeat(4, var(--ge-bubble-size, 64px)); gap: 12px 14px; }
+.ge-action-bubbles > :nth-child(8n + 5), .ge-action-bubbles > :nth-child(8n + 6), .ge-action-bubbles > :nth-child(8n + 7), .ge-action-bubbles > :nth-child(8n + 8) { translate: calc(var(--ge-bubble-size, 64px) / 2) 0; }
+
+/* K15 cursor sprite (s07 27.80-28.78): a scripted pointer for demos. The arrow becomes a hand in one
+   frame when its tip crosses the control's edge (.is-hand). Real interfaces use cursor: pointer.
+   Markup (position it with --ge-cursor-x / -y or a transform; the arrow tip is the top-left corner):
+     <span class="ge-cursor" aria-hidden="true">
+       <svg class="ge-cursor__arrow" viewBox="0 0 18 22"><path d="M1 1 L1 17 L5.2 13.2 L8.2 20 L11 18.8 L8.1 12.2 L14 12.2 Z"/></svg>
+       <svg class="ge-icon ge-cursor__hand">[pan_tool_alt]</svg></span>
+   Arrow: white with a dark outline on every ground; hand: dark on light schemes, white on dark. */
+.ge-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  z-index: 20;
+  pointer-events: none;
+  translate: var(--ge-cursor-x, 0px) var(--ge-cursor-y, 0px);
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.3));
+}
+.ge-cursor__arrow { display: block; width: 18px; height: 22px; overflow: visible; }
+.ge-cursor__arrow path { fill: #FFFFFF; stroke: #111111; stroke-width: 1.2px; stroke-linejoin: round; }
+.ge-cursor__hand { display: none; margin: -2px 0 0 -6px; color: light-dark(#111111, #FFFFFF); --ge-icon-size: 22px; }
+.ge-cursor.is-hand .ge-cursor__arrow { display: none; }
+.ge-cursor.is-hand .ge-cursor__hand { display: block; }
+
+/* ---------------------------------------------------------------- 8. live-page animations */
+/* For ordinary pages only (component gallery, docs). Scenes never use these. */
+@keyframes ge-spin-head { to { --ge-comet-head: 360deg; } }
+@keyframes ge-spin-angle { to { --ge-cmark-angle: -360deg; } }
+@keyframes ge-caret-blink { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; } }
+@keyframes ge-shimmer { from { --ge-sweep: 0%; } to { --ge-sweep: 100%; } }
+@keyframes ge-edge-orbit { from { --ge-edge-head: 0deg; } to { --ge-edge-head: 360deg; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ge-anim-comet { animation: ge-spin-head var(--ge-cadence-rim-comet-period, 1050ms) linear infinite; }
+  .ge-anim-cmark { animation: ge-spin-angle 2.4s var(--ge-ease-settle) infinite; }
+  .ge-anim-caret { animation: ge-caret-blink 1060ms steps(1) infinite; }
+  .ge-anim-shimmer { animation: ge-shimmer 400ms linear infinite; }
+  .ge-anim-edge { --ge-edge-intensity: 1; --ge-edge-len: 200deg; animation: ge-edge-orbit 1.6s linear infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ge-anim-comet, .ge-anim-cmark, .ge-anim-caret, .ge-anim-shimmer, .ge-anim-edge { animation: none !important; }
+  .ge-anim-edge { --ge-edge-intensity: 0; --ge-edge-rim: 1; }
+}
+
+/* Hover edge light for live pages (s07 28.22-28.78, the mode chip under the pointer). Add next to
+   .ge-edge-light. At rest the arc is dark at 200deg; on :hover, :focus-visible or .is-hover the
+   registered --ge-edge-intensity fades 0 -> 1 in 300 ms (linear) while --ge-edge-head pushes 90deg
+   counter-clockwise (200 -> 110deg) in 570 ms (ease-push). Under prefers-reduced-motion there is
+   no transition: the lit state switches in one step. Never inside a stage scene (drive the vars
+   from update(t) there). Tune with --ge-edge-hover-fade / --ge-edge-hover-push (durations). */
+.ge-edge-light--hover { --ge-edge-intensity: 0; --ge-edge-len: 230deg; --ge-edge-head: 200deg; cursor: pointer; }
+.ge-edge-light--hover:hover,
+.ge-edge-light--hover:focus-visible,
+.ge-edge-light--hover.is-hover { --ge-edge-intensity: 1; --ge-edge-head: 110deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .ge-edge-light--hover { transition: --ge-edge-intensity var(--ge-edge-hover-fade, 300ms) linear, --ge-edge-head var(--ge-edge-hover-push, 570ms) var(--ge-ease-push); }
+}

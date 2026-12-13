@@ -1,0 +1,111 @@
+/* Scene-local styles for 03-component-cloud. Stage coordinates are 1920x1080 px; cloud elements are
+   authored in world px (= the first cloud frame) and placed by update(t) with translate + scale. */
+
+/* ---- page: stage fills the first screen, caption block scrolls below it (stage.css
+   .ge-stage-page--notes provides the layout; these rules only style the caption table) */
+.cc-notes {
+  max-width: 980px; margin: 0 auto; padding: 40px 24px 72px; color: #C9CAD2;
+  font: 400 15px/1.6 'Google Sans Flex', 'Inter Tight', Inter, system-ui, sans-serif;
+}
+.cc-notes h1 { margin: 0 0 6px; font-size: 26px; font-weight: 500; color: #F1F1F5; }
+.cc-notes .cc-sub { margin: 0 0 24px; color: #8A8A96; }
+.cc-notes table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.cc-notes th, .cc-notes td { text-align: left; vertical-align: top; padding: 10px 12px; border-top: 1px solid #22222A; }
+.cc-notes th { color: #8A8A96; font-weight: 500; white-space: nowrap; }
+.cc-notes td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; color: #A9B7E8; }
+/* phones: time and shot on one line, techniques full width below (no squeezed third column) */
+@media (max-width: 600px) {
+  .cc-notes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cc-notes table, .cc-notes tbody { display: block; }
+  .cc-notes tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; padding: 12px 0; border-top: 1px solid #22222A; }
+  .cc-notes td { padding: 0; border-top: 0; }
+  .cc-notes td:nth-child(2) { color: #EDEDF2; font-weight: 500; }
+  .cc-notes td:nth-child(3) { grid-column: 1 / -1; padding-top: 6px; }
+}
+.cc-notes code { font: 13px var(--ge-font-mono); color: #D7DAE6; }
+.cc-notes a { color: #9DB8FF; }
+
+/* ---- layers */
+.cc-root { background: #000; }
+.cc-grid { z-index: 1; }
+.cc-cloud { position: absolute; inset: 0; z-index: 2; background: #000; overflow: hidden; isolation: isolate; }
+.cc-world { position: absolute; inset: 0; }
+.cc-flash { position: absolute; inset: 0; background: #2E4FBE; mix-blend-mode: plus-lighter; pointer-events: none; opacity: 0; }
+.cc-spark { z-index: 3; }
+.cc-warm { position: absolute; inset: 0; z-index: 9; background: #000; opacity: 0.996; pointer-events: none; }
+.cc-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---- generic cloud element */
+.cc-el {
+  position: absolute; left: 0; top: 0; box-sizing: border-box; transform-origin: 50% 50%;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+  font-family: 'Google Sans Flex', 'Inter Tight', Inter, system-ui, sans-serif; white-space: nowrap;
+}
+.cc-glyph { display: block; flex: none; overflow: visible; }
+
+/* chips (assist / segmented) */
+.cc-chip { gap: 0.45em; padding: 0 0.9em; line-height: 1; letter-spacing: 0; }
+.cc-chip span { display: block; }
+.cc-textbtn { justify-content: flex-start; gap: 0.5em; }
+
+/* list group: outer r 32, inner r 13, 3 px gap */
+.cc-list { flex-direction: column; justify-content: space-between; align-items: stretch; }
+.cc-row {
+  height: 79px; display: flex; align-items: center; gap: 0; padding: 0 27px 0 25px; background: #181C1D;
+  color: #A8A8AD; font-size: 24.8px; font-weight: 400;
+}
+.cc-row--top { border-radius: 32px 32px 13px 13px; }
+.cc-row--bottom { border-radius: 13px 13px 32px 32px; }
+.cc-row span { flex: 1; padding-left: 14px; } /* film: label 150 px wide at f651 (was 165) */
+
+/* file input chip */
+.cc-filechip {
+  background: #1A1D20; border-radius: 30px; justify-content: flex-start; gap: 9px; padding: 0 11px 0 21px;
+  color: #BBBCC0; font-size: 18px; font-weight: 370;
+}
+.cc-filechip span { flex: 1; }
+.cc-close { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #585C5D; }
+
+/* toggle "Yes" */
+.cc-toggle { background: #13275C; border-radius: 21px; justify-content: flex-start; padding: 0 3px; color: #7D97C3; font-size: 17px; font-weight: 450; }
+.cc-thumb { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #9FA2AF; }
+.cc-thumb .cc-glyph { width: 20px; height: 20px; }
+.cc-toggle span { flex: 1; text-align: center; padding-right: 6px; }
+
+/* expressive slider: active | handle | inactive */
+.cc-slider { justify-content: flex-start; gap: 2px; }
+.cc-s-active { width: 121px; height: 61px; border-radius: 20px 4px 4px 20px; background: #326AEC; }
+.cc-s-handle { width: 10px; height: 68px; border-radius: 5px; background: #3165CF; }
+.cc-s-rest { display: flex; align-items: center; justify-content: flex-end; padding-right: 13px; box-sizing: border-box;
+  width: 112px; height: 59px; border-radius: 4px 20px 20px 4px; background: #1B317A; }
+
+/* glass tile (dark state: near-black body, cool specular rim bottom-right) */
+.cc-glass {
+  background: rgba(255, 255, 255, 0.025);
+  box-shadow: inset -2px -3px 0 rgba(99, 160, 255, 0.45), inset -10px -14px 24px -12px rgba(83, 150, 255, 0.35);
+}
+
+/* media stack */
+.cc-media i { position: absolute; display: block; width: 150px; height: 150px; border-radius: 28px; box-sizing: border-box; }
+.cc-m-back { right: 0; top: 0; background: #0B0B0F; border: 1px solid rgba(255, 255, 255, 0.07); transform: rotate(4deg); }
+.cc-m-front { left: 0; bottom: 0; background: #0D0D11; border: 1px solid rgba(255, 255, 255, 0.06); }
+.cc-m-front b { position: absolute; left: 14px; top: 14px; font-size: 18px; font-weight: 500; color: #2A2C33; }
+.cc-m-front em { position: absolute; left: 14px; bottom: 14px; font-style: normal; font-size: 20px; font-weight: 500; color: #3C3E44; }
+
+/* prompt field */
+.cc-field { background: #101012; justify-content: flex-start; align-items: flex-start; padding: 40px 0 0 40px; }
+.cc-field span { font-size: 23.2px; line-height: 24px; color: #3A3B3D; }
+.cc-caret { position: absolute; left: 32px; top: 40px; width: 1.25px; height: 23.8px; background: #E6E6E6; opacity: 0; } /* film: ~2 px wide on screen */
+
+/* heroes */
+.cc-fab { border-radius: 50%; }
+.cc-mic { border-radius: 72px; }
+.cc-fab path, .cc-mic path { fill: currentColor; }
+
+/* Generating label + avatars (screen-space translate, world-px font scaled by camera zoom) */
+.cc-pill-label { height: 60px; justify-content: flex-start; transform-origin: 0 0; font-weight: 400; line-height: 60px; }
+.cc-avatar {
+  width: 27.6px; height: 27.6px; border-radius: 50%; background: #FFFFFF; transform-origin: 0 0;
+  box-shadow: 0 0 0 1.3px #17161B; opacity: 0;
+}
+.cc-avatar .cc-glyph { width: 17px; height: 17px; }

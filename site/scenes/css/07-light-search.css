@@ -1,0 +1,102 @@
+/* Scene-local styles for 07-light-search. Stage coordinates are 1920x1080 px; all numbers are the
+   measured film geometry from analysis/s07-search-mode.md (E02-E23). */
+
+/* Page shell: stage.css .ge-stage-page--notes (stage fills the viewport, caption block below).
+   Colours: BT.709 (compare.py truth). Chromatic analysis values were converted with tools/fix709.py;
+   flat neutrals were re-measured on compare.py frames (the analysis neutrals read 2-3 levels too green). */
+
+.s07-root { background: #FFFFFF; }
+.s07-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.s07-glowhost { pointer-events: none; }
+.s07-canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.s07-root .s07-text { position: absolute; white-space: nowrap; line-height: 1; font-family: var(--ge-font-sans); }
+.s07-icon { position: absolute; display: block; line-height: 0; }
+.s07-icon svg { display: block; }
+
+/* ---- shot A: homepage (E02-E10) */
+.s07-chrome { font-size: 22px; font-weight: 400; color: #1F1F1F; }
+.s07-avatar { position: absolute; left: 1846px; top: 24px; width: 50px; height: 50px; border-radius: 50%; object-fit: cover; object-position: 50% 40%; }
+.s07-footer { position: absolute; left: 0; top: 1006px; width: 1920px; height: 74px; background: #F2F3F6; }
+.s07-footer .s07-text, .s07-footer .s07-icon { margin-top: -1006px; }
+.s07-foot { font-size: 22px; font-weight: 400; color: #2B2F30; }
+.s07-wordmark { position: absolute; left: 0; width: 1920px; text-align: center; white-space: nowrap; line-height: 1; font-weight: 500; }
+.s07-bar {
+  position: absolute; left: 327px; top: 620px; width: 1265px; height: 97px; box-sizing: border-box;
+  border-radius: 48.5px; background: #FFFFFF; border: 1px solid #E8E8E8;
+  box-shadow: 0 3px 14px rgba(32, 33, 36, 0.10);
+}
+.s07-bar__plus { position: absolute; left: 32px; top: 35px; line-height: 0; }
+.s07-bar__caret { position: absolute; left: 87px; top: 26px; width: 3.5px; height: 44px; border-radius: 2px; background: #3972C6; }
+
+/* mode chip (E05): opaque white so the edge light only escapes outward */
+.s07-pill {
+  position: absolute; left: 1398px; top: 634px; width: 182px; height: 68px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding-right: 2px;
+  border-radius: 34px; border: 1px solid transparent;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box, linear-gradient(135deg, #EBEBEB, #F2F2F2 50%, #FAFAFA) border-box;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+.s07-pill__icon { display: block; width: 28px; height: 28px; line-height: 0; margin-top: -4px; }
+.s07-pill__icon svg { overflow: visible; }
+.s07-pill__label { font-family: var(--ge-font-sans); font-size: 25px; font-weight: 500; color: #050505; line-height: 1; margin-top: 1px; }
+
+.s07-cursor { position: absolute; left: 0; top: 0; transform-origin: 0 0; line-height: 0; }
+.s07-cursor svg { display: block; overflow: visible; filter: drop-shadow(0 1px 1.2px rgba(0, 0, 0, 0.3)); }
+.s07-cursor--arrow { margin: -3px 0 0 -3px; }
+
+/* ---- shot C: light phone (E11-E14) */
+.s07-phone {
+  position: absolute; left: 512px; top: -1100px; width: 895px; height: 2050px; box-sizing: border-box;
+  border: 26px solid #F0F1F6; border-radius: 104px; background: #FFFFFF;
+  -webkit-mask-image: linear-gradient(180deg, transparent 1120px, #000 1400px);
+  mask-image: linear-gradient(180deg, transparent 1120px, #000 1400px);
+}
+.s07-phone__screen { position: absolute; inset: 0; border-radius: 78px; background: #FFFFFF; }
+.s07-greet { position: absolute; left: 0; width: 1919px; text-align: center; font-family: var(--ge-font-sans); font-size: 61.6px; font-weight: 500; line-height: 1; white-space: nowrap; color: #050505; }
+.s07-namewrap { position: relative; display: inline-block; }
+.s07-name--grad {
+  display: inline-block; line-height: 1; background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.s07-name--ink { position: absolute; left: 0; top: 0; color: #050505; }
+.s07-pcard {
+  position: absolute; left: 566px; top: 675px; width: 791px; height: 223px; border-radius: 59px;
+  background: #FFFFFF; box-shadow: 0 6px 24px rgba(30, 40, 60, 0.06);
+}
+.s07-pcard .s07-text { color: #828388; font-size: 33px; font-weight: 400; }
+.s07-pcard__row { position: absolute; inset: 0; }
+.s07-pcard__add { position: absolute; left: 27px; top: 129px; width: 94px; height: 68px; border-radius: 34px; background: #F2F3F6; display: grid; place-items: center; line-height: 0; }
+
+/* ---- shot D/E: soft input card (E15-E22) */
+.s07-de { transform-origin: 0 0; }
+.s07-soft {
+  position: absolute; left: 406px; top: 379px; width: 1108px; height: 311px; border-radius: 83px;
+  background: #ECEDF2; box-shadow: 0 8px 24px rgba(40, 60, 90, 0.06);
+}
+.s07-chip {
+  position: absolute; left: 442px; top: 553px; width: 138px; height: 105px; border-radius: 52.5px;
+  background: #DCDDE2; display: grid; place-items: center; transform-origin: 50% 50%;
+}
+.s07-chip__plus { grid-area: 1 / 1; line-height: 0; }
+.s07-chip__stop { grid-area: 1 / 1; width: 40px; height: 40px; border-radius: 5px; background: #070808; display: none; }
+.s07-chip.is-stop .s07-chip__plus { display: none; }
+.s07-chip.is-stop .s07-chip__stop { display: block; }
+.s07-send {
+  position: absolute; left: 1346px; top: 554px; width: 134px; height: 102px; border-radius: 51px;
+  background: #2A7EFC; color: #FFFFFF; display: grid; place-items: center; line-height: 0; transform-origin: 50% 50%;
+}
+.s07-send svg { margin-top: -2px; }
+.s07-caret { position: absolute; left: 459px; top: 440px; width: 4px; height: 61px; border-radius: 2px; background: #438DEB; }
+
+/* ---- caption block (outside the stage) */
+.s07-notes { background: #0B0B0E; color: #D8D8E0; font-family: 'Google Sans Flex', 'Inter Tight', Inter, system-ui, sans-serif; padding: 48px 24px 72px; }
+.s07-notes__wrap { max-width: 920px; margin: 0 auto; }
+.s07-notes h1 { font-size: 30px; font-weight: 500; margin: 0 0 8px; color: #FFFFFF; }
+.s07-notes p { font-size: 16px; line-height: 1.6; margin: 0 0 16px; color: #B7B7C2; }
+.s07-notes ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.s07-notes li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #1F1F26; font-size: 15px; line-height: 1.55; }
+.s07-notes li b { display: block; color: #FFFFFF; font-weight: 500; margin-bottom: 4px; }
+.s07-notes code { font-family: var(--ge-font-mono); font-size: 13px; color: #9FD0FF; }
+.s07-notes .tc { font-variant-numeric: tabular-nums; color: #8A8A96; font-size: 14px; }
+.s07-notes a { color: #9FD0FF; }
+@media (max-width: 640px) { .s07-notes li { grid-template-columns: 1fr; gap: 4px; } }

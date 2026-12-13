@@ -1,0 +1,75 @@
+/* Scene 05-underglow-lineup (video 18.650-21.400 s). Stage coordinates are 1920x1080 px.
+   Every surface is a near-black slab lit from below; keylines trace every bounding box. */
+
+/* ---- page: stage.css .ge-stage-page--notes / .ge-stage-notes provide the layout; only the accent differs ---- */
+.ug-notes .tc, .ug-notes a { color: #8BB4F5; }
+
+/* ---- stage ---- */
+.ug-root { position: absolute; inset: 0; background: #000; color: #EBECF5; }
+.ug-abs { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+.ug-shot { position: absolute; inset: 0; }
+
+/* keylines: drawn under the surfaces; 2 px anti-aliased hairlines like the source */
+.ug-lines { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.ug-line { position: absolute; left: 0; top: 0; }
+.ug-line--v { width: 2px; height: 1080px; background: rgb(255 255 255 / 0.15); }
+.ug-line--h { width: 1920px; height: 2px; background: rgb(236 230 255 / 0.15); }
+
+/* slab: #16151A body; the under-light is a per-slab canvas texture (see glowCanvas in the scene module) */
+.ug-slab {
+  position: absolute; left: 0; top: 0; overflow: hidden; isolation: isolate; transform-origin: 50% 50%;
+  background: #16151A; color: #EBECF5;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), inset 0 0 0 1px rgb(255 255 255 / 0.03);
+}
+.ug-glow { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 0; }
+.ug-flare { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 1; }
+.ug-c { position: absolute; inset: 0; z-index: 2; }
+
+/* text helpers (positioned by cap centre from JS-free constants below) */
+.ug-t { position: absolute; left: 0; white-space: nowrap; font-family: var(--ge-font-sans); font-weight: 400; color: #F3F3F9; }
+
+/* glow pill ("Create"): fill + all-round inset rim written by JS */
+.ug-pill {
+  position: absolute; left: 0; top: 0; border-radius: 9999px; background: #16151A; transform-origin: 50% 50%;
+  display: grid; place-items: center; color: #EDECF3; font-family: var(--ge-font-sans); font-weight: 320;
+}
+.ug-pill > span { display: block; white-space: nowrap; line-height: 1; position: relative; transform-origin: 50% 50%; }
+/* lineup pill label: a non-opaque effect keeps Chrome from rasterising it with LCD subpixel antialiasing
+   (it was the only label with colour fringes); the other labels are greyscale like the film */
+.ug-pill--small > span { opacity: 0.999; font-weight: 290; transform: translateY(2px); }
+.ug-pill > .ug-rim { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+
+/* round icon button (lineup) */
+.ug-iconbtn { position: absolute; left: 0; top: 0; border-radius: 50%; background: #151B28; display: grid; place-items: center; color: #FFF; }
+.ug-iconbtn svg { display: block; }
+
+/* checklist card */
+.ug-check .ug-radio { position: absolute; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid rgb(235 236 245 / 0.8); border-radius: 50%; }
+/* the film ring carries ~20 % less ink than a 2 px ring; a 1.6 px border would snap to 1 px and a fractional
+   inset box-shadow rasterised differently after seek histories, so the 2 px ring is drawn at 80 % alpha */
+.ug-check .ug-star { position: absolute; width: 27px; height: 27px; }
+.ug-check .ug-star svg, .ug-check .ug-moon svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.ug-check .ug-moon { position: absolute; width: 33.4px; height: 33.4px; }
+.ug-kebab { position: absolute; width: 3.2px; height: 21px; }
+.ug-kebab i { position: absolute; left: 0; width: 3.2px; height: 3.2px; border-radius: 50%; background: currentColor; }
+.ug-row { position: absolute; left: 0; right: 0; height: 40px; }
+
+/* media card photo */
+.ug-photo { position: absolute; overflow: hidden; border-radius: 24px; background: #0B1530; }
+.ug-photo img { position: absolute; display: block; }
+.ug-photo img { filter: brightness(1.2) contrast(1.12); }
+.ug-photo::before { content: ''; position: absolute; inset: 0; background: #3F73D0; mix-blend-mode: color; opacity: 0.85; z-index: 1; }
+.ug-photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(90% 70% at 55% 22%, rgb(140 180 245 / 0.55), rgb(90 140 225 / 0.22) 55%, rgb(0 0 0 / 0) 85%); mix-blend-mode: screen; z-index: 2; }
+
+/* phone */
+.ug-bubble { position: absolute; border-radius: 36.5px; background: #202427; }
+.ug-map { position: absolute; overflow: hidden; border-radius: 25px; background: #2A364E; }
+.ug-map svg { display: block; }
+
+/* watch svg */
+.ug-watch { position: absolute; left: 0; top: 0; width: 491px; height: 491px; transform-origin: 50% 50%; border-radius: 50%; overflow: hidden; }
+.ug-watch svg { display: block; overflow: hidden; }
+.ug-watch .ug-furn { mix-blend-mode: screen; }
+
+/* lineup items are NOT promoted with will-change: a composited layer keeps the raster phase of whenever it
+   was painted, which made fractional positions depend on the seek history. Plain repaints stay deterministic. */

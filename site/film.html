@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The film, rebuilt · Energy</title>
+  <meta name="description" content="All 50 seconds of the rebuild on one clock: nine scene modules played back to back, frame-accurate, with chapter markers and notes on every substitution.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://energy.daishuge.win/film">
+  <meta property="og:type" content="video.other">
+  <meta property="og:site_name" content="Energy">
+  <meta property="og:title" content="The film, rebuilt · Energy">
+  <meta property="og:description" content="50 seconds, 3,001 frames, nine chapters, rendered live in the browser from HTML, CSS and canvas.">
+  <meta property="og:url" content="https://energy.daishuge.win/film">
+  <meta property="og:image" content="https://energy.daishuge.win/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A prompt pill reading Ask C, outlined by a comet of coloured light on black.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The film, rebuilt · Energy">
+  <meta name="twitter:description" content="50 seconds, 3,001 frames, nine chapters, rendered live in the browser from HTML, CSS and canvas.">
+  <meta name="twitter:image" content="https://energy.daishuge.win/assets/og.png">
+  <link rel="icon" href="/assets/energy/c-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/energy/energy-fonts.css">
+  <link rel="stylesheet" href="/assets/energy/energy.css">
+  <link rel="stylesheet" href="/assets/stage.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/film.css">
+  <link rel="stylesheet" href="/scenes/css/01-spectral-night.css">
+  <link rel="stylesheet" href="/scenes/css/02-brand-c.css">
+  <link rel="stylesheet" href="/scenes/css/03-component-cloud.css">
+  <link rel="stylesheet" href="/scenes/css/04-ember-colour-field.css">
+  <link rel="stylesheet" href="/scenes/css/05-underglow-lineup.css">
+  <link rel="stylesheet" href="/scenes/css/06-teal-agentic.css">
+  <link rel="stylesheet" href="/scenes/css/07-light-search.css">
+  <link rel="stylesheet" href="/scenes/css/08-lavender-voice.css">
+  <link rel="stylesheet" href="/scenes/css/09-parade-end.css">
+  <link rel="modulepreload" href="/assets/stage.js">
+  <link rel="modulepreload" href="/assets/energy/energy.js">
+  <link rel="modulepreload" href="/scenes/js/01-spectral-night.js">
+  <script type="module" src="/assets/site.js"></script>
+  <script type="module" src="/assets/film.js"></script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="site film">
+  <header data-site-header></header>
+  <main id="main" data-film>
+
+    <section class="film-player" aria-label="Film player">
+      <div class="film-screen">
+        <div class="film-stage" id="film-stage"></div>
+        <div class="film-wait" data-film-wait role="status">
+          <span class="ge-cmark ge-anim-cmark" aria-hidden="true"></span>
+          <span data-film-wait-text>Loading the scenes</span>
+        </div>
+      </div>
+      <div class="film-controls">
+        <div class="film-track">
+          <div class="film-segs" data-film-segs aria-hidden="true"></div>
+          <div class="film-segs film-segs--played" data-film-played aria-hidden="true"></div>
+          <input class="film-scrub" type="range" min="0" max="50" step="0.016666666666666666" value="0" aria-label="Film time" data-film-scrub disabled>
+        </div>
+        <div class="film-marks" data-film-marks aria-hidden="true"></div>
+        <div class="film-bar">
+          <button class="film-btn" type="button" data-film-prev aria-label="Previous chapter" disabled></button>
+          <button class="film-btn film-btn--play" type="button" data-film-play aria-label="Play" disabled></button>
+          <button class="film-btn" type="button" data-film-next aria-label="Next chapter" disabled></button>
+          <span class="film-time site-num"><b data-film-tc>00:00.000</b><i data-film-frame>f0</i></span>
+          <span class="film-now" data-film-now aria-live="polite"></span>
+          <a class="film-scene-link" data-film-scene href="/scenes/">Scene page</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="film-info site-wrap" aria-labelledby="film-title">
+      <div class="film-head">
+        <h1 class="film-h1" id="film-title">The film, rebuilt</h1>
+        <p class="film-lede">All nine scenes on one clock, 0 to 50 seconds. Each frame is computed from the time alone, so a seek lands on an exact frame, and each chapter loads a few seconds before its cut.</p>
+      </div>
+
+      <div class="film-listhead">
+        <h2 class="film-h2" id="chapters-title">Chapters</h2>
+        <button class="film-toggle" type="button" data-film-notes aria-expanded="false" aria-controls="film-chapters">Show substitutions</button>
+      </div>
+      <ol class="film-chapters" id="film-chapters" aria-labelledby="chapters-title">
+        <li data-ch="0">
+          <button class="film-ch" type="button"><img src="/assets/posters/01-spectral-night.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">01</span><span class="film-ch__t">Spectral night</span><span class="film-ch__w site-num">0.000–4.367 s</span><span class="film-ch__m">Night</span></button>
+          <a class="film-ch__link" href="/scenes/01-spectral-night.html" aria-label="Scene page: Spectral night">Scene page</a>
+          <p class="film-ch__subs">Nothing to replace. The copy "Ask anything" is the film's own, and no logo appears in this window.</p>
+        </li>
+        <li data-ch="1">
+          <button class="film-ch" type="button"><img src="/assets/posters/02-brand-c.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">02</span><span class="film-ch__t">Brand C</span><span class="film-ch__w site-num">4.367–9.600 s</span><span class="film-ch__m">Paper</span></button>
+          <a class="film-ch__link" href="/scenes/02-brand-c.html" aria-label="Scene page: Brand C">Scene page</a>
+          <p class="film-ch__subs">The film's brand glyph becomes the original C mark in every shot: the macro arc, the terminal close-up, the hero mark and its morph into the ring.</p>
+        </li>
+        <li data-ch="2">
+          <button class="film-ch" type="button"><img src="/assets/posters/03-component-cloud.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">03</span><span class="film-ch__t">Component cloud</span><span class="film-ch__w site-num">9.617–14.850 s</span><span class="film-ch__m">Navy</span></button>
+          <a class="film-ch__link" href="/scenes/03-component-cloud.html" aria-label="Scene page: Component cloud">Scene page</a>
+          <p class="film-ch__subs">Product icons become Material Symbols Rounded, the 4-point star badge becomes a 6-point spark, and the avatars are white discs with generic glyphs.</p>
+        </li>
+        <li data-ch="3">
+          <button class="film-ch" type="button"><img src="/assets/posters/04-ember-colour-field.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">04</span><span class="film-ch__t">Ember to colour field</span><span class="film-ch__w site-num">14.850–18.650 s</span><span class="film-ch__m">Ember, Field</span></button>
+          <a class="film-ch__link" href="/scenes/04-ember-colour-field.html" aria-label="Scene page: Ember to colour field">Scene page</a>
+          <p class="film-ch__subs">The prompt bar says "Ask C" instead of the assistant's name. The pencil and voice glyphs are generic icons and the phone hardware is neutral. The three results are public-domain photos: Denali, a hiker in a red parka, and fireweed.</p>
+        </li>
+        <li data-ch="4">
+          <button class="film-ch" type="button"><img src="/assets/posters/05-underglow-lineup.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">05</span><span class="film-ch__t">Underglow lineup</span><span class="film-ch__w site-num">18.650–21.400 s</span><span class="film-ch__m">Underglow</span></button>
+          <a class="film-ch__link" href="/scenes/05-underglow-lineup.html" aria-label="Scene page: Underglow lineup">Scene page</a>
+          <p class="film-ch__subs">The 4-point sparkle becomes a 6-point spark. The aurora thumbnail is a public-domain dusk ridge, recoloured blue. The map is procedural and marks the spot with a round dot instead of a pin.</p>
+        </li>
+        <li data-ch="5">
+          <button class="film-ch" type="button"><img src="/assets/posters/06-teal-agentic.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">06</span><span class="film-ch__t">Teal agent</span><span class="film-ch__w site-num">21.400–27.800 s</span><span class="film-ch__m">Teal</span></button>
+          <a class="film-ch__link" href="/scenes/06-teal-agentic.html" aria-label="Scene page: Teal agent">Scene page</a>
+          <p class="film-ch__subs">The prompt pill says "Ask C". The travel brand is Trailhead with a T monogram, the star badge is the C mark, the dock uses generic icons, the contact is Maya Chen with initials, and the apps are labelled Store, Mail and Gallery.</p>
+        </li>
+        <li data-ch="6">
+          <button class="film-ch" type="button"><img src="/assets/posters/07-light-search.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">07</span><span class="film-ch__t">Light search</span><span class="film-ch__w site-num">27.800–30.917 s</span><span class="film-ch__m">Light</span></button>
+          <a class="film-ch__link" href="/scenes/07-light-search.html" aria-label="Scene page: Light search">Scene page</a>
+          <p class="film-ch__subs">A spectrum "Cameron" wordmark stands in for the search wordmark and the mode chip reads "C Mode". Header links and icons are generic, and the avatar is a public-domain photo.</p>
+        </li>
+        <li data-ch="7">
+          <button class="film-ch" type="button"><img src="/assets/posters/08-lavender-voice.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">08</span><span class="film-ch__t">Lavender voice</span><span class="film-ch__w site-num">30.917–42.083 s</span><span class="film-ch__m">Lavender</span></button>
+          <a class="film-ch__link" href="/scenes/08-lavender-voice.html" aria-label="Scene page: Lavender voice">Scene page</a>
+          <p class="film-ch__subs">Public-domain aurora photos replace the film's photos. The overlay carries the C mark and the "Cameron" wordmark, the tabs read C Mode and C Overview, the mail app is Mail, the airline is Northstar Air, the social handles are made up, and every 4-point star is a spark.</p>
+        </li>
+        <li data-ch="8">
+          <button class="film-ch" type="button"><img src="/assets/posters/09-parade-end.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="film-ch__n site-num">09</span><span class="film-ch__t">Parade and end mark</span><span class="film-ch__w site-num">42.083–50.000 s</span><span class="film-ch__m">Paper</span></button>
+          <a class="film-ch__link" href="/scenes/09-parade-end.html" aria-label="Scene page: Parade and end mark">Scene page</a>
+          <p class="film-ch__subs">Seventeen generic icons (cloud, envelope, push pin, music note, clipboard, house, calendar, folder, ticket and more), each in its own two-colour ramp, replace the product icons and their four-colour palette. The end mark is the C mark in its own continuous colour ramp.</p>
+        </li>
+      </ol>
+
+      <details class="film-keys">
+        <summary>Keyboard shortcuts</summary>
+        <dl>
+          <div><dt><kbd>Space</kbd> <kbd>K</kbd></dt><dd>Play or pause</dd></div>
+          <div><dt><kbd>Left</kbd> <kbd>Right</kbd></dt><dd>One frame back or forward</dd></div>
+          <div><dt><kbd>Shift</kbd> + <kbd>Left</kbd> <kbd>Right</kbd></dt><dd>One second back or forward</dd></div>
+          <div><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next chapter</dd></div>
+          <div><dt><kbd>1</kbd> to <kbd>9</kbd></dt><dd>Jump to a chapter</dd></div>
+          <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>First or last frame</dd></div>
+          <div><dt><kbd>N</kbd></dt><dd>Show or hide substitutions</dd></div>
+        </dl>
+      </details>
+      <p class="film-foot">Prefer one chapter at a time? <a href="/scenes/">Browse the scenes</a>, each with its shot notes and the measurements behind it.</p>
+    </section>
+
+  </main>
+  <footer data-site-footer></footer>
+</body>
+</html>

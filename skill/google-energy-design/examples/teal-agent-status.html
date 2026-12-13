@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teal agent status · Energy starter</title>
+  <!-- Paths: this starter lives in examples/ beside ../assets/. In your project, put the page next to
+       your copy of assets/ and change every "../assets/" to "assets/" here and in the .js import. -->
+  <link rel="icon" href="../assets/c-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/energy-fonts.css">
+  <link rel="stylesheet" href="../assets/energy.css">
+  <style>
+    /* Teal mode: one hue family. Mint = idle and done, cyan = active. The agent is working, so the
+       screen is dark; a halftone dot field carries the energy in the empty space around it.
+       The one lit element is the running prompt pill (bottom light + glowing stop disc); the halftone
+       field, the halo and the card's resting bottom edge are atmosphere, not extra lights. */
+    html, body { margin: 0; min-height: 100%; }
+    body { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; overflow-x: hidden; }
+    canvas.field { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .stack { position: relative; display: grid; justify-items: center; gap: 24px; width: min(440px, 100% - 32px); padding: 40px 0; }
+    .progress-head { display: grid; justify-items: center; gap: 4px; text-align: center; }
+    .progress-head .ge-halftone-halo { --ge-halo-size: 140px; }
+    .progress-head .ge-morph-loader { --ge-loader-size: 88px; overflow: visible; }
+    .titles { display: grid; } .titles > * { grid-area: 1 / 1; }
+
+    /* Task card (F4) holding a task checklist (F2b): rows on a 36 px pitch, 20 px ring. */
+    .task { --ge-w: 100%; box-sizing: border-box; transform-origin: 50% 60%; }
+    .task .ge-agent-task-card__badge .ge-spark { --ge-spark-size: 22px; }
+    .task .ge-agent-task-card__title { font-size: 16px; line-height: 22px; }
+    .swap { display: grid; } .swap > * { grid-area: 1 / 1; align-self: start; }
+    .steps { list-style: none; margin: 0; padding: 0; }
+    .step { display: flex; align-items: center; gap: 12px; height: 36px; font: 400 15px/20px var(--ge-font-sans); color: var(--ge-ink-3); }
+    .step__mark { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+      box-shadow: inset 0 0 0 1.5px currentColor; --ge-icon-size: 14px; }
+    .step__mark svg { visibility: hidden; }
+    .step.is-active { color: var(--ge-ink); }
+    .step.is-active .step__mark { color: var(--ge-accent-2); }                  /* cyan = active */
+    .step.is-done { color: var(--ge-ink-2); }
+    .step.is-done .step__mark { background: var(--ge-accent); box-shadow: none; color: var(--ge-on-accent); } /* mint = done */
+    .step.is-done .step__mark svg { visibility: inherit; }
+    .task .ge-split-progress { margin: 12px 0 2px; }
+    .facts { margin: 0; display: grid; }
+    .facts > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--ge-line); font: 400 14px/20px var(--ge-font-sans); }
+    .facts dt { color: var(--ge-ink-2); } .facts dd { margin: 0; font-weight: 500; text-align: right; }
+    .result p { margin: 0 0 10px; }
+    .task .ge-agent-task-card__actions { justify-content: flex-end; gap: 12px; min-height: 40px; }
+    .task .ge-agent-task-card__actions > * { --ge-h: 40px; font-size: 14px; padding: 0 18px; }
+    /* Primary action on teal: filled mint with dark ink (one per screen; --primary is the light-mode blue). */
+    .cta { --ge-fill: var(--ge-accent); color: var(--ge-on-accent); --ge-icon-size: 18px; gap: 8px; }
+
+    /* Running prompt pill: the bottom light lives on its own layer so it can retract (160 ms) at done. */
+    .run { --ge-h: 60px; width: 100%; box-sizing: border-box; }
+    .run.is-running { background-image: none; }
+    .run__light { position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(to top, #4CA8AA 0, #30777B 12%, #1C4D50 30%, transparent 60%); }
+    .run > :not(.run__light) { position: relative; }
+    .run .ge-prompt-pill__trail { padding-right: 4px; display: grid; } .run .ge-prompt-pill__trail > * { grid-area: 1 / 1; }
+    .run .ge-stop-disc { --ge-stop-size: 48px; }
+    .done-check { display: grid; place-items: center; width: 48px; height: 48px; color: var(--ge-accent); --ge-icon-size: 24px; }
+
+    @media (max-width: 480px) {            /* phone: same anatomy, tighter padding and type */
+      .stack { gap: 18px; padding: 24px 0; }
+      .progress-head .ge-halftone-halo { --ge-halo-size: 116px; }
+      .progress-head .ge-morph-loader { --ge-loader-size: 72px; }
+      .ge-progress-title { font-size: 20px; line-height: 26px; }
+      .task { padding: 18px 20px 18px; border-radius: 28px; }
+      .step { height: 32px; font-size: 14px; }
+      .run { --ge-h: 56px; }
+    }
+  </style>
+</head>
+<body class="ge-mode-teal">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <main class="stack">
+    <div class="progress-head" role="status" aria-live="polite">
+      <div class="ge-halftone-halo">
+        <svg class="ge-morph-loader" viewBox="-60 -60 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="ge-teal-gloss" cx="50%" cy="45%" r="55%">
+              <stop offset="0" stop-color="#13DCD1"/><stop offset=".45" stop-color="#11D3C9"/>
+              <stop offset=".7" stop-color="#12C5B7"/><stop offset=".92" stop-color="#0DAEA0"/><stop offset="1" stop-color="#16D2CC"/>
+            </radialGradient>
+          </defs>
+          <path d=""/>
+        </svg>
+      </div>
+      <div class="titles">
+        <div class="ge-progress-title" id="title-run">Planning your trip...</div>
+        <div class="ge-progress-title" id="title-done"></div>
+      </div>
+      <div class="ge-progress-counter">14% complete</div>
+    </div>
+
+    <article class="ge-agent-task-card task">
+      <div class="ge-agent-task-card__badges">
+        <span class="ge-agent-task-card__badge spark-slot"></span>
+        <span class="ge-agent-task-card__badge ge-agent-task-card__badge--brand" aria-label="Trailhead">T</span>
+      </div>
+      <div class="ge-agent-task-card__title" id="card-title">Fairbanks, March 15 to 22</div>
+      <div class="swap">
+        <div class="progress-part">
+          <ol class="steps" aria-label="Task steps"></ol>
+          <div class="ge-split-progress"><span class="ge-split-progress__spent"></span><span class="ge-split-progress__gap"></span><span class="ge-split-progress__rest"></span></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="ge-agent-task-card__body">Northstar Air from Seattle, 7 nights at Birch Lodge and a night aurora tour.</p>
+          <dl class="facts">
+            <div><dt>Flights</dt><dd>$412 round trip</dd></div>
+            <div><dt>Lodge</dt><dd>7 nights, $168 per night</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="ge-agent-task-card__actions">
+        <button class="ge-pill-button ge-pill-button--outlined act-stop" type="button">Stop task</button>
+        <button class="ge-pill-button ge-pill-button--outlined act-steps" type="button">View steps</button>
+        <button class="ge-pill-button cta" type="button"><span data-icon="arrow_forward"></span>Open itinerary</button>
+      </div>
+    </article>
+
+    <div class="ge-prompt-pill ge-prompt-pill--teal is-running run">
+      <span class="run__light" aria-hidden="true"></span>
+      <span class="ge-prompt-pill__lead" data-icon="add"></span>
+      <span class="ge-prompt-pill__text">Estimating task...</span>
+      <span class="ge-prompt-pill__trail">
+        <span class="ge-stop-disc" role="img" aria-label="Stop"></span>
+        <span class="done-check" data-icon="check" role="img" aria-label="Done"></span>
+      </span>
+    </div>
+  </main>
+  <script type="module" src="teal-agent-status.js"></script>
+</body>
+</html>

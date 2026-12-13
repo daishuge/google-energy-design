@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lavender voice · Energy starter</title>
+  <!-- Paths: this starter lives in examples/ beside ../assets/. In your project, put the page next to
+       your copy of assets/ and change every "../assets/" to "assets/" here and in the .js import. -->
+  <link rel="icon" href="../assets/c-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/energy-fonts.css">
+  <link rel="stylesheet" href="../assets/energy.css">
+  <style>
+    /* Lavender mode: white canvas, a cool aura pooled at the bottom and up the sides, a white spotlight
+       funnelling from the content down to the controls. Film target (s08 37.2-42.1): the top ~35% stays
+       white, the bottom corners reach the aura colour (#A5BFFF periwinkle -> #B8BEFE lavender).
+       Words pop in conversation bubbles (user 150 ms, AI 110 ms); display lines develop (blur + ink). */
+    html, body { margin: 0; height: 100%; }
+    body { overflow: hidden; }
+    .screen { position: relative; height: 100vh; height: 100dvh; overflow: hidden; background: var(--ge-bg); }
+    .screen .status-field { position: absolute; inset: 0; background: var(--ge-lavender-status-field); opacity: 0; }
+    /* .ge-aura--screen = measured base (white top 35%, aura toward the bottom, spotlight 38% x 30% at 50% 62%);
+       the blobs add slow drift. Blob size is a % of the width, so phones need larger values (see media query). */
+    .ge-aura__blob { --b: 70px; }
+    .layer { position: absolute; inset: 0; display: grid; justify-items: center; padding: clamp(48px, 12vh, 120px) 24px 136px; box-sizing: border-box; }
+    .greet-layer { grid-template-rows: 1fr auto; }
+    .greet { display: grid; justify-items: center; gap: 18px; align-content: start; text-align: center; }
+    .greet .ge-greeting { margin: 0; }
+    .quote { margin: 0; color: var(--ge-ink-2); font: 400 15px/22px var(--ge-font-sans); }
+    .ge-listening__dots i { width: 6px; height: 6px; }
+    .ge-listening__dots { gap: 3px; }
+    .talk { width: min(560px, 100%); display: flex; justify-content: flex-end; min-height: 64px; }
+    /* conversation breaks the frame: overhang = min(50 px, side padding - 8 px) */
+    .talk .ge-chat-bubble { --ge-bubble-w: 82%; margin: 0 -16px 0 0; }
+    .reply-layer { align-content: end; }
+    .reply { width: min(560px, 100%); display: grid; gap: 14px; justify-items: start; }
+    .reply .ge-sparkle-chip { margin-left: -16px; }
+    .reply .ge-chat-bubble { --ge-bubble-w: 88%; margin: -7px 0 0 -16px; }
+    .reply .ge-sources-card { --ge-sources-w: 100%; box-sizing: border-box; margin-top: 6px; }
+    .dock { position: absolute; left: 0; right: 0; bottom: 40px; display: flex; justify-content: center; gap: 17px; } /* 64 dp circles, 17 dp gap */
+    .status { position: absolute; left: 50%; top: 50%; translate: -50% -50%; opacity: 0; }
+    .status .ge-spark { --ge-spark-size: 24px; color: #4571D5; }
+    @media (max-width: 600px) {
+      .ge-aura__blob { --b: 50px; }
+      .b1 { --s: 150% !important; } .b2 { --s: 170% !important; } .b3 { --s: 140% !important; }
+      .layer { padding: 56px 20px 120px; }
+      .talk .ge-chat-bubble, .reply .ge-chat-bubble { padding: 14px 16px; font-size: 15px; line-height: 22px; }
+      .talk .ge-chat-bubble { margin-right: -10px; } .reply .ge-chat-bubble, .reply .ge-sparkle-chip { margin-left: -10px; }
+      .dock { bottom: 28px; }
+    }
+  </style>
+</head>
+<body class="ge-mode-lavender">
+  <div class="screen">
+    <div class="ge-aura ge-aura--screen" aria-hidden="true">
+      <i class="ge-aura__blob b1" style="--x: 8%; --y: 100%; --s: 60%"></i>
+      <i class="ge-aura__blob b2" style="--x: 55%; --y: 112%; --s: 80%"></i>
+      <i class="ge-aura__blob b3" style="--x: 94%; --y: 98%; --s: 55%"></i>
+    </div>
+    <div class="status-field" aria-hidden="true"></div>
+
+    <main class="layer greet-layer">
+      <section class="greet" aria-live="polite">
+        <h1 class="ge-greeting ge-greeting--hero"></h1>
+        <p class="quote">&ldquo;What can C do in Mail?&rdquo;</p>
+        <span class="ge-listening"><span class="ge-listening__dots"><i></i><i></i><i></i></span>Listening</span>
+      </section>
+      <div class="talk"><p class="ge-chat-bubble ge-chat-bubble--transcript" aria-live="polite"></p></div>
+    </main>
+
+    <section class="layer reply-layer" aria-live="polite">
+      <div class="reply">
+        <span class="ge-sparkle-chip spark-slot"></span>
+        <p class="ge-chat-bubble ge-chat-bubble--answer"></p>
+        <!-- in the layout from the start (space reserved), hidden until it rises: the answer above it is
+             drawn 65 px lower and slides up as the card arrives -->
+        <aside class="ge-sources-card" aria-label="Sources">
+          <div class="ge-sources-card__head"><span data-icon="link"></span><span>2 sources</span><a class="ge-sources-card__more" href="#" tabindex="-1">View all</a></div>
+          <div class="ge-sources-card__row"><span class="ge-sources-card__icon" data-icon="flight"></span><span class="ge-sources-card__title">Booking confirmation: Northstar Air</span><span class="ge-sources-card__meta">Mail · 11:35 AM</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="dock">
+      <button class="ge-icon-button ge-icon-button--light" type="button" aria-label="Mute" data-icon="mic"></button>
+      <button class="ge-icon-button ge-icon-button--light ge-icon-button--close" type="button" aria-label="End" data-icon="close"></button>
+    </div>
+
+    <div class="ge-status-pill ge-status-pill--shimmer status" role="status">
+      <span class="spark-slot"></span><span class="ge-status-pill__text"></span>
+    </div>
+  </div>
+  <script type="module" src="lavender-voice.js"></script>
+</body>
+</html>

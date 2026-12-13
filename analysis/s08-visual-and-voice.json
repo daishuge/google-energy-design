@@ -1,0 +1,2089 @@
+{
+ "segment": "s08-visual-and-voice",
+ "window": [
+  31.0,
+  42.0
+ ],
+ "notes": {
+  "frame_index": "60fps frame N = N/60 s; frames in work/s08-visual-and-voice/f60/g_NNNN.jpg",
+  "tags": "(m)=measured, (e)=estimated, (m-fit)=least-squares fit to measured samples",
+  "units": "px at 1920x1080 unless dp; px_per_dp given per element",
+  "render_note": "many moves rendered at 30fps steps inside 60fps master (m)"
+ },
+ "shots": [
+  {
+   "t0": 30.917,
+   "t1": 31.383,
+   "description": "Aurora photo card: rotateY tilt settle, shrink, radius 96->0, match cut into post image"
+  },
+  {
+   "t0": 31.4,
+   "t1": 31.9,
+   "description": "Phone with social post + circle-to-search overlay; comet stroke circles the aurora CCW ~300deg"
+  },
+  {
+   "t0": 31.917,
+   "t1": 32.933,
+   "description": "Visual-search result: sheet rises, selection brackets with spectrum glow, AI-overview text"
+  },
+  {
+   "t0": 32.95,
+   "t1": 34.1,
+   "description": "Call controls close-up: aura purple->pink, crossfade to aurora forest photo with red under-glow"
+  },
+  {
+   "t0": 34.117,
+   "t1": 34.983,
+   "description": "Mail inbox, push-in; Ask field container-transforms into Live surface; dip to white"
+  },
+  {
+   "t0": 35.0,
+   "t1": 36.15,
+   "description": "Fade-in tilted phone settles; Live aura retreats; greeting starts revealing in-phone"
+  },
+  {
+   "t0": 36.167,
+   "t1": 37.183,
+   "description": "Full-frame greeting: word-stagger blur reveal, ink blue->black, quote + Listening"
+  },
+  {
+   "t0": 37.2,
+   "t1": 38.85,
+   "description": "Phone bottom: right-aligned breakout transcript bubble types question; mic/close buttons; periwinkle aura"
+  },
+  {
+   "t0": 38.867,
+   "t1": 39.967,
+   "description": "Blur dissolve to status pill: Reviewing your request -> Scanning your inbox, gradient sweep + dots"
+  },
+  {
+   "t0": 39.983,
+   "t1": 42.067,
+   "description": "Answer bubble with sparkle chip types; sources card enters and pushes bubble up; lavender aura"
+  }
+ ],
+ "elements": [
+  {
+   "id": "E01",
+   "name": "aurora-photo-card",
+   "kind": "card/image",
+   "t0": 30.917,
+   "t1": 31.383,
+   "geometry": {
+    "bbox_30_933": [
+     711,
+     35,
+     1266,
+     1045
+    ],
+    "bbox_31_250": [
+     639,
+     129,
+     1283,
+     950
+    ],
+    "bbox_31_383": [
+     719,
+     235,
+     1200,
+     845
+    ],
+    "aspect_flat": 0.79,
+    "corner_radius_px": "96 (15% of width) -> 67 -> 37 -> 0 over 31.267-31.383 (m)",
+    "perspective_LR_height_ratio": "0.863@30.933 -> 0.917 -> 0.952 -> 0.973 -> 0.994 -> 1.0@31.333 (m)",
+    "rotateY_deg": "-19 -> 0 (e), perspective ~1500px (e)"
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "canvas"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "no shadow (m)",
+    "entry: 3-frame blur crossfade from voice pill, sigma ~8-10px (e)"
+   ],
+   "motion": [
+    {
+     "property": "rotateY",
+     "from": -19,
+     "to": 0,
+     "duration_ms": 420,
+     "easing": "cubic-bezier(0.2,0,0,1) (e)",
+     "source": "m timing"
+    },
+    {
+     "property": "scale/height",
+     "from": 1010,
+     "to": 610,
+     "note": "ease-in-out spanning the cut into S2; accelerates over last 120ms (m)"
+    },
+    {
+     "property": "border-radius",
+     "from": 96,
+     "to": 0,
+     "duration_ms": 120,
+     "easing": "cubic-bezier(0.4,0,1,1) (e)"
+    }
+   ],
+   "recipe": "figure with border-radius 15cqw; transform perspective(1500px) rotateY(-19deg) scale(1.22) -> none over 420ms; then scale to target rect and radius 96->0 in 140ms accelerate; cut to next shot where image sits at identical rect.",
+   "trademark": false,
+   "neutral_variant": "Any night-sky/landscape photo; technique generic."
+  },
+  {
+   "id": "E02",
+   "name": "device-frame",
+   "kind": "device frame",
+   "t0": 31.4,
+   "t1": 42.067,
+   "geometry": {
+    "outer_aspect": 0.459,
+    "outer_px_at_31_9": [
+     440,
+     958
+    ],
+    "bezel_frac_of_width": 0.025,
+    "screen_radius_frac": 0.083,
+    "outer_radius_frac": 0.105,
+    "at_41_83": {
+     "outer_w": 855,
+     "screen_radius_px": 71,
+     "outer_radius_px": 90,
+     "bezel_px": 21,
+     "px_per_dp": 1.97,
+     "screen_radius_dp": 36,
+     "outer_radius_dp": 45
+    },
+    "home_bar_px": [
+     212,
+     6
+    ],
+    "punch_hole_dp": 28,
+    "status_time_cap_px": 29
+   },
+   "colors": [
+    {
+     "hex": "#ECF1F5",
+     "role": "bezel (range #E3EAED-#EDF2F6)"
+    },
+    {
+     "hex": "#1E1F20",
+     "role": "home bar"
+    },
+    {
+     "hex": "#000000",
+     "role": "status icons, punch-hole"
+    }
+   ],
+   "typography": [
+    {
+     "text": "9:30",
+     "family": "Google Sans Text",
+     "weight": 500,
+     "size": "~14sp",
+     "color": "#000000",
+     "source": "e"
+    }
+   ],
+   "effects": [
+    "frame-edge alpha fade: top 0->280px (S8,S10), bottom ~25% (S5) (m)",
+    "continuous camera drift 2-3%/s (m)"
+   ],
+   "motion": [
+    {
+     "property": "scale drift",
+     "rate": "-2.9%/s S2-S3, +2.1%/s S8 (m)",
+     "easing": "linear"
+    }
+   ],
+   "recipe": ".device{aspect-ratio:.459;border-radius:10.5cqw;padding:2.6cqw;background:#ECF1F5} .screen{border-radius:8.3cqw;overflow:hidden}; mask-image:linear-gradient(to bottom,transparent 0,#000 26%) for edge fade.",
+   "trademark": false,
+   "neutral_variant": "Generic shell; avoid OEM-specific details."
+  },
+  {
+   "id": "E03",
+   "name": "social-post-screen",
+   "kind": "screen content",
+   "t0": 31.4,
+   "t1": 31.9,
+   "geometry": {
+    "photo_h_px": 560,
+    "screen_w_px": 414,
+    "px_per_dp": 1.0
+   },
+   "colors": [
+    {
+     "hex": "#D3DCD8",
+     "role": "white UI under scrim (m)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Posts",
+     "size": "~16sp",
+     "weight": 600,
+     "source": "e"
+    },
+    {
+     "text": "selenzeynep_ / Oct 20, 2026",
+     "size": "~13sp",
+     "source": "e"
+    },
+    {
+     "text": "Liked by holograham123 and others",
+     "size": "~13sp",
+     "source": "e"
+    },
+    {
+     "text": "selenzeynep_ Chasing the light ✨",
+     "size": "~13sp",
+     "source": "e"
+    }
+   ],
+   "effects": [
+    "grey-teal scrim ~15-20% (e)"
+   ],
+   "motion": [],
+   "recipe": "Generic post card: header row, author row with avatar+badge, square image, action icons row, likes line, caption.",
+   "trademark": false,
+   "neutral_variant": "Rename handles; use own icon set."
+  },
+  {
+   "id": "E04",
+   "name": "circle-search-overlay",
+   "kind": "overlay chrome",
+   "t0": 31.4,
+   "t1": 32.933,
+   "geometry": {
+    "close_button_px": "~37-40 circle (e)",
+    "bottom_tray_px": [
+     368,
+     68
+    ],
+    "inner_pill_px": [
+     252,
+     48
+    ],
+    "side_circles_px": 48,
+    "px_per_dp": 1.0
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "wordmark, tray pills"
+    },
+    {
+     "hex": "rgba(0,0,0,0.35)",
+     "role": "top button circles (e)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Google",
+     "role": "wordmark (TM)",
+     "color": "#FFFFFF"
+    }
+   ],
+   "effects": [
+    "frosted tray ~70% white + backdrop blur (e)"
+   ],
+   "motion": [],
+   "recipe": ".tray{padding:10px;border-radius:999px;background:rgb(255 255 255/.7);backdrop-filter:blur(16px)} with nested white pill + 2 circles.",
+   "trademark": true,
+   "neutral_variant": "Replace wordmark with generic product name in UI sans; replace G logo with monochrome lens/sparkle glyph."
+  },
+  {
+   "id": "E05",
+   "name": "comet-circle-stroke",
+   "kind": "AI selection effect",
+   "t0": 31.35,
+   "t1": 31.9,
+   "geometry": {
+    "ellipse_center": [
+     932,
+     422
+    ],
+    "semi_axes_px": [
+     153,
+     110
+    ],
+    "rotation_deg": 33,
+    "sweep_deg": 300,
+    "arc_length_px": 833,
+    "direction": "counter-clockwise (right -> top -> left -> bottom)",
+    "start_pt": [
+     985,
+     565
+    ],
+    "end_pt": [
+     936,
+     534
+    ],
+    "head_diameter_px": [
+     52,
+     48
+    ],
+    "head_stretched_px": [
+     80,
+     57
+    ],
+    "trail_core_px": 8,
+    "trail_near_head_px": "10-12 (+soft edge, total ~14)"
+   },
+   "colors": [
+    {
+     "hex": "#F8F8FA",
+     "role": "head"
+    },
+    {
+     "hex": "#DEF5FF",
+     "role": "head rim"
+    },
+    {
+     "hex": "#A0A0F8",
+     "role": "trail near head (~90deg)"
+    },
+    {
+     "hex": "#3388DC",
+     "role": "trail body"
+    },
+    {
+     "hex": "#3370C8",
+     "role": "oldest trail"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "head directional motion stretch at speed (m)",
+    "blurred wide smear (~25px, sigma~6) near head while drawing (e)",
+    "no wide glow at rest (m)"
+   ],
+   "motion": [
+    {
+     "property": "stroke-dashoffset + offset-distance",
+     "duration_ms": 550,
+     "start": "~50ms before cut",
+     "easing": "cubic-bezier(0.30,0.40,0.40,0.80)",
+     "source": "m-fit",
+     "samples": "0.19@17ms 0.44@117 0.65@200 0.82@300 0.93@400 1.0@517"
+    }
+   ],
+   "recipe": "SVG path (300deg ellipse arc) stroked twice: blurred underlay width14 blur3 opacity.6 + crisp width8 round caps; colour via ~24 segmented sub-paths interpolating #3370C8->#3388DC->#A0A0F8 by arc position; head = 52px disc on offset-path with same easing, scaleX stretch + 2px blur while fast.",
+   "trademark": false,
+   "neutral_variant": "Generic; can circle any subject."
+  },
+  {
+   "id": "E06",
+   "name": "selection-brackets-glow",
+   "kind": "selection",
+   "t0": 32.08,
+   "t1": 32.933,
+   "geometry": {
+    "rect": [
+     836,
+     279,
+     1082,
+     491
+    ],
+    "size_px": [
+     246,
+     212
+    ],
+    "corner_radius_px": 28,
+    "bracket_stroke_px": 5,
+    "bracket_arm_px": "~35 (e)",
+    "glow_falloff_px": {
+     "50pct": 12,
+     "10pct": 32
+    }
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "brackets"
+    },
+    {
+     "hex": "#62523F",
+     "role": "glow top-right (blended, red/orange)"
+    },
+    {
+     "hex": "#676A22",
+     "role": "glow right (yellow)"
+    },
+    {
+     "hex": "#198756",
+     "role": "glow bottom-right (green)"
+    },
+    {
+     "hex": "#1F5F95",
+     "role": "glow left (blue)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "outside darkened ~30% (e)",
+    "conic spectrum glow, screen blend, blur ~14px (e)"
+   ],
+   "motion": [
+    {
+     "property": "opacity/glow intensity",
+     "t0": 31.92,
+     "t1": 32.33,
+     "easing": "ease-out (e)"
+    }
+   ],
+   "recipe": "4 SVG corner arcs stroke #fff 5px round caps; ::before inset -24px conic-gradient(from 200deg, blue, green, yellow, red, blue) blur(14px) opacity .55 screen with rect hole; outside scrim via box-shadow 0 0 0 100vmax rgb(0 0 0/.3).",
+   "trademark": true,
+   "neutral_variant": "Use non-brand spectrum (violet #8B7CF6 -> cyan #3CC7E8 -> lime #9BE15D -> amber #F6B44B) or single hue."
+  },
+  {
+   "id": "E07",
+   "name": "result-bottom-sheet",
+   "kind": "sheet",
+   "t0": 31.917,
+   "t1": 32.933,
+   "geometry": {
+    "sheet_top_px": "687 -> 598 (m)",
+    "top_radius_px": "~28 (e)",
+    "handle_px": [
+     32,
+     4
+    ],
+    "query_field_px": [
+     320,
+     48
+    ],
+    "translate_circle_px": 48,
+    "px_per_dp": 1.0
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "sheet"
+    },
+    {
+     "hex": "#F0F2F5",
+     "role": "field fill (e)"
+    },
+    {
+     "hex": "#1F1F1F",
+     "role": "body text (e)"
+    },
+    {
+     "hex": "#444746",
+     "role": "tabs (e)"
+    },
+    {
+     "hex": "#E8EEF8",
+     "role": "link chip (e)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Add to search",
+     "size": "~14sp",
+     "color": "#5F6368",
+     "source": "e"
+    },
+    {
+     "text": "AI Mode | All | Exact matches | Visual matches | Abou(t)",
+     "size": "~13sp",
+     "active": "All with 2px underline",
+     "source": "e"
+    },
+    {
+     "text": "AI Overview",
+     "weight": 500,
+     "size": "~14sp",
+     "source": "e"
+    },
+    {
+     "text": "This image shows a person standing on a lakeshore under a vibrant green aurora borealis, captured at Birch Lake in Harding-Birch Lakes, Alaska",
+     "size": "~15px",
+     "line_height": "~22px",
+     "bold_runs": [
+      "a person",
+      "aurora borealis"
+     ],
+     "source": "e"
+    }
+   ],
+   "effects": [
+    "text fade-in 130ms (m)"
+   ],
+   "motion": [
+    {
+     "property": "translateY",
+     "duration_ms": 450,
+     "easing": "cubic-bezier(0.10,0.10,0.00,1.00)",
+     "source": "m-fit",
+     "start": "33ms before cut"
+    },
+    {
+     "property": "opacity (text)",
+     "duration_ms": 130,
+     "delay_ms": 17,
+     "easing": "linear"
+    }
+   ],
+   "recipe": ".sheet{border-radius:28px 28px 0 0;background:#fff} translateY(90px)->0 450ms cubic-bezier(.1,.1,0,1); children opacity 0->1 130ms.",
+   "trademark": true,
+   "neutral_variant": "'Smart summary' with generic 4-point star; drop 'AI Overview'/'AI Mode' names."
+  },
+  {
+   "id": "E08",
+   "name": "call-pill-buttons",
+   "kind": "buttons",
+   "t0": 32.95,
+   "t1": 34.1,
+   "geometry": {
+    "button_px": [
+     191,
+     138
+    ],
+    "button_dp": [
+     78,
+     56
+    ],
+    "radius": "full",
+    "x_ranges": [
+     [
+      657,
+      847
+     ],
+     [
+      864,
+      1055
+     ],
+     [
+      1071,
+      1262
+     ]
+    ],
+    "gap_px": 17,
+    "gap_dp": 7,
+    "top_y": 633,
+    "label_gap_dp": 15,
+    "px_per_dp": 2.46,
+    "icon_glyph_px": {
+     "mic": [
+      32,
+      44
+     ],
+     "video": [
+      47,
+      37
+     ],
+     "transcript": [
+      42,
+      42
+     ]
+    }
+   },
+   "colors": [
+    {
+     "hex": "#F6FAFD",
+     "role": "button top"
+    },
+    {
+     "hex": "#F6F5FB",
+     "role": "button mid"
+    },
+    {
+     "hex": "#EDC2E6",
+     "role": "button bottom (translucent tint)"
+    },
+    {
+     "hex": "#1F1F1F",
+     "role": "icon (e)"
+    },
+    {
+     "hex": "#FFFFFF",
+     "role": "labels"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Mute / Video / Transcript",
+     "family": "Google Sans Text",
+     "weight": 400,
+     "cap_px": 19,
+     "size": "~26px (~11sp)",
+     "color": "#FFFFFF",
+     "source": "m cap, e size"
+    }
+   ],
+   "effects": [
+    "bottom alpha falloff to ~80% (e)"
+   ],
+   "motion": [],
+   "recipe": ".callbtn{width:78dp;height:56dp;border-radius:999px;background:linear-gradient(#F6FAFD 0 70%,rgb(246 245 251/.78))} label margin-top 15dp 11sp white.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E09",
+   "name": "call-aura-gradient",
+   "kind": "background",
+   "t0": 32.95,
+   "t1": 34.1,
+   "geometry": {
+    "aura_region": "lower ~40% of screen",
+    "device_tilt": "top/bottom width ratio 0.934@32.95 -> 1.0@33.58 (rotateX ~+10deg->0, e)",
+    "device_scale_px": "1198 -> 1061 width"
+   },
+   "colors": [
+    {
+     "hex": "#B573DF",
+     "role": "32.95 bottom-left"
+    },
+    {
+     "hex": "#C98EE3",
+     "role": "32.95 low-centre"
+    },
+    {
+     "hex": "#DD73BF",
+     "role": "33.17 bottom-left"
+    },
+    {
+     "hex": "#EB68A7",
+     "role": "33.17 low-left"
+    },
+    {
+     "hex": "#EC6996",
+     "role": "33.33 low-left"
+    },
+    {
+     "hex": "#DC6591",
+     "role": "33.33 low-centre"
+    },
+    {
+     "hex": "#DBBDF2",
+     "role": "lilac edge"
+    },
+    {
+     "hex": "#C8333B",
+     "role": "red under-glow over photo"
+    },
+    {
+     "hex": "#AB2F2F",
+     "role": "under-glow left"
+    },
+    {
+     "hex": "#F6F9FE",
+     "role": "screen top"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "blurred radial blobs blur ~40px (e)",
+    "aura persists under photo, multiply-like (m colours)"
+   ],
+   "motion": [
+    {
+     "property": "hue",
+     "from": "purple",
+     "to": "coral pink",
+     "duration_ms": 380,
+     "easing": "linear (e)"
+    },
+    {
+     "property": "photo opacity",
+     "t0": 33.383,
+     "t1": 33.6,
+     "duration_ms": 217,
+     "easing": "ease-in-out (e)"
+    },
+    {
+     "property": "rotateX+scale",
+     "duration_ms": 650,
+     "easing": "cubic-bezier(0.2,0,0,1) (e)"
+    }
+   ],
+   "recipe": "4-5 radial-gradient blobs anchored bottom, filter blur(40px), @property colour animation 380ms; photo layer opacity 0->1 220ms above, gradient layer mix-blend multiply.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E10",
+   "name": "mail-inbox",
+   "kind": "app screen",
+   "t0": 34.117,
+   "t1": 34.45,
+   "geometry": {
+    "px_per_dp": 2.2,
+    "ask_field_px": [
+     544,
+     120
+    ],
+    "ask_field_dp": [
+     247,
+     55
+    ],
+    "ask_field_x": [
+     628,
+     1172
+    ],
+    "ask_field_y": [
+     392,
+     512
+    ],
+    "chip_px": [
+     383,
+     65
+    ],
+    "chip_dp": [
+     174,
+     30
+    ],
+    "chip_outline_dp": 1,
+    "avatar_dp": 48,
+    "phone_width_px": "986 -> 1188 (34.45) -> 1228 (34.98)"
+   },
+   "colors": [
+    {
+     "hex": "#E1EAF3",
+     "role": "app bg"
+    },
+    {
+     "hex": "#F6FAFD",
+     "role": "field/card"
+    },
+    {
+     "hex": "#232427",
+     "role": "sender"
+    },
+    {
+     "hex": "#2D3132",
+     "role": "subject"
+    },
+    {
+     "hex": "#696C6E",
+     "role": "snippet (AA; ~#5F6368)"
+    },
+    {
+     "hex": "#185BB9",
+     "role": "unread dot"
+    },
+    {
+     "hex": "#8E9293",
+     "role": "chip outline"
+    },
+    {
+     "hex": "#444746",
+     "role": "icons (e)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Ask Gmail",
+     "cap_px": 22,
+     "size": "~14-15sp",
+     "color": "#484B4D"
+    },
+    {
+     "text": "Inbox",
+     "size": "~14sp",
+     "weight": 500
+    },
+    {
+     "text": "Annie Bee 2",
+     "cap_px": 27,
+     "size": "~16sp",
+     "weight": 600
+    },
+    {
+     "text": "Now",
+     "weight": 500
+    },
+    {
+     "text": "Trip to Alaska ⛺",
+     "weight": 600,
+     "size": "~14sp"
+    },
+    {
+     "text": "Woohoo! Helen sent a helpful pdf in case a...",
+     "weight": 400,
+     "size": "~14sp"
+    },
+    {
+     "text": "Trip to Alaska.pdf",
+     "size": "~14sp",
+     "color": "#8A8D8E"
+    }
+   ],
+   "effects": [
+    "depth-of-field blur on lower rows ~6-10px (e)",
+    "bottom edge fade to white (m)"
+   ],
+   "motion": [
+    {
+     "property": "camera push (scale)",
+     "duration_ms": 700,
+     "easing": "cubic-bezier(0.30,0.30,0.00,0.90)",
+     "source": "m-fit",
+     "start": "~100ms before cut"
+    }
+   ],
+   "recipe": "Top bar: hamburger, pill field 247x55dp with trailing wave-sparkle glyph, sparkle button, 48dp avatar; label; card with avatar 48dp, sender/count/time/dot, subject, snippet+star, outlined attachment chip.",
+   "trademark": true,
+   "neutral_variant": "'Ask your inbox' + generic envelope icon; no Gmail name/M logo."
+  },
+  {
+   "id": "E11",
+   "name": "field-to-surface-transform",
+   "kind": "transition",
+   "t0": 34.2,
+   "t1": 34.483,
+   "geometry": {
+    "pill_bottom_px": "508 -> 513 -> 527 -> 555 -> 603 -> 679 -> 896 (34.2-34.367)",
+    "width_px": "632-1100 -> 552-1235 (34.367) -> 536-1259 (34.40) -> full (34.483)",
+    "corner_radius_px": "~60 until meeting screen corners"
+   },
+   "colors": [
+    {
+     "hex": "#F6FAFD",
+     "role": "start surface"
+    },
+    {
+     "hex": "#D8FCFA",
+     "role": "end gradient (mint)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "height leads width (m)",
+    "placeholder fades out by 34.40, 'Live' fades in 34.43-34.58 (m)"
+   ],
+   "motion": [
+    {
+     "property": "height,width (FLIP)",
+     "duration_ms": 283,
+     "easing": "emphasized: cubic-bezier(0.3,0,0.8,0.15) then cubic-bezier(0.05,0.7,0.1,1) (e)",
+     "source": "m timing"
+    }
+   ],
+   "recipe": "FLIP pill into screen rect; height over 0-60% of time, width 20-100%; bg crossfade to aura gradient at 50-70%; placeholder out first 30%, label in 50-100%.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E12",
+   "name": "live-surface-gradient-and-mode-label",
+   "kind": "background + header",
+   "t0": 34.417,
+   "t1": 36.15,
+   "geometry": {
+    "label_cap_px": 32,
+    "label_font_px": 45,
+    "label_dp": 16,
+    "glyph_px": [
+     41,
+     47
+    ],
+    "glyph_gap_px": 19,
+    "px_per_dp": 2.81
+   },
+   "colors": [
+    {
+     "hex": "#D8FCFA",
+     "role": "mint upper-left"
+    },
+    {
+     "hex": "#CCE4FA",
+     "role": "sky upper-right"
+    },
+    {
+     "hex": "#CFE6F8",
+     "role": "mid"
+    },
+    {
+     "hex": "#B2BEF5",
+     "role": "S6 lavender"
+    },
+    {
+     "hex": "#A3AFF4",
+     "role": "S6 bottom-right"
+    },
+    {
+     "hex": "#C0E2FD",
+     "role": "S6 bottom-left sky"
+    },
+    {
+     "hex": "#1F1F1F",
+     "role": "label (darkest #162228)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Live",
+     "family": "Google Sans",
+     "weight": 500,
+     "size": "~16sp",
+     "color": "#1F1F1F",
+     "source": "m cap, e weight"
+    }
+   ],
+   "effects": [
+    "bottom fade to white",
+    "lavender aura retreats to bottom 30% over ~900ms in S6 (m)"
+   ],
+   "motion": [
+    {
+     "property": "blob drift",
+     "duration_ms": "8000-12000 loop (e)"
+    },
+    {
+     "property": "aura retreat translateY",
+     "duration_ms": 900,
+     "easing": "ease-out (e)"
+    }
+   ],
+   "recipe": "background: radial-gradient(60% 45% at 15% 20%,#DDFBF9,transparent 70%), radial-gradient(70% 55% at 85% 35%,#CBE3FA,transparent 75%), radial-gradient(90% 60% at 60% 100%,#BFC6F7,transparent 70%), #F7FBFE.",
+   "trademark": true,
+   "neutral_variant": "Label 'Voice' with plain 3-bar wave glyph (no sparkle)."
+  },
+  {
+   "id": "E13",
+   "name": "dip-to-white-tilt-entrance",
+   "kind": "transition",
+   "t0": 34.733,
+   "t1": 36.15,
+   "geometry": {
+    "end_phone_px": [
+     431,
+     937
+    ],
+    "end_center": [
+     960,
+     543
+    ],
+    "LR_ratio": "0.926@35.17 -> 0.957 -> 0.98 -> 0.996 -> 1.0@35.93 (m)"
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "dip colour"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "frame mean 242.6 -> 247.6 -> cut 254.5, fade-in to 249.6 (m)"
+   ],
+   "motion": [
+    {
+     "property": "opacity out (to white)",
+     "duration_ms": 250,
+     "easing": "ease-in (e)"
+    },
+    {
+     "property": "opacity in",
+     "duration_ms": 170
+    },
+    {
+     "property": "rotateY+scale settle",
+     "duration_ms": 900,
+     "from": "rotateY(-16deg) scale(1.15) (e)",
+     "easing": "cubic-bezier(0.2,0,0,1) (e)"
+    }
+   ],
+   "recipe": "@keyframes settle{from{transform:perspective(1600px) rotateY(-16deg) scale(1.15);opacity:0}18%{opacity:1}to{transform:none}} 900ms.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E14",
+   "name": "greeting-word-blur-reveal",
+   "kind": "typography animation",
+   "t0": 35.9,
+   "t1": 37.183,
+   "geometry": {
+    "headline_cap_px": 48,
+    "headline_xheight_px": 36,
+    "headline_font_px": 67,
+    "line_pitch_px": 90,
+    "line1_x": [
+     813,
+     1112
+    ],
+    "line2_x": [
+     641,
+     1280
+    ],
+    "quote_cap_px": 26,
+    "quote_font_px": 36,
+    "listening_cap_px": 23,
+    "listening_font_px": 32,
+    "quote_baseline_gap_px": 103,
+    "listening_baseline_gap_px": 121,
+    "px_per_dp": 2.44,
+    "zoom_through_scale": 2.48
+   },
+   "colors": [
+    {
+     "hex": "#A8BAF0",
+     "role": "headline ink 36.22"
+    },
+    {
+     "hex": "#4767CC",
+     "role": "headline ink peak 36.47"
+    },
+    {
+     "hex": "#1E3354",
+     "role": "36.82"
+    },
+    {
+     "hex": "#000000",
+     "role": "headline ink at rest 37.07"
+    },
+    {
+     "hex": "#404444",
+     "role": "quote at rest"
+    },
+    {
+     "hex": "#3F4344",
+     "role": "listening"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Hi Jordan,",
+     "family": "Google Sans",
+     "weight": 400,
+     "size": "67px (~28sp)",
+     "align": "center"
+    },
+    {
+     "text": "start talking to Gmail",
+     "family": "Google Sans",
+     "weight": 400,
+     "size": "67px",
+     "align": "center"
+    },
+    {
+     "text": "“What can Gemini do in Gmail?”",
+     "weight": 400,
+     "size": "36px (~15sp)"
+    },
+    {
+     "text": "··· Listening",
+     "weight": 400,
+     "size": "32px (~13sp)"
+    }
+   ],
+   "effects": [
+    "per-word blur ~10px -> 0 (e)",
+    "ink colour shift blue -> black (m)"
+   ],
+   "motion": [
+    {
+     "property": "filter blur + opacity per word",
+     "duration_ms": 350,
+     "stagger_ms": 50,
+     "easing": "cubic-bezier(0.2,0,0,1) (e)",
+     "halfmax_times": {
+      "Hi": 36.47,
+      "Jordan,": 36.5,
+      "start": 36.6,
+      "talking": 36.63,
+      "to": 36.7,
+      "Gmail": 36.75,
+      "quote": 36.8,
+      "Listening": 36.87
+     }
+    },
+    {
+     "property": "color",
+     "from": "#4767CC",
+     "to": "#000000",
+     "duration_ms": 600,
+     "t0": 36.45,
+     "t1": 37.05,
+     "easing": "ease-in-out (e)"
+    },
+    {
+     "property": "translateY",
+     "px": -28,
+     "t0": 36.22,
+     "t1": 37.18,
+     "easing": "ease-out (e)"
+    }
+   ],
+   "recipe": "Split words into spans; @keyframes wordIn{from{filter:blur(10px);opacity:.25}to{filter:none;opacity:1}} 350ms delay i*50ms; @property --ink animate #4767CC -> #1F1F1F over 600ms; dots pulse 600ms loop staggered 150ms.",
+   "trademark": true,
+   "neutral_variant": "'Hi Jordan, / start talking to your inbox' and '“What can I ask about my mail?”'."
+  },
+  {
+   "id": "E15",
+   "name": "fullframe-aura-backdrop",
+   "kind": "background",
+   "t0": 36.167,
+   "t1": 37.183,
+   "geometry": {},
+   "colors": [
+    {
+     "hex": "#BEC6F7",
+     "role": "bottom-right lavender 36.43"
+    },
+    {
+     "hex": "#D1E6FB",
+     "role": "bottom-left sky 36.92"
+    },
+    {
+     "hex": "#EEF7FE",
+     "role": "near-white 37.17"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "blobs blur ~80px (e)"
+   ],
+   "motion": [
+    {
+     "property": "opacity/position",
+     "note": "lavender 1->0 over 36.4-37.2; sky 0->0.8->0 (m colours, e curve)"
+    }
+   ],
+   "recipe": "Two blurred radial blobs over #FFF; animate opacity and position.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E16",
+   "name": "transcript-bubble-breakout",
+   "kind": "chat bubble",
+   "t0": 37.2,
+   "t1": 38.85,
+   "geometry": {
+    "bbox": [
+     883,
+     393,
+     1479,
+     494
+    ],
+    "size_px": [
+     596,
+     101
+    ],
+    "size_dp": [
+     297,
+     50
+    ],
+    "overhang_past_device_px": 104,
+    "corner_radius_px": "~28 (14dp; measured 16-34 across corners)",
+    "padding_px": {
+     "left": 36,
+     "right": 41
+    },
+    "px_per_dp": 2.01
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "fill"
+    },
+    {
+     "hex": "#0B0B0B",
+     "role": "text"
+    },
+    {
+     "hex": "#F2F7FD",
+     "role": "shadow tint below"
+    }
+   ],
+   "typography": [
+    {
+     "text": "What date is my flight to Fairbanks?",
+     "family": "Google Sans Text",
+     "weight": 400,
+     "cap_px": 24,
+     "size": "~34px (16sp)",
+     "color": "#0B0B0B"
+    }
+   ],
+   "effects": [
+    "soft wide shadow: 0 10px 48px rgb(70 100 170/.10) (e)",
+    "right-anchored, grows leftward (m)"
+   ],
+   "motion": [
+    {
+     "property": "word append (step)",
+     "word_times_s": {
+      "What date": 37.2,
+      "is": 37.35,
+      "my": 37.467,
+      "flight": 37.617,
+      "to": 37.8,
+      "Fairbanks": 37.933,
+      "?": 38.1
+     },
+     "mean_interval_ms": 150,
+     "tween": "none; width snaps in 1 frame (m)"
+    }
+   ],
+   "recipe": ".bubble{position:absolute;right:-104px rel. device;height:50dp;padding:0 20dp 0 18dp;border-radius:14dp;background:#fff;font:400 16sp/50dp;box-shadow:0 10px 48px rgb(70 100 170/.1)}; append words per timing list.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E17",
+   "name": "voice-control-buttons",
+   "kind": "buttons",
+   "t0": 37.2,
+   "t1": 42.067,
+   "geometry": {
+    "diameter_px": "124-126",
+    "diameter_dp": 64,
+    "gap_px": "33-34",
+    "gap_dp": 17,
+    "centres_x": [
+     880,
+     1039
+    ],
+    "mic_glyph_px": [
+     26,
+     37
+    ],
+    "close_glyph_px": [
+     32,
+     32
+    ],
+    "px_per_dp": 1.97
+   },
+   "colors": [
+    {
+     "hex": "#F5F8FD",
+     "role": "fill"
+    },
+    {
+     "hex": "#44474A",
+     "role": "mic icon"
+    },
+    {
+     "hex": "#9F232B",
+     "role": "close X (AA; ~#B3261E)"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "faint shadow ring (e)"
+   ],
+   "motion": [],
+   "recipe": ".vbtn{width:64dp;aspect-ratio:1;border-radius:50%;background:#F5F8FD;box-shadow:0 2px 12px rgb(80 100 160/.08)}",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E18",
+   "name": "screen-aura-spotlight",
+   "kind": "background",
+   "t0": 37.2,
+   "t1": 42.067,
+   "geometry": {
+    "spotlight": "white V/funnel from bubble to buttons; top 40% white"
+   },
+   "colors": [
+    {
+     "hex": "#AAC9FC",
+     "role": "37.23 sky"
+    },
+    {
+     "hex": "#A8BDFC",
+     "role": "38.33 periwinkle"
+    },
+    {
+     "hex": "#B9BAFB",
+     "role": "41.83 lavender"
+    },
+    {
+     "hex": "#EAF3FD",
+     "role": "spotlight"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "slow hue rotation sky->periwinkle->lavender (m)"
+   ],
+   "motion": [
+    {
+     "property": "--aura colour",
+     "from": "#AAC9FC",
+     "to": "#B9BAFB",
+     "t0": 37.2,
+     "t1": 41.8,
+     "easing": "linear (e)"
+    }
+   ],
+   "recipe": "radial-gradient(38% 30% at 50% 62%,#fff,transparent) over linear-gradient(to bottom,#fff 0 35%,var(--aura) 85%) plus side blobs of --aura.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E19",
+   "name": "blur-dissolve",
+   "kind": "transition",
+   "t0": 38.867,
+   "t1": 39.25,
+   "geometry": {
+    "phone_edge_sigma_px": "~11@38.88, ~19@38.92, >25@39.07 (m, approx)",
+    "pill_edge_sigma_px": "15@38.933, 5.9@38.95, 3.9@38.967, 1.6@39.033, 0@39.17 (m)"
+   },
+   "colors": [
+    {
+     "hex": "#EAF3FC",
+     "role": "target field"
+    }
+   ],
+   "typography": [],
+   "effects": [
+    "outgoing gaussian blur to ~30px + fade",
+    "incoming element blur 15 -> 0"
+   ],
+   "motion": [
+    {
+     "property": "blur+opacity out",
+     "duration_ms": 380,
+     "easing": "cubic-bezier(0.3,0,0.8,0.15) (e)"
+    },
+    {
+     "property": "blur in",
+     "duration_ms": 100,
+     "easing": "ease-out (e)",
+     "source": "m"
+    }
+   ],
+   "recipe": "Outgoing filter:blur(0->30px) opacity 1->0 380ms; incoming filter:blur(16px->0) opacity 0->1 scale 1.04->1 120ms delayed 60ms.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E20",
+   "name": "status-shimmer-pill",
+   "kind": "status indicator",
+   "t0": 38.9,
+   "t1": 39.967,
+   "geometry": {
+    "pill": [
+     599,
+     436,
+     1324,
+     643
+    ],
+    "size_px": [
+     725,
+     207
+    ],
+    "radius": "full",
+    "icon_px": 47,
+    "icon_left_pad_px": 79,
+    "icon_text_gap_px": 39,
+    "text_cap_px": "33-35",
+    "text_font_px": 47,
+    "shadow": "none (m)",
+    "scale_drift": "-8%/s (m)"
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "pill"
+    },
+    {
+     "hex": "#EAF3FC",
+     "role": "field"
+    },
+    {
+     "hex": "#3C4043",
+     "role": "gradient stop gray (meas #3F4544)"
+    },
+    {
+     "hex": "#4A6FD0",
+     "role": "gradient stop blue (meas #4364C4-#456ECE)"
+    },
+    {
+     "hex": "#A8A6E6",
+     "role": "gradient stop lavender (meas #A5A3E3)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Reviewing your request. / .. / ...",
+     "weight": 500,
+     "size": "47px",
+     "source": "m cap, e weight"
+    },
+    {
+     "text": "Scanning your inbox. / .. / ...",
+     "weight": 500,
+     "size": "47px"
+    }
+   ],
+   "effects": [
+    "background-clip:text gradient sweep gray->blue->lavender (m)",
+    "exit blur 0.8->6.2px + fade (m)"
+   ],
+   "motion": [
+    {
+     "property": "background-position (text gradient)",
+     "duration_ms": 400,
+     "easing": "cubic-bezier(0.2,0,0,1) (e)"
+    },
+    {
+     "property": "dot count",
+     "interval_ms": 200,
+     "easing": "step"
+    },
+    {
+     "property": "message swap",
+     "times_s": [
+      38.95,
+      39.417
+     ],
+     "hold_ms": "450-520"
+    },
+    {
+     "property": "exit blur+opacity",
+     "t0": 39.83,
+     "t1": 39.967
+    }
+   ],
+   "recipe": ".status .t{background:linear-gradient(90deg,#3C4043 0 20%,#4A6FD0 40%,#A8A6E6 60% 100%);background-size:300% 100%;background-clip:text;color:transparent;animation:sweep 400ms cubic-bezier(.2,0,0,1) forwards} @keyframes sweep{to{background-position:100% 0}} restart per message; icon as mask with same gradient.",
+   "trademark": false,
+   "neutral_variant": "Generic copy; draw own magnifier-sparkle glyph."
+  },
+  {
+   "id": "E21",
+   "name": "answer-bubble-sparkle-chip",
+   "kind": "chat bubble",
+   "t0": 39.983,
+   "t1": 42.067,
+   "geometry": {
+    "bubble": [
+     444,
+     267,
+     999,
+     366
+    ],
+    "size_px": [
+     555,
+     99
+    ],
+    "size_dp": [
+     282,
+     50
+    ],
+    "overhang_left_px": 89,
+    "radius_px": "~28",
+    "chip_diameter_px": 67,
+    "chip_dp": 34,
+    "chip_gap_above_bubble_px": 14,
+    "star_px": 28,
+    "px_per_dp": 1.97
+   },
+   "colors": [
+    {
+     "hex": "#FFFFFF",
+     "role": "bubble, chip"
+    },
+    {
+     "hex": "#0B0B0B",
+     "role": "text"
+    },
+    {
+     "hex": "#4C8DF6",
+     "role": "star at 40.0 (e)"
+    },
+    {
+     "hex": "#949EF6",
+     "role": "star at 41.8 (m)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "Your trip is set for March 15 to 22.",
+     "family": "Google Sans Text",
+     "weight": 400,
+     "cap_px": 23,
+     "size": "~32px (16sp)"
+    }
+   ],
+   "effects": [
+    "shot starts blurred, sharp by 40.10 (m)",
+    "star colour drift blue->lavender (m/e)"
+   ],
+   "motion": [
+    {
+     "property": "word append (step)",
+     "word_times_s": {
+      "Your trip is": 39.983,
+      "set": 40.0,
+      "for": 40.1,
+      "March": 40.217,
+      "15": 40.333,
+      "to": 40.433,
+      "22.": 40.55
+     },
+     "mean_interval_ms": 110
+    },
+    {
+     "property": "phone pull-back",
+     "from_px": 1250,
+     "to_px": 870,
+     "duration_ms": 300,
+     "easing": "ease-out (e)"
+    }
+   ],
+   "recipe": "Left-anchored bubble overhanging device; 34dp white chip with 4-point star above; words appended ~110ms.",
+   "trademark": true,
+   "neutral_variant": "Replace 4-point sparkle with 6/8-point asterisk or dot-cluster glyph in accent lavender."
+  },
+  {
+   "id": "E22",
+   "name": "sources-card",
+   "kind": "card",
+   "t0": 40.95,
+   "t1": 42.067,
+   "geometry": {
+    "container": [
+     602,
+     409,
+     1318,
+     660
+    ],
+    "container_px": [
+     716,
+     251
+    ],
+    "container_radius_px": "~48 (e)",
+    "header_h_px": 46,
+    "inner_card": [
+     616,
+     496,
+     1303,
+     644
+    ],
+    "inner_px": [
+     687,
+     148
+    ],
+    "inner_radius_px": "~40 (e)",
+    "inset_px": 14,
+    "link_icon_px": 27,
+    "logo_px": 42
+   },
+   "colors": [
+    {
+     "hex": "#EBEFF8",
+     "role": "frosted container"
+    },
+    {
+     "hex": "#FFFFFF",
+     "role": "inner row"
+    },
+    {
+     "hex": "#3E4348",
+     "role": "link icon"
+    },
+    {
+     "hex": "#181D22",
+     "role": "'3 sources'"
+    },
+    {
+     "hex": "#3963AA",
+     "role": "'View All' (AA; ~#0B57D0)"
+    },
+    {
+     "hex": "#181818",
+     "role": "title"
+    },
+    {
+     "hex": "#444746",
+     "role": "meta (e)"
+    }
+   ],
+   "typography": [
+    {
+     "text": "3 sources",
+     "weight": 500,
+     "cap_px": 20,
+     "size": "~28px (14sp)"
+    },
+    {
+     "text": "View All",
+     "weight": 500,
+     "cap_px": 21,
+     "color": "link blue"
+    },
+    {
+     "text": "Booking Confirmation: Your upcom...",
+     "weight": 500,
+     "cap_px": 22,
+     "size": "~31px (16sp)",
+     "overflow": "ellipsis"
+    },
+    {
+     "text": "Denali Airways reservations • 11:35 AM",
+     "weight": 400,
+     "cap_px": 17,
+     "size": "~24px (12sp)"
+    }
+   ],
+   "effects": [
+    "frosted translucency + backdrop blur (e)"
+   ],
+   "motion": [
+    {
+     "property": "container opacity+blur",
+     "t0": 40.95,
+     "duration_ms": 150
+    },
+    {
+     "property": "inner translateY",
+     "px": 43,
+     "t0": 41.1,
+     "t1": 41.53,
+     "duration_ms": 430,
+     "easing": "cubic-bezier(0.05,0.7,0.1,1) (e)"
+    },
+    {
+     "property": "content opacity/blur",
+     "t0": 41.1,
+     "t1": 41.63,
+     "duration_ms": 500
+    },
+    {
+     "property": "layout push of answer bubble",
+     "px": -130,
+     "t0": 40.917,
+     "t1": 41.467,
+     "duration_ms": 500,
+     "easing": "cubic-bezier(0.10,0.20,0.10,1.00) (m-fit)"
+    }
+   ],
+   "recipe": ".sources{border-radius:24dp;padding:7dp;background:rgb(255 255 255/.62);backdrop-filter:blur(20px)} header flex space-between; .source-row{border-radius:20dp;background:#fff;padding:14dp 16dp;grid 24dp 1fr}.",
+   "trademark": true,
+   "neutral_variant": "Generic envelope glyph in accent instead of M logo."
+  },
+  {
+   "id": "E23",
+   "name": "window-handoffs",
+   "kind": "transition",
+   "t0": 30.917,
+   "t1": 42.083,
+   "geometry": {},
+   "colors": [],
+   "typography": [],
+   "effects": [
+    "in: voice pill blur-crossfade to card (3 frames)",
+    "out: hard cut at 42.083 to full-bleed sky->green gradient with white blurred stroke (s09)"
+   ],
+   "motion": [],
+   "recipe": "Short blur crossfade in; hard cut out on motion.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  }
+ ],
+ "palette": [
+  {
+   "name": "canvas",
+   "hex": "#FFFFFF",
+   "role": "background"
+  },
+  {
+   "name": "bezel",
+   "hex": "#ECF1F5",
+   "role": "device shell"
+  },
+  {
+   "name": "ink",
+   "hex": "#0B0B0B",
+   "role": "bubble text"
+  },
+  {
+   "name": "ink-ui",
+   "hex": "#1F1F1F",
+   "role": "UI primary text (e)"
+  },
+  {
+   "name": "ink-secondary",
+   "hex": "#444746",
+   "role": "secondary text (e; meas #404444)"
+  },
+  {
+   "name": "ink-tertiary",
+   "hex": "#5F6368",
+   "role": "snippet/placeholder (e)"
+  },
+  {
+   "name": "comet-head",
+   "hex": "#F8F8FA",
+   "role": "comet disc"
+  },
+  {
+   "name": "comet-lavender",
+   "hex": "#A0A0F8",
+   "role": "trail near head"
+  },
+  {
+   "name": "comet-blue",
+   "hex": "#3388DC",
+   "role": "trail body"
+  },
+  {
+   "name": "comet-tail",
+   "hex": "#3370C8",
+   "role": "oldest trail"
+  },
+  {
+   "name": "call-purple",
+   "hex": "#B573DF",
+   "role": "call aura start"
+  },
+  {
+   "name": "call-magenta",
+   "hex": "#DD73BF",
+   "role": "call aura mid"
+  },
+  {
+   "name": "call-pink",
+   "hex": "#EC6996",
+   "role": "call aura end"
+  },
+  {
+   "name": "call-lilac-edge",
+   "hex": "#DBBDF2",
+   "role": "aura edge"
+  },
+  {
+   "name": "call-red-glow",
+   "hex": "#C8333B",
+   "role": "under-glow over photo"
+  },
+  {
+   "name": "mail-bg",
+   "hex": "#E1EAF3",
+   "role": "mail app background"
+  },
+  {
+   "name": "surface",
+   "hex": "#F6FAFD",
+   "role": "fields/cards"
+  },
+  {
+   "name": "live-mint",
+   "hex": "#D8FCFA",
+   "role": "Live gradient upper-left"
+  },
+  {
+   "name": "live-sky",
+   "hex": "#CCE4FA",
+   "role": "Live gradient upper-right"
+  },
+  {
+   "name": "aura-sky",
+   "hex": "#C0E2FD",
+   "role": "bottom-left aura"
+  },
+  {
+   "name": "aura-periwinkle",
+   "hex": "#A8BDFC",
+   "role": "S8 screen aura"
+  },
+  {
+   "name": "aura-lavender",
+   "hex": "#B9BAFB",
+   "role": "S10 screen aura"
+  },
+  {
+   "name": "aura-lavender-deep",
+   "hex": "#BEC6F7",
+   "role": "greeting backdrop"
+  },
+  {
+   "name": "greeting-blue",
+   "hex": "#4767CC",
+   "role": "headline ink at peak"
+  },
+  {
+   "name": "status-field",
+   "hex": "#EAF3FC",
+   "role": "S9 background"
+  },
+  {
+   "name": "shimmer-gray",
+   "hex": "#3C4043",
+   "role": "status gradient stop 1 (e)"
+  },
+  {
+   "name": "shimmer-blue",
+   "hex": "#4A6FD0",
+   "role": "status gradient stop 2 (e)"
+  },
+  {
+   "name": "shimmer-lavender",
+   "hex": "#A8A6E6",
+   "role": "status gradient stop 3 (e)"
+  },
+  {
+   "name": "sparkle-lavender",
+   "hex": "#949EF6",
+   "role": "answer sparkle at rest"
+  },
+  {
+   "name": "sources-frost",
+   "hex": "#EBEFF8",
+   "role": "sources container"
+  },
+  {
+   "name": "link-blue",
+   "hex": "#0B57D0",
+   "role": "View All (e; meas #3963AA)"
+  },
+  {
+   "name": "unread-blue",
+   "hex": "#185BB9",
+   "role": "unread dot"
+  },
+  {
+   "name": "danger-red",
+   "hex": "#B3261E",
+   "role": "close X (e; meas #9F232B)"
+  },
+  {
+   "name": "icon-grey",
+   "hex": "#44474A",
+   "role": "mic glyph"
+  },
+  {
+   "name": "home-bar",
+   "hex": "#1E1F20",
+   "role": "gesture bar"
+  }
+ ],
+ "motion_tokens": [
+  {
+   "name": "settle-tilt",
+   "duration_ms": "420-900",
+   "easing": "cubic-bezier(0.2,0,0,1) (e)",
+   "used_for": "card/phone entrance from rotateY/X"
+  },
+  {
+   "name": "radius-collapse",
+   "duration_ms": 120,
+   "easing": "cubic-bezier(0.4,0,1,1) (e)",
+   "used_for": "card -> post image morph"
+  },
+  {
+   "name": "comet-draw",
+   "duration_ms": 550,
+   "easing": "cubic-bezier(0.30,0.40,0.40,0.80) (m-fit)",
+   "used_for": "circling stroke + head"
+  },
+  {
+   "name": "sheet-rise",
+   "duration_ms": 450,
+   "easing": "cubic-bezier(0.10,0.10,0.00,1.00) (m-fit)",
+   "used_for": "result sheet"
+  },
+  {
+   "name": "content-fade",
+   "duration_ms": 130,
+   "easing": "linear",
+   "used_for": "sheet text fade-in"
+  },
+  {
+   "name": "hue-shift",
+   "duration_ms": 380,
+   "easing": "linear (e)",
+   "used_for": "call aura purple->pink"
+  },
+  {
+   "name": "photo-crossfade",
+   "duration_ms": 217,
+   "easing": "ease-in-out (e)",
+   "used_for": "aura -> photo"
+  },
+  {
+   "name": "push-zoom",
+   "duration_ms": 700,
+   "easing": "cubic-bezier(0.30,0.30,0.00,0.90) (m-fit)",
+   "used_for": "camera push-in at mail cut"
+  },
+  {
+   "name": "container-transform",
+   "duration_ms": 283,
+   "easing": "emphasized: (0.3,0,0.8,0.15)->(0.05,0.7,0.1,1) (e)",
+   "used_for": "field -> full surface"
+  },
+  {
+   "name": "dip-to-white",
+   "duration_ms": "250+170",
+   "easing": "ease-in / ease-out (e)",
+   "used_for": "S5->S6"
+  },
+  {
+   "name": "word-blur-reveal",
+   "duration_ms": "350 (+50 stagger)",
+   "easing": "cubic-bezier(0.2,0,0,1) (e)",
+   "used_for": "greeting words"
+  },
+  {
+   "name": "ink-shift",
+   "duration_ms": 600,
+   "easing": "ease-in-out (e)",
+   "used_for": "headline blue -> ink"
+  },
+  {
+   "name": "type-word-user",
+   "duration_ms": 150,
+   "easing": "step",
+   "used_for": "transcript typing (mean interval)"
+  },
+  {
+   "name": "type-word-ai",
+   "duration_ms": 110,
+   "easing": "step",
+   "used_for": "answer typing (mean interval)"
+  },
+  {
+   "name": "blur-dissolve-out",
+   "duration_ms": 380,
+   "easing": "cubic-bezier(0.3,0,0.8,0.15) (e)",
+   "used_for": "outgoing layer"
+  },
+  {
+   "name": "blur-dissolve-in",
+   "duration_ms": 100,
+   "easing": "ease-out (e)",
+   "used_for": "incoming pill"
+  },
+  {
+   "name": "shimmer-sweep",
+   "duration_ms": 400,
+   "easing": "cubic-bezier(0.2,0,0,1) (e)",
+   "used_for": "status text gradient"
+  },
+  {
+   "name": "dot-tick",
+   "duration_ms": 200,
+   "easing": "step",
+   "used_for": "status dots"
+  },
+  {
+   "name": "status-hold",
+   "duration_ms": "450-520",
+   "easing": "-",
+   "used_for": "per status message"
+  },
+  {
+   "name": "layout-push",
+   "duration_ms": 500,
+   "easing": "cubic-bezier(0.10,0.20,0.10,1.00) (m-fit) ~ (0.05,0.7,0.1,1)",
+   "used_for": "bubble pushed up by card"
+  },
+  {
+   "name": "card-rise",
+   "duration_ms": 430,
+   "easing": "cubic-bezier(0.05,0.7,0.1,1) (e)",
+   "used_for": "sources row entrance"
+  },
+  {
+   "name": "camera-drift",
+   "duration_ms": "continuous",
+   "easing": "linear 2-3%/s scale",
+   "used_for": "every device shot after settle"
+  }
+ ],
+ "components": [
+  {
+   "name": "tilt-settle-card",
+   "purpose": "Card or device entering from a 3D rotateY/X tilt and settling flat with ease-out"
+  },
+  {
+   "name": "shape-match-cut",
+   "purpose": "Shrink element and collapse radius into a target rect for a match cut"
+  },
+  {
+   "name": "device-frame",
+   "purpose": "Light-shell phone: screen radius, status bar, punch-hole, home bar, edge-fade masks"
+  },
+  {
+   "name": "comet-circle-select",
+   "purpose": "SVG path draw with white head and lavender->blue trail circling a subject"
+  },
+  {
+   "name": "selection-brackets-glow",
+   "purpose": "Four rounded corner brackets with outer spectrum glow and outside scrim"
+  },
+  {
+   "name": "result-sheet",
+   "purpose": "Bottom sheet with handle, query field, tabs, summary header, body and media; decelerating rise"
+  },
+  {
+   "name": "call-pill-controls",
+   "purpose": "Translucent white stadium buttons with labels underneath"
+  },
+  {
+   "name": "aura-gradient-field",
+   "purpose": "Animated blurred radial-blob backdrop with hue drift (cool or warm)"
+  },
+  {
+   "name": "inbox-row",
+   "purpose": "Mail list item with avatar, sender, count, time, unread dot, subject, snippet, star, attachment chip"
+  },
+  {
+   "name": "field-to-surface-transform",
+   "purpose": "Container transform from pill search field to full-screen surface, height-first"
+  },
+  {
+   "name": "mode-header-label",
+   "purpose": "Centred wave glyph + mode label"
+  },
+  {
+   "name": "word-blur-reveal",
+   "purpose": "Per-word blur/opacity stagger with optional ink colour shift"
+  },
+  {
+   "name": "listening-indicator",
+   "purpose": "Three pulsing dots + label"
+  },
+  {
+   "name": "transcript-bubble",
+   "purpose": "Right-anchored user bubble, grows leftward, word-step typing, breaks out of device"
+  },
+  {
+   "name": "answer-bubble",
+   "purpose": "Left-anchored AI bubble with sparkle chip, faster word-step typing"
+  },
+  {
+   "name": "voice-control-buttons",
+   "purpose": "Pair of 64dp circular buttons (mic grey, close red)"
+  },
+  {
+   "name": "blur-dissolve",
+   "purpose": "Outgoing blur+fade with incoming blur-to-sharp element"
+  },
+  {
+   "name": "status-shimmer-pill",
+   "purpose": "White pill with icon and gradient-sweep text, cycling messages with dot counter"
+  },
+  {
+   "name": "sources-card",
+   "purpose": "Frosted container with 'N sources / View all' header and inner white rows; rises and pushes content up"
+  },
+  {
+   "name": "camera-drift",
+   "purpose": "Wrapper applying continuous slow scale drift after an entrance"
+  }
+ ],
+ "reference_frames": [
+  "work/s08-visual-and-voice/ref/s08_01_aurora_card_tilt_f1858_t30.967.png",
+  "work/s08-visual-and-voice/ref/s08_02_circle_stroke_comet_f1893_t31.550.png",
+  "work/s08-visual-and-voice/ref/s08_03_lens_selection_result_f1970_t32.833.png",
+  "work/s08-visual-and-voice/ref/s08_04_call_controls_gradient_f1995_t33.250.png",
+  "work/s08-visual-and-voice/ref/s08_05_mail_inbox_ask_field_f2047_t34.117.png",
+  "work/s08-visual-and-voice/ref/s08_06_greeting_headline_f2231_t37.183.png",
+  "work/s08-visual-and-voice/ref/s08_07_transcript_bubble_f2300_t38.333.png",
+  "work/s08-visual-and-voice/ref/s08_08_answer_sources_card_f2510_t41.833.png"
+ ]
+}

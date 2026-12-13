@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Energy · light, colour and motion as signals of AI activity</title>
+  <meta name="description" content="An unofficial, from-scratch study of a 50-second AI product film: every shot rebuilt in HTML, CSS and canvas, plus an open design skill for coding agents.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://energy.daishuge.win/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Energy">
+  <meta property="og:title" content="Energy · light, colour and motion as signals of AI activity">
+  <meta property="og:description" content="A 50-second AI product film, measured at 60 fps and rebuilt from scratch, plus a design skill for coding agents.">
+  <meta property="og:url" content="https://energy.daishuge.win/">
+  <meta property="og:image" content="https://energy.daishuge.win/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A prompt pill reading Ask C, outlined by a comet of coloured light on black.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Energy · light, colour and motion as signals of AI activity">
+  <meta name="twitter:description" content="A 50-second AI product film, measured at 60 fps and rebuilt from scratch, plus a design skill for coding agents.">
+  <meta name="twitter:image" content="https://energy.daishuge.win/assets/og.png">
+  <link rel="icon" href="/assets/energy/c-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/energy/fonts/GoogleSansFlex-latin.lite.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/posters/01-spectral-night-hero.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="/assets/energy/energy-fonts.css">
+  <link rel="stylesheet" href="/assets/energy/energy.css">
+  <link rel="stylesheet" href="/assets/stage.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/scenes/css/01-spectral-night.css">
+  <script type="module" src="/assets/site.js"></script>
+  <script type="module" src="/assets/home.js"></script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="site home">
+  <header data-site-header></header>
+  <main id="main">
+
+    <section class="home-hero" aria-label="Opening shot, rendered live">
+      <div class="home-hero__clip">
+        <div class="home-hero__frame" role="img" aria-label="A comet of coloured light circles a prompt pill that reads Ask C, on black. This is scene 01 of the rebuild, drawn live in the browser.">
+          <img class="home-hero__poster" src="/assets/posters/01-spectral-night-hero.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high">
+          <div class="home-hero__stage" id="hero-stage"></div>
+        </div>
+      </div>
+      <div class="home-hero__bar">
+        <a class="home-hero__tag" href="/scenes/01-spectral-night.html">Scene 01, live <span class="site-num" data-hero-tc>00:00.000</span></a>
+        <button class="home-hero__toggle" type="button" data-hero-toggle aria-label="Pause animation" hidden>
+          <svg class="site-i i-pause" viewBox="0 -960 960 960" aria-hidden="true"><path d="M640-200q-33 0-56.5-23.5T560-280v-400q0-33 23.5-56.5T640-760q33 0 56.5 23.5T720-680v400q0 33-23.5 56.5T640-200Zm-320 0q-33 0-56.5-23.5T240-280v-400q0-33 23.5-56.5T320-760q33 0 56.5 23.5T400-680v400q0 33-23.5 56.5T320-200Z"/></svg>
+          <svg class="site-i i-play" viewBox="0 -960 960 960" aria-hidden="true"><path d="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="home-intro site-wrap" aria-labelledby="home-title">
+      <div class="home-intro__text">
+        <h1 class="home-h1" id="home-title">Light, colour and motion as signals of AI activity</h1>
+        <p class="home-lede">Energy is an unofficial study of a 50-second AI product film. Every shot was measured at 60 fps and rebuilt from scratch in HTML, CSS and canvas. The rules behind it are written up as a design skill that coding agents can follow.</p>
+        <div class="home-actions">
+          <a class="site-btn site-btn--primary" href="/film"><svg class="site-i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Z"/></svg>Play the rebuild</a>
+          <a class="site-btn" href="#skill">Get the skill</a>
+        </div>
+      </div>
+      <dl class="home-facts">
+        <div><dt>Source</dt><dd>One 50 s film, 3,001 frames at 60 fps, 55 shots</dd></div>
+        <div><dt>Rebuild</dt><dd>9 scenes, each diffed against the source frame by frame</dd></div>
+        <div><dt>Skill</dt><dd>SKILL.md, 11 references, energy.css, energy.js, energy-fx.js, tokens.json</dd></div>
+        <div><dt>Left out</dt><dd>Google logos, product names in the rebuild, film frames, network requests</dd></div>
+      </dl>
+    </section>
+
+    <section class="home-section site-wrap" aria-labelledby="film-title">
+      <div class="home-head">
+        <h2 class="home-h2" id="film-title">The film, in nine chapters</h2>
+        <p class="home-sub">All 50 seconds play as one timeline. Each frame is computed from the clock, so any of the 3,001 frames can be paused on and compared.</p>
+        <a class="home-more" href="/film">Play all 50 seconds<svg class="site-i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/></svg></a>
+      </div>
+      <ol class="home-chapters">
+        <li><a href="/film?t=0"><img src="/assets/posters/01-spectral-night.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>01</b> Spectral night</span><span class="home-ch__m site-num">0.000–4.367 s · Night</span></a></li>
+        <li><a href="/film?t=4.367"><img src="/assets/posters/02-brand-c.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>02</b> Brand C</span><span class="home-ch__m site-num">4.367–9.600 s · Paper</span></a></li>
+        <li><a href="/film?t=9.617"><img src="/assets/posters/03-component-cloud.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>03</b> Component cloud</span><span class="home-ch__m site-num">9.617–14.850 s · Navy</span></a></li>
+        <li><a href="/film?t=14.85"><img src="/assets/posters/04-ember-colour-field.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>04</b> Ember to colour field</span><span class="home-ch__m site-num">14.850–18.650 s · Ember, Field</span></a></li>
+        <li><a href="/film?t=18.65"><img src="/assets/posters/05-underglow-lineup.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>05</b> Underglow lineup</span><span class="home-ch__m site-num">18.650–21.400 s · Underglow</span></a></li>
+        <li><a href="/film?t=21.4"><img src="/assets/posters/06-teal-agentic.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>06</b> Teal agent</span><span class="home-ch__m site-num">21.400–27.800 s · Teal</span></a></li>
+        <li><a href="/film?t=27.8"><img src="/assets/posters/07-light-search.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>07</b> Light search</span><span class="home-ch__m site-num">27.800–30.917 s · Light</span></a></li>
+        <li><a href="/film?t=30.917"><img src="/assets/posters/08-lavender-voice.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>08</b> Lavender voice</span><span class="home-ch__m site-num">30.917–42.083 s · Lavender</span></a></li>
+        <li><a href="/film?t=42.083"><img src="/assets/posters/09-parade-end.webp" alt="" width="960" height="540" loading="lazy" decoding="async"><span class="home-ch__t"><b>09</b> Parade and end mark</span><span class="home-ch__m site-num">42.083–50.000 s · Paper</span></a></li>
+      </ol>
+    </section>
+
+    <section class="home-section site-wrap" aria-labelledby="modes-title">
+      <div class="home-head">
+        <h2 class="home-h2" id="modes-title">Nine surfaces</h2>
+        <p class="home-sub">Dark grounds mean the system is thinking or working. Light grounds are for asking and answering. Paper carries the brand. The film only switches family on a hard cut, with motion still running. Each tile below is the real <code>.ge-mode-*</code> class.</p>
+      </div>
+      <ul class="home-modes">
+        <li class="ge-mode-night"><span class="home-mode__name">Night</span><span class="home-mode__use">No surfaces. Light is the only ink.</span><span aria-hidden="true" class="home-mode__pill home-mode__pill--line">Ask C</span><span class="home-mode__hex site-num" data-hex></span></li>
+        <li class="ge-mode-paper"><span class="home-mode__name">Paper</span><span class="home-mode__use">White ground for the mark and the icon parade.</span><span aria-hidden="true" class="home-mode__pill">Ask C</span><span class="home-mode__hex site-num" data-hex></span></li>
+        <li class="ge-mode-navy"><span class="home-mode__name">Navy</span><span class="home-mode__use">Component cloud on black, navy containers.</span><span aria-hidden="true" class="home-mode__pill">Ask C</span><span class="home-mode__hex site-num" data-hex></span></li>
+        <li class="ge-mode-ember"><span class="home-mode__name">Ember</span><span class="home-mode__use">Halftone glow behind a glass prompt bar.</span><span aria-hidden="true" class="home-mode__pill">Ask C</span><span class="home-mode__hex site-num" data-hex></span></li>
+        <li class="ge-mode-field"><span class="home-mode__name">Field</span><span class="home-mode__use">A flat key hue under each result photo.</span><span class="home-mode__fields" aria-hidden="true"><i class="ge-mode-field"></i><i class="ge-mode-field ge-field--red"></i><i class="ge-mode-field ge-field--lilac"></i></span><span class="home-mode__hex site-num" data-hex></span></li>
+        <li class="ge-mode-underglow"><span class="home-mode__name">Underglow</span><span class="home-mode__use">Near-black slabs, lit from below.</span><span aria-hidden="true" class="home-mode__pill home-mode__pill--under">Ask C</span><span class="home-mode__hex site-num" data-hex></span></li>
+        <li class="ge-mode-teal"><span class="home-mode__name">Teal</span><span class="home-mode__use">Agent tasks and progress on teal-black.</span><span aria-hidden="true" class="home-mode__pill">Ask C</span><span class="home-mode__hex site-num" data-hex></span></li>
+        <li class="ge-mode-light"><span class="home-mode__name">Light</span><span class="home-mode__use">Search on white, edges lit in spectrum.</span><span aria-hidden="true" class="home-mode__pill home-mode__pill--edge">Ask C</span><span class="home-mode__hex site-num" data-hex></span></li>
+        <li class="ge-mode-lavender"><span class="home-mode__name">Lavender</span><span class="home-mode__use">Voice and answers over a pastel aura.</span><span aria-hidden="true" class="home-mode__pill">Ask C</span><span class="home-mode__hex site-num" data-hex></span></li>
+      </ul>
+    </section>
+
+    <section class="home-section site-wrap" aria-labelledby="rules-title">
+      <div class="home-head">
+        <h2 class="home-h2" id="rules-title">What the film does with light</h2>
+        <p class="home-sub">Twelve of the nineteen principles in the analysis. Each timecode opens the rebuild at the moment that shows it.</p>
+      </div>
+      <ol class="home-rules">
+        <li><div><h3>Light is the only ink</h3><p>On dark grounds a control has no fill or outline until moving light touches it.</p></div><a class="site-num" href="/film?t=2.5" aria-label="See it at 2.500 seconds">2.500 s</a></li>
+        <li><div><h3>Glow is state</h3><p>Idle is unlit. Working means moving light. When it finishes, a 2 to 3 px rim lingers for about 450 ms, then fades.</p></div><a class="site-num" href="/film?t=13.5" aria-label="See it at 13.500 seconds">13.500 s</a></li>
+        <li><div><h3>Hue is bound to angle</h3><p>Red sits at the top of a card, green on the right, blue below. A moving mask reveals the fixed hue map; the hues never cycle.</p></div><a class="site-num" href="/film?t=29.5" aria-label="See it at 29.500 seconds">29.500 s</a></li>
+        <li><div><h3>Light comes from below</h3><p>Surfaces are lit by a strip under their baseline, and auras pool at the bottom of screens.</p></div><a class="site-num" href="/film?t=20.9" aria-label="See it at 20.900 seconds">20.900 s</a></li>
+        <li><div><h3>One hue wheel, never grey</h3><p>Blends travel around the wheel at high chroma, through teal, lime, orange, pink and violet.</p></div><a class="site-num" href="/film?t=7" aria-label="See it at 7.000 seconds">7.000 s</a></li>
+        <li><div><h3>Crisp edge, soft inside</h3><p>Resting edges are 2 to 4 px of antialiasing. Softness comes from internal blends, motion smear or defocus.</p></div><a class="site-num" href="/film?t=6" aria-label="See it at 6.000 seconds">6.000 s</a></li>
+        <li><div><h3>Colour grows from the centre</h3><p>A new state floods out from a press point, and the old colour survives as a rim.</p></div><a class="site-num" href="/film?t=13.1" aria-label="See it at 13.100 seconds">13.100 s</a></li>
+        <li><div><h3>Shape is a status channel</h3><p>Loaders morph from cookie to rounded square to pebble in 100 ms, then idle at 20° per second.</p></div><a class="site-num" href="/film?t=26.2" aria-label="See it at 26.200 seconds">26.200 s</a></li>
+        <li><div><h3>Results arrive as colour fields</h3><p>An image develops from a flat fog colour on a field of its own key hue, near parts first, while its corners tighten.</p></div><a class="site-num" href="/film?t=17.3" aria-label="See it at 17.300 seconds">17.300 s</a></li>
+        <li><div><h3>Cut on motion</h3><p>Shots enter already moving and settle with a 150 to 330 ms time constant. Exits speed up into a hard cut.</p></div><a class="site-num" href="/film?t=4.2" aria-label="See it at 4.200 seconds">4.200 s</a></li>
+        <li><div><h3>The camera never bounces</h3><p>Pans are critically damped springs. Only shapes overshoot, never the camera or the layout.</p></div><a class="site-num" href="/film?t=11.8" aria-label="See it at 11.800 seconds">11.800 s</a></li>
+        <li><div><h3>AI output develops, user input pops</h3><p>Machine text resolves through blur and an ink shift. The user's words appear at once, about 150 ms apart.</p></div><a class="site-num" href="/film?t=37.6" aria-label="See it at 37.600 seconds">37.600 s</a></li>
+      </ol>
+    </section>
+
+    <section class="home-section site-wrap" aria-labelledby="ref-title">
+      <div class="home-head">
+        <h2 class="home-h2" id="ref-title">Reference</h2>
+      </div>
+      <div class="home-refs">
+        <a class="home-ref" href="/components">
+          <span class="home-ref__demo home-ref__demo--comet ge-mode-night" aria-hidden="true">
+            <span class="ge-prompt-pill ge-prompt-pill--comet ge-comet-border ge-anim-comet home-ref__pill"><span class="ge-comet-border__glow"></span><span class="ge-prompt-pill__lead"><svg class="ge-icon" viewBox="0 -960 960 960"><path d="M440-440H240q-17 0-28.5-11.5T200-480q0-17 11.5-28.5T240-520h200v-200q0-17 11.5-28.5T480-760q17 0 28.5 11.5T520-720v200h200q17 0 28.5 11.5T760-480q0 17-11.5 28.5T720-440H520v200q0 17-11.5 28.5T480-200q-17 0-28.5-11.5T440-240v-200Z"/></svg></span><span class="ge-prompt-pill__text">Describe what you need</span></span>
+          </span>
+          <span class="home-ref__t">Components</span>
+          <span class="home-ref__d">Live specimens of every piece, from the comet pill to the split progress bar.</span>
+        </a>
+        <a class="home-ref" href="/tokens">
+          <span class="home-ref__demo home-ref__demo--tokens" aria-hidden="true"><span class="home-ref__wheel"></span><span class="home-ref__stops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+          <span class="home-ref__t">Tokens</span>
+          <span class="home-ref__d">Every colour, radius, duration and curve, with the frame it was measured on.</span>
+        </a>
+        <a class="home-ref" href="/motion">
+          <span class="home-ref__demo home-ref__demo--motion" aria-hidden="true">
+            <span class="home-ease" style="--e: var(--ge-ease-settle)"><i></i><b>settle</b></span>
+            <span class="home-ease" style="--e: var(--ge-ease-settle-camera)"><i></i><b>settleCamera</b></span>
+            <span class="home-ease" style="--e: var(--ge-ease-emphasized-decel)"><i></i><b>emphasizedDecel</b></span>
+            <span class="home-ease" style="--e: var(--ge-ease-push)"><i></i><b>push</b></span>
+            <span class="home-ease" style="--e: var(--ge-ease-accelerate-into-cut)"><i></i><b>accelerateIntoCut</b></span>
+          </span>
+          <span class="home-ref__t">Motion</span>
+          <span class="home-ref__d">Five curves, the springs, and the cadences: 50 ms per character, 110 ms per AI word.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="home-section site-wrap home-skill" id="skill" aria-labelledby="skill-title">
+      <div class="home-head">
+        <h2 class="home-h2" id="skill-title">Use it in your own work</h2>
+        <p class="home-sub">The skill is one folder with no build step. Your agent reads <code>SKILL.md</code> first and opens a reference file only when the task needs it.</p>
+      </div>
+      <div class="home-install">
+        <div class="home-cmd"><span class="home-cmd__k">Get it</span><code>git clone https://github.com/daishuge/google-energy-design</code><button class="home-copy" type="button" aria-label="Copy the clone command">Copy</button></div>
+        <div class="home-cmd"><span class="home-cmd__k">Claude Code</span><code>cp -r google-energy-design/skill/google-energy-design ~/.claude/skills/</code><button class="home-copy" type="button" aria-label="Copy the Claude Code install command">Copy</button></div>
+        <div class="home-cmd"><span class="home-cmd__k">Codex</span><code>cp -r google-energy-design/skill/google-energy-design ~/.codex/skills/</code><button class="home-copy" type="button" aria-label="Copy the Codex install command">Copy</button></div>
+        <div class="home-cmd"><span class="home-cmd__k">Other agents</span><code>Read google-energy-design/SKILL.md and follow it.</code><button class="home-copy" type="button" aria-label="Copy the prompt for other agents">Copy</button></div>
+      </div>
+      <div class="home-actions">
+        <a class="site-btn site-btn--primary" href="/downloads/google-energy-design-skill.zip" download><svg class="site-i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-337q-8 0-15-2.5t-13-8.5L308-492q-12-12-11.5-28t11.5-28q12-12 28.5-12.5T365-549l75 75v-286q0-17 11.5-28.5T480-800q17 0 28.5 11.5T520-760v286l75-75q12-12 28.5-11.5T652-548q11 12 11.5 28T652-492L508-348q-6 6-13 8.5t-15 2.5ZM240-160q-33 0-56.5-23.5T160-240v-80q0-17 11.5-28.5T200-360q17 0 28.5 11.5T240-320v80h480v-80q0-17 11.5-28.5T760-360q17 0 28.5 11.5T800-320v80q0 33-23.5 56.5T720-160H240Z"/></svg>Download the skill (.zip)</a>
+        <a class="site-btn" href="https://github.com/daishuge/google-energy-design" rel="noopener">GitHub<svg class="site-i site-i--ext" viewBox="0 -960 960 960" aria-hidden="true"><path d="M640-624 284-268q-11 11-28 11t-28-11q-11-11-11-28t11-28l356-356H280q-17 0-28.5-11.5T240-720q0-17 11.5-28.5T280-760h400q17 0 28.5 11.5T720-720v400q0 17-11.5 28.5T680-280q-17 0-28.5-11.5T640-320v-304Z"/></svg></a>
+        <a class="site-btn" href="/skill">Install guide</a>
+      </div>
+    </section>
+
+  </main>
+  <footer data-site-footer></footer>
+</body>
+</html>

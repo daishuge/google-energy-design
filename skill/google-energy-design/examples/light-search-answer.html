@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light search and answer · Energy starter</title>
+  <!-- Paths: this starter lives in examples/ beside ../assets/. In your project, put the page next to
+       your copy of assets/ and change every "../assets/" to "assets/" here and in the .js import. -->
+  <link rel="icon" href="../assets/c-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/energy-fonts.css">
+  <link rel="stylesheet" href="../assets/energy.css">
+  <style>
+    /* Light mode: white, near-monochrome UI. Colour only arrives as spectral light on edges
+       while something is working; at rest everything is quiet. */
+    html, body { margin: 0; min-height: 100%; }
+    body { min-height: 100vh; display: flex; justify-content: center; }
+    .page { width: min(720px, 92vw); padding: clamp(48px, 12vh, 120px) 0 64px; display: grid; gap: 40px; justify-items: center; }
+    .brand { font-size: clamp(44px, 8vw, 64px); }
+    .search { --ge-h: 60px; width: 100%; }
+    .search .ge-prompt-pill__lead { color: var(--ge-ink-2); }
+    .search .ge-prompt-pill__trail { color: var(--ge-ink-2); }
+    .answer { width: 100%; display: grid; gap: 7px; justify-items: start; }
+    .answer .ge-chat-bubble { --ge-bubble-w: 100%; margin: 0; }
+    .answer .ge-sources-card { --ge-sources-w: min(420px, 100%); margin-top: 14px; }
+    .replay { justify-self: center; }
+    .replay[hidden] { display: none; }
+  </style>
+</head>
+<body class="ge-mode-light">
+  <main class="page">
+    <div class="ge-wordmark brand" role="img" aria-label="Cameron">Cameron</div>
+
+    <div class="ge-prompt-pill ge-prompt-pill--light ge-edge-light search" role="search">
+      <span class="ge-prompt-pill__lead" data-icon="search"></span>
+      <span class="ge-prompt-pill__text">Ask anything</span>
+      <span class="ge-prompt-pill__trail">
+        <span data-icon="mic"></span>
+        <span class="ge-mode-chip"><span class="spark-slot"></span>C Mode</span>
+      </span>
+    </div>
+
+    <section class="answer" aria-live="polite">
+      <span class="ge-sparkle-chip spark-slot"></span>
+      <p class="ge-chat-bubble ge-chat-bubble--answer"></p>
+      <div class="ge-sources-card">
+        <div class="ge-sources-card__head"><span data-icon="link"></span>3 sources<a href="#" class="ge-sources-card__more">View all</a></div>
+        <div class="ge-sources-card__row"><span class="ge-sources-card__icon" data-icon="flight"></span><span class="ge-sources-card__title">Northstar Air · Flight confirmation</span><span class="ge-sources-card__meta">Mail · Fairbanks, March 15</span></div>
+        <div class="ge-sources-card__row"><span class="ge-sources-card__icon" data-icon="hotel"></span><span class="ge-sources-card__title">Trailhead · Lodge booking, 7 nights</span><span class="ge-sources-card__meta">Mail · March 15 to 22</span></div>
+        <div class="ge-sources-card__row"><span class="ge-sources-card__icon" data-icon="mail"></span><span class="ge-sources-card__title">Packing list</span><span class="ge-sources-card__meta">Mail · Thermal layers, red parka, boots</span></div>
+      </div>
+    </section>
+
+    <button class="ge-pill-button ge-pill-button--primary replay" type="button" hidden>Replay</button>
+  </main>
+  <script type="module" src="light-search-answer.js"></script>
+</body>
+</html>

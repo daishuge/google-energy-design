@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The skill · Energy</title>
+  <meta name="description" content="Google Energy Design (unofficial study, not affiliated with Google) as an agent skill: drop one folder into Claude Code, Codex or any agent and it designs UI in the light, colour and motion language of the AI era.">
+  <link rel="canonical" href="https://energy.daishuge.win/skill">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Energy">
+  <meta property="og:title" content="The skill · Energy">
+  <meta property="og:description" content="Google Energy Design (unofficial study, not affiliated with Google) as an agent skill: drop one folder into Claude Code, Codex or any agent and it designs UI in the light, colour and motion language of the AI era.">
+  <meta property="og:url" content="https://energy.daishuge.win/skill">
+  <meta property="og:image" content="https://energy.daishuge.win/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A prompt pill reading Ask C, outlined by a comet of coloured light on black.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The skill · Energy">
+  <meta name="twitter:description" content="Google Energy Design (unofficial study, not affiliated with Google) as an agent skill: drop one folder into Claude Code, Codex or any agent and it designs UI in the light, colour and motion language of the AI era.">
+  <meta name="twitter:image" content="https://energy.daishuge.win/assets/og.png">
+  <link rel="icon" href="/assets/energy/c-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/energy/energy-fonts.css">
+  <link rel="stylesheet" href="/assets/energy/energy.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/skill/skill.css">
+  <script type="module" src="/assets/site.js"></script>
+  <script type="module" src="/assets/skill/skill.js"></script>
+</head>
+<body class="site">
+  <header data-site-header></header>
+  <main id="main">
+    <section class="site-section skill-hero">
+      <div class="site-wrap skill-hero__in">
+        <div>
+          <p class="site-eyebrow">Agent skill · MIT</p>
+          <h1 class="site-h1">Give your agent the energy language</h1>
+          <p class="site-lede">One folder that teaches Claude Code, Codex or any coding agent to design in the light, colour and motion language of the AI era: when to go dark, when light should move, and exactly how fast. Measured from the film, frame by frame.</p>
+          <div class="skill-actions">
+            <a class="site-btn site-btn--primary" href="/downloads/google-energy-design-skill.zip" download>Download the skill (.zip)</a>
+            <a class="site-btn" href="https://github.com/daishuge/google-energy-design" rel="noopener">View on GitHub</a>
+          </div>
+          <p class="site-muted skill-note">Unofficial study, not affiliated with Google. Ships the original C mark, never Google's marks.</p>
+        </div>
+        <figure class="skill-specimen" aria-label="Animated specimen: the C mark arrives, then a prompt pill shows idle, working and done light states">
+          <canvas class="skill-specimen__canvas" aria-hidden="true"></canvas>
+          <div class="skill-specimen__pill ge-font">
+            <span class="skill-specimen__lead" data-icon="add"></span>
+            <span class="skill-specimen__text">Describe your idea</span>
+            <span class="skill-specimen__state" aria-live="off"></span>
+          </div>
+          <figcaption class="skill-specimen__cap"><span class="skill-specimen__dot" data-state="idle"></span><span class="skill-specimen__label">idle: unlit</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="site-section skill-band">
+      <div class="site-wrap">
+        <p class="site-eyebrow">What the agent learns</p>
+        <h2 class="site-h2">Decisions, not decoration</h2>
+        <div class="site-grid skill-cards">
+          <div class="site-card"><h3 class="site-h3">Pick the surface</h3><p class="site-muted">Thinking and working go dark. Asking and answering go light. Brand moments sit on paper. Nine measured modes, each with its palette and light behaviour.</p></div>
+          <div class="site-card"><h3 class="site-h3">Light is state</h3><p class="site-muted">Idle is unlit. Working means moving light: a comet at 1.05 s per lap or a 720 ms spectral sweep. Done retracts in 160 ms and leaves a rim that fades over 450 ms.</p></div>
+          <div class="site-card"><h3 class="site-h3">Exact motion</h3><p class="site-muted">Five curves, five springs, a 68 / 50 / 33 ms stagger ladder, chat words that pop at 110 ms (AI) and 150 ms (user), a 70 ms progress tick. Cameras never bounce; only shapes overshoot.</p></div>
+          <div class="site-card"><h3 class="site-h3">Safe by default</h3><p class="site-muted">No Google logos, no product names in the UI (the analysis notes name them only to describe the film), no 4-point rainbow stars, no network requests. A verification checklist (zero console errors, screenshots at desktop and phone widths, reduced motion) runs before the agent says it is done.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section">
+      <div class="site-wrap skill-split">
+        <div>
+          <p class="site-eyebrow">What is inside</p>
+          <h2 class="site-h2">One folder, no build step</h2>
+          <p class="site-lede">Plain HTML, CSS and two dependency-free ES modules. The agent reads <code>SKILL.md</code> first, walks its decision flow (surface, layout, components, motion, verify) and opens a reference file only when the task needs it.</p>
+          <p class="site-muted">Version 0.2.0: colours corrected to the film's true BT.709 values, film-grade light primitives in <code>energy-fx.js</code>, new components (inbox, search home, map card, action bubbles, demo cursor and more), off states for the comet border and a pitfalls guide.</p>
+          <p class="site-muted">Since then, seven agents in three rounds built new pages from the skill alone, and the docs were fixed where they got stuck. Start from the matching starter page. The teal starter covers a task checklist, the done state and a result card. The voice starter covers the answer, sources and call controls that can stay on screen. The guides now also cover image generators (dark prompt, then a colour-field result), device lineups, call docks, pages with several sections, live typing and reduced motion for interactive pages.</p>
+        </div>
+<pre class="skill-tree" aria-label="Folder tree of the skill"><code>google-energy-design/
+├─ SKILL.md              <span>decision flow, 19 rules, tokens, pitfalls, checklist</span>
+├─ LICENSE               <span>MIT</span>
+├─ references/
+│  ├─ principles.md      <span>each rule with film timecodes, do / don't</span>
+│  ├─ modes.md           <span>nine surfaces: palette, ink, accent, light</span>
+│  ├─ tokens.md          <span>guide to assets/tokens.json, BT.709 colour</span>
+│  ├─ components.md      <span>61 components + 17 motion utilities, with markup</span>
+│  ├─ motion.md          <span>curves, springs, cadences, deterministic time</span>
+│  ├─ fx.md              <span>film-grade light: under-light, edge light, comets</span>
+│  ├─ pitfalls.md        <span>rendering gotchas found while rebuilding the film</span>
+│  ├─ set-pieces.md      <span>18 full-screen recipes with timings</span>
+│  ├─ logo-c-mark.md     <span>conic glyph, hidden gap, your own monogram</span>
+│  ├─ film-atlas.md      <span>55 shots, linked to the scenes</span>
+│  └─ trademark-and-licensing.md
+├─ examples/             <span>four starters to copy first (dark, light, teal, lavender)</span>
+└─ assets/
+   ├─ energy.css         <span>tokens, nine modes, light primitives, components</span>
+   ├─ energy.js          <span>easing, springs, comets, halftones, C mark</span>
+   ├─ energy-fx.js       <span>optional film-grade light primitives</span>
+   ├─ tokens.json        <span>every measured value with provenance</span>
+   ├─ c-mark.svg, c-mark-mask.svg
+   ├─ fonts/             <span>Google Sans Flex (OFL)</span>
+   └─ icons/             <span>Material Symbols Rounded (Apache-2.0)</span></code></pre>
+      </div>
+    </section>
+
+    <section class="site-section skill-band" id="install">
+      <div class="site-wrap">
+        <p class="site-eyebrow">Install</p>
+        <h2 class="site-h2">Three ways in</h2>
+        <div class="skill-install">
+          <article class="site-card">
+            <h3 class="site-h3">Claude Code</h3>
+            <p class="site-muted">Personal skill (every project):</p>
+            <div class="skill-code"><pre><code>mkdir -p ~/.claude/skills
+unzip google-energy-design-skill.zip -d ~/.claude/skills/</code></pre><button class="skill-copy" type="button">Copy</button></div>
+            <p class="site-muted">Or for one project, commit it with the repo:</p>
+            <div class="skill-code"><pre><code>unzip google-energy-design-skill.zip -d .claude/skills/</code></pre><button class="skill-copy" type="button">Copy</button></div>
+            <p class="site-muted">Claude loads it when a task matches, or ask: "Use the google-energy-design skill to..."</p>
+          </article>
+          <article class="site-card">
+            <h3 class="site-h3">Codex</h3>
+            <p class="site-muted">Install as a skill:</p>
+            <div class="skill-code"><pre><code>mkdir -p ~/.codex/skills
+unzip google-energy-design-skill.zip -d ~/.codex/skills/</code></pre><button class="skill-copy" type="button">Copy</button></div>
+            <p class="site-muted">Or vendor the folder and reference it from <code>AGENTS.md</code>:</p>
+            <div class="skill-code"><pre><code>## Design
+For AI prompts, agent status, voice or answer UI, read
+skills/google-energy-design/SKILL.md first and follow it.</code></pre><button class="skill-copy" type="button">Copy</button></div>
+          </article>
+          <article class="site-card">
+            <h3 class="site-h3">Any other agent</h3>
+            <p class="site-muted">Put the folder anywhere the agent can read, then point it at the entry file:</p>
+            <div class="skill-code"><pre><code>Read google-energy-design/SKILL.md and follow it.
+Copy its assets/ folder into this project and link it
+relatively. Build: a dark waiting screen for an agent.</code></pre><button class="skill-copy" type="button">Copy</button></div>
+            <p class="site-muted">From source: <code>git clone https://github.com/daishuge/google-energy-design</code>, the skill is in <code>skill/google-energy-design/</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section">
+      <div class="site-wrap skill-split">
+        <div>
+          <p class="site-eyebrow">Try it</p>
+          <h2 class="site-h2">Prompts that work well</h2>
+          <ul class="site-prose skill-prompts">
+            <li>"A dark sign-in screen that shows the agent is working, using the energy skill."</li>
+            <li>"Restyle our search results: light mode, edge light while loading, an answer card with sources."</li>
+            <li>"A teal trip-planning status page: checklist, live counter, morph loader, then the result and one primary action."</li>
+            <li>"A voice assistant screen: live transcript, status shimmer, an answer with sources, mute and end buttons."</li>
+            <li>"An image generator: describe a picture in a dark prompt, then show the result on a colour field with action chips."</li>
+            <li>"Swap the C mark for our own monogram using the conic-glyph technique."</li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-eyebrow">Licences</p>
+          <h2 class="site-h2">Use it freely, mind the marks</h2>
+          <table class="site-table">
+            <tbody>
+              <tr><th scope="row">Skill, code, tokens, C mark</th><td>MIT (<code>LICENSE</code> ships in the folder)</td></tr>
+              <tr><th scope="row">Google Sans Flex font</th><td>SIL Open Font License 1.1 (<code>OFL.txt</code> ships with it)</td></tr>
+              <tr><th scope="row">Material Symbols icons</th><td>Apache-2.0</td></tr>
+              <tr><th scope="row">Site photos</th><td>Public domain (<a href="/credits">credits</a>); not part of the skill</td></tr>
+              <tr><th scope="row">Google marks</th><td>Not included and not licensed. This is an unofficial study, not affiliated with Google.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer data-site-footer></footer>
+</body>
+</html>

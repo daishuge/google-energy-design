@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokens · Energy</title>
+  <meta name="description" content="The energy design tokens, rendered live from tokens.json: palettes for nine surfaces, three spectrum tiers, gradients, glow recipes, radii, spacing, the type scale, easing curves, springs, cadences and textures.">
+  <link rel="canonical" href="https://energy.daishuge.win/tokens">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Energy">
+  <meta property="og:title" content="Tokens · Energy">
+  <meta property="og:description" content="The energy design tokens, rendered live from tokens.json: palettes for nine surfaces, three spectrum tiers, gradients, glow recipes, radii, spacing, the type scale, easing curves, springs, cadences and textures.">
+  <meta property="og:url" content="https://energy.daishuge.win/tokens">
+  <meta property="og:image" content="https://energy.daishuge.win/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A prompt pill reading Ask C, outlined by a comet of coloured light on black.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tokens · Energy">
+  <meta name="twitter:description" content="The energy design tokens, rendered live from tokens.json: palettes for nine surfaces, three spectrum tiers, gradients, glow recipes, radii, spacing, the type scale, easing curves, springs, cadences and textures.">
+  <meta name="twitter:image" content="https://energy.daishuge.win/assets/og.png">
+  <link rel="icon" href="/assets/energy/c-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/energy/energy-fonts.css">
+  <link rel="stylesheet" href="/assets/energy/energy.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/gallery/gallery.css">
+  <script type="module" src="/assets/site.js"></script>
+  <script type="module" src="/assets/gallery/tokens.js"></script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="site">
+  <header data-site-header></header>
+  <main id="main">
+    <section class="gx-hero">
+      <div class="site-wrap gx-hero__row">
+        <div class="gx-hero__copy">
+          <p class="site-eyebrow">Design system</p>
+          <h1 class="site-h1">Tokens</h1>
+          <p class="site-lede">Colour, light, shape, type and time, measured frame by frame. This page reads tokens.json at load and draws everything from it, so it always matches the skill.</p>
+          <p class="site-muted gx-tokens-meta" style="margin:20px 0 0; font-size:13px"></p>
+          <p style="margin:16px 0 0"><a class="site-btn gx-tokens-download" href="/assets/energy/tokens.json" download hidden>Download tokens.json</a></p>
+        </div>
+      </div>
+    </section>
+    <div class="gx-bar">
+      <div class="site-wrap gx-bar__in">
+        <nav class="gx-index gx-index--words" aria-label="Token groups"></nav>
+        <div class="gx-tools">
+          <button class="gx-btn gx-speed" type="button" aria-pressed="false" title="Play every demo at quarter speed"><span class="gx-speed__label">1×</span><span class="gx-hide-sm">&nbsp;speed</span></button>
+          <button class="gx-btn gx-pause" type="button" aria-pressed="false"><span class="gx-pause__icon" aria-hidden="true"></span><span class="gx-pause__label">Pause motion</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="site-wrap" id="gx-tokens">
+      <noscript><p class="gx-note">This page renders tokens.json with JavaScript. <a href="/assets/energy/tokens.json">Open tokens.json</a>.</p></noscript>
+    </div>
+  </main>
+  <footer data-site-footer></footer>
+</body>
+</html>

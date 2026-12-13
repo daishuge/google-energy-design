@@ -1,0 +1,925 @@
+{
+ "segment": "s02-brand-glyphs",
+ "window": [
+  [
+   4.25,
+   9.5
+  ],
+  [
+   42.0,
+   50.0
+  ]
+ ],
+ "notes": [
+  "Frame numbers are true 60fps indices n (t=n/60). 4fps f_*.jpg are misaligned: f_0018 = frame 262.",
+  "Tags: (m) measured, (e) estimated.",
+  "All marks are Google trademarks; use neutral_variant in public builds."
+ ],
+ "shots": [
+  {
+   "t0": 4.367,
+   "t1": 4.85,
+   "frames": [
+    262,
+    291
+   ],
+   "description": "Macro arc of a ~12x G on white; CCW draw-on with leading-end tangential smear; hue flows green>yellow>orange>red>pink"
+  },
+  {
+   "t0": 4.867,
+   "t1": 5.367,
+   "frames": [
+    292,
+    322
+   ],
+   "description": "Macro crossbar; bar slides left with horizontal smear; centre-out colour wipe green>yellow>red>pink>violet>blue, ~4 frames/hue"
+  },
+  {
+   "t0": 5.383,
+   "t1": 6.383,
+   "frames": [
+    323,
+    383
+   ],
+   "description": "Hero gradient G centred, scale 150->233px, conic rotates ~75deg CCW into rest, hold"
+  },
+  {
+   "t0": 6.4,
+   "t1": 6.483,
+   "frames": [
+    384,
+    389
+   ],
+   "description": "G->ring morph at peak velocity, bar retracts with blur"
+  },
+  {
+   "t0": 6.5,
+   "t1": 7.4,
+   "frames": [
+    390,
+    444
+   ],
+   "description": "Conic rainbow ring grows R201->354 and spins 342deg CW; 12 particles peel off rim and settle on orbit r~425"
+  },
+  {
+   "t0": 7.4,
+   "t1": 7.567,
+   "frames": [
+    444,
+    454
+   ],
+   "description": "Ring+particles collapse ease-in with radial smear, hard cut"
+  },
+  {
+   "t0": 7.583,
+   "t1": 8.117,
+   "frames": [
+    455,
+    487
+   ],
+   "description": "Half-dome + moons GREEN beat; rack focus; satellites right"
+  },
+  {
+   "t0": 8.133,
+   "t1": 8.6,
+   "frames": [
+    488,
+    516
+   ],
+   "description": "RED beat; satellites left"
+  },
+  {
+   "t0": 8.617,
+   "t1": 9.117,
+   "frames": [
+    517,
+    547
+   ],
+   "description": "BLUE beat; satellites right"
+  },
+  {
+   "t0": 9.133,
+   "t1": 9.6,
+   "frames": [
+    548,
+    576
+   ],
+   "description": "YELLOW beat; satellites left; cut at 577 to next segment"
+  },
+  {
+   "t0": 42.083,
+   "t1": 42.35,
+   "frames": [
+    2525,
+    2541
+   ],
+   "description": "Macro white smile stroke draws on over sky->green gradient with mint tip glow (close-up of chat bubble)"
+  },
+  {
+   "t0": 42.367,
+   "t1": 42.867,
+   "frames": [
+    2542,
+    2572
+   ],
+   "description": "Chat bubble icon, back layer slides up, push-in"
+  },
+  {
+   "t0": 42.883,
+   "t1": 45.4,
+   "frames": [
+    2573,
+    2724
+   ],
+   "description": "Icon parade with decelerating holds: cloud 15f, M 33f, pin 26f, triangle 19f, sparkle 13f, doc 11f, house 10f, calendar 8f, green card 7f, camera 5f, slides 5f"
+  },
+  {
+   "t0": 45.417,
+   "t1": 46.317,
+   "frames": [
+    2725,
+    2779
+   ],
+   "description": "12fps stop-motion burst, 5 frames each, static: cloud, triangle, chat, play card, pin, heart, pinwheel, bulb, doc, wallet, house"
+  },
+  {
+   "t0": 46.333,
+   "t1": 48.983,
+   "frames": [
+    2780,
+    2939
+   ],
+   "description": "End card gradient G enters 266px spinning, settles 232px by ~47.42s, hold"
+  },
+  {
+   "t0": 49.0,
+   "t1": 50.0,
+   "frames": [
+    2940,
+    3000
+   ],
+   "description": "Hard cut to black #000000"
+  }
+ ],
+ "elements": [
+  {
+   "id": "E1",
+   "name": "macro-arc-sweep",
+   "kind": "shape+transition",
+   "t0": 4.367,
+   "t1": 4.85,
+   "geometry": {
+    "circle_center_px": "(1620,1230)->(1650,1250) offscreen (m)",
+    "inner_R_px": "790-856 (m)",
+    "outer_R_px": "1390-1470 (m)",
+    "inner_outer_ratio": "0.58-0.60 (m)",
+    "scale_vs_hero": "~12x (m)"
+   },
+   "colors": [
+    "#1FD662",
+    "#9BEF41",
+    "#F5E416",
+    "#F7D009",
+    "#F6B90E",
+    "#F48D20",
+    "#F0652E",
+    "#EE4B35",
+    "#EB2F3E",
+    "#EB3E7E"
+   ],
+   "typography": [],
+   "effects": [
+    "tangential motion smear on leading end only, 50->10% tail ~11deg (~215px) (m)",
+    "white ground #FFFFFF"
+   ],
+   "motion": [
+    {
+     "property": "stroke-dashoffset/arc end angle",
+     "rate": "4.25deg/frame = 255deg/s (m)",
+     "duration_ms": 330,
+     "easing": "cubic-bezier(0.3,0,0.2,1) (e)"
+    },
+    {
+     "property": "conic hue flow toward leading end",
+     "rate": "~11deg/frame; green->red 333ms (m)"
+    },
+    {
+     "property": "zoom",
+     "value": "inner R +10% over 480ms (m)"
+    }
+   ],
+   "recipe": "Huge SVG arc path (stroke 0.39R, butt caps) masking a conic-gradient div; animate stroke-dashoffset 330ms and @property --a -150deg over 480ms; motion blur via 6-8 stacked offset copies of the leading end with decreasing opacity.",
+   "trademark": true,
+   "neutral_variant": "Same sweep on an open ring segment with no bar; use as section transition."
+  },
+  {
+   "id": "E2",
+   "name": "energy-fill centre-out colour wipe",
+   "kind": "effect",
+   "t0": 4.867,
+   "t1": 5.367,
+   "geometry": {
+    "bar_top_y": "331->287 (m)",
+    "bar_right_x": "1541->1617 (m)",
+    "left_smear_end_x": "575->310 (m)",
+    "rim_width_mid_wipe_px": "30-60 (e)"
+   },
+   "colors": [
+    "#F7D009",
+    "#EB2F3E",
+    "#ED52C6",
+    "#C95DCE",
+    "#7C73F8",
+    "#9C7CED",
+    "#3A87F9"
+   ],
+   "typography": [],
+   "effects": [
+    "new hue grows from medial axis outward; previous hue remains as edge rim (m)",
+    "horizontal motion smear on bar left end 300-450px (e)"
+   ],
+   "motion": [
+    {
+     "property": "fill hue",
+     "sequence": "green 292, yellow 296, red 300, pink 304, violet 308, blue 312-320 (m)",
+     "duration_ms": 400,
+     "step_ms": 67,
+     "easing": "stepped centre-out"
+    }
+   ],
+   "recipe": "Compute distance-to-edge (SDF) of the glyph; colour = hueAt(t - k*dist). CSS approximation: stack copies with feMorphology erode radius 10/20/30px + blur, each next hue, fading in 67ms apart.",
+   "trademark": true,
+   "neutral_variant": "Apply to any thick generic glyph (rounded square, pill, hook) as a charge-up/state-change fill."
+  },
+  {
+   "id": "E3",
+   "name": "hero gradient G (conic-glyph)",
+   "kind": "logo",
+   "t0": 5.383,
+   "t1": 6.383,
+   "geometry": {
+    "bbox_rest_px": "233x237 (S3) / 232x237 (S12) at centre (959,540) (m)",
+    "outer_R": "117.7 (m)",
+    "inner_R": "71.4 (m)",
+    "stroke_px": "46 (m)",
+    "ratio": "0.607 (m)",
+    "height_pct_of_frame": "21.9% (m)",
+    "gap": "CSS conic 30-75deg has no ink (m)"
+   },
+   "colors": [
+    "#EF364A",
+    "#ED3A57",
+    "#3A88F7",
+    "#348DEC",
+    "#23A1CD",
+    "#1CB7A3",
+    "#20C77A",
+    "#22CD68",
+    "#3BD446",
+    "#73DA1C",
+    "#BAD910",
+    "#EDD711",
+    "#F6DA17",
+    "#F7B616",
+    "#F3712B",
+    "#EF403E"
+   ],
+   "conic_css_stops_from_12oclock_cw": "0 #EF364A,15 #ED3646,30 #ED3A57,50 #EA52C6(hidden),70 #697BFB(hidden),90 #3A88F7,120 #348DEC,135 #23A1CD,150 #1CB7A3,165 #20C77A,180 #22CD68,195 #24CF61,210 #3BD446,225 #73DA1C,240 #BAD910,255 #EDD711,270 #F6DA17,285 #F8D514,300 #F7B616,315 #F3712B,330 #EF403E,345 #ED3646",
+   "css": "conic-gradient(from var(--a), #EF364A 0deg, #ED3646 15deg, #ED3A57 30deg, #EA52C6 50deg, #697BFB 70deg, #3A88F7 90deg, #348DEC 120deg, #23A1CD 135deg, #1CB7A3 150deg, #20C77A 165deg, #22CD68 180deg, #24CF61 195deg, #3BD446 210deg, #73DA1C 225deg, #BAD910 240deg, #EDD711 255deg, #F6DA17 270deg, #F8D514 285deg, #F7B616 300deg, #F3712B 315deg, #EF403E 330deg, #ED3646 345deg)",
+   "typography": [],
+   "effects": [
+    "flat colour across stroke (radial variation <3 levels) (m)",
+    "crisp 2-4px edge (m)",
+    "magenta/violet bridge hidden in G opening at rest; visible while spinning (m)"
+   ],
+   "motion": [
+    {
+     "property": "scale",
+     "from": "150px",
+     "to": "233px",
+     "duration_ms": 867,
+     "easing": "cubic-bezier(0.08,0.95,0.6,1) (m fit err 1.4%)"
+    },
+    {
+     "property": "conic angle",
+     "value": "~75deg CCW to rest by f365 (m)"
+    },
+    {
+     "property": "end card S12",
+     "value": "266->232px over 1080ms, conic ~225deg CCW over 500ms, settle f2845 (m)"
+    }
+   ],
+   "recipe": "SVG G outline as mask over div with conic-gradient(from var(--a), ...); @property --a <angle>; animate --a -75deg->0 and scale .64->1 with cubic-bezier(.08,.95,.6,1) 870ms.",
+   "trademark": true,
+   "neutral_variant": "Open C-ring (300deg arc, gap at 30-75deg) or generic hook glyph with identical conic stops and hidden-gap placement; never add the G crossbar."
+  },
+  {
+   "id": "E4",
+   "name": "G-to-ring morph",
+   "kind": "transition",
+   "t0": 6.4,
+   "t1": 6.483,
+   "geometry": {
+    "bbox_sequence_px": "232,245,293,353,360 (f383-389) (m)",
+    "ring_at_390": "outer R 201, inner 121 (m)"
+   },
+   "colors": [],
+   "typography": [],
+   "effects": [
+    "bar fades with leftward smear 20-40px (e)",
+    "gradient hue direction mirrors (G hue decreases CW, ring increases CW) inside blurred frames (m)"
+   ],
+   "motion": [
+    {
+     "property": "mask crossfade + scale",
+     "duration_ms": 100,
+     "easing": "accelerating, morph at peak velocity",
+     "blur_peak_px": 6
+    }
+   ],
+   "recipe": "Crossfade C-mask to O-mask over 6 frames while scale accelerates; blur(6px) peak at midpoint; directional smear on departing bar.",
+   "trademark": true,
+   "neutral_variant": "C-ring closes into O-ring at peak velocity."
+  },
+  {
+   "id": "E5",
+   "name": "energy-ring conic rainbow",
+   "kind": "shape",
+   "t0": 6.5,
+   "t1": 7.567,
+   "geometry": {
+    "center": "(960.5,540.5) (m)",
+    "outer_R": "201->354 (m)",
+    "inner_R": "121->195 (m)",
+    "ratio": "0.60->0.55 (m)",
+    "rest_stroke_px": 159
+   },
+   "colors": [
+    "#2BD95E",
+    "#1BD560",
+    "#1AD26C",
+    "#14B7BB",
+    "#27A7D8",
+    "#3D96F0",
+    "#428FF9",
+    "#3C89F9",
+    "#697BFB",
+    "#B465EC",
+    "#EA52C6",
+    "#EB3661",
+    "#EC303F",
+    "#EB2F3E",
+    "#EC313C",
+    "#F04B35",
+    "#F47B27",
+    "#F7C10F",
+    "#F8D40C",
+    "#F8DB11",
+    "#FBE216",
+    "#E0E823",
+    "#92EF44",
+    "#5BE453",
+    "#2BD95E"
+   ],
+   "conic_css_stops_from_12oclock_cw": "0 #2BD95E,15 #1BD560,30 #1AD26C,45 #14B7BB,60 #27A7D8,75 #3D96F0,90 #428FF9,105 #3C89F9,120 #697BFB,135 #B465EC,150 #EA52C6,165 #EB3661,180 #EC303F,195 #EB2F3E,210 #EC313C,225 #F04B35,240 #F47B27,255 #F7C10F,270 #F8D40C,285 #F8DB11,300 #FBE216,315 #E0E823,330 #92EF44,345 #5BE453,360 #2BD95E",
+   "css": "conic-gradient(from var(--a), #2BD95E 0deg, #1BD560 15deg, #1AD26C 30deg, #14B7BB 45deg, #27A7D8 60deg, #3D96F0 75deg, #428FF9 90deg, #3C89F9 105deg, #697BFB 120deg, #B465EC 135deg, #EA52C6 150deg, #EB3661 165deg, #EC303F 180deg, #EB2F3E 195deg, #EC313C 210deg, #F04B35 225deg, #F47B27 240deg, #F7C10F 255deg, #F8D40C 270deg, #F8DB11 285deg, #FBE216 300deg, #E0E823 315deg, #92EF44 330deg, #5BE453 345deg, #2BD95E 360deg)",
+   "typography": [],
+   "effects": [
+    "flat across stroke (m)",
+    "edges 3-4px (m)"
+   ],
+   "motion": [
+    {
+     "property": "conic rotation",
+     "value": "342deg CW f390-446 (m)",
+     "duration_ms": 933,
+     "easing": "cubic-bezier(0.12,0.5,0.35,1) (m fit err 0.46%)"
+    },
+    {
+     "property": "scale",
+     "value": "0.568->1",
+     "duration_ms": 930,
+     "easing": "cubic-bezier(0.12,0.5,0.35,1) (m)"
+    },
+    {
+     "property": "collapse scale",
+     "value": "R354->241 f444-454",
+     "duration_ms": 170,
+     "easing": "cubic-bezier(0.55,0,1,0.45) (e fit)"
+    }
+   ],
+   "recipe": "div 708px circle, background conic-gradient(from var(--a), stops), mask radial-gradient(circle, transparent 54.9%, #000 55.2%); animate --a 342deg->0 and scale .568->1, 930ms cubic-bezier(.12,.5,.35,1).",
+   "trademark": false,
+   "neutral_variant": "Usable as is (generic colour wheel)."
+  },
+  {
+   "id": "E6",
+   "name": "orbit-particles",
+   "kind": "particles",
+   "t0": 6.8,
+   "t1": 7.567,
+   "geometry": {
+    "orbit_r": "424-428 = ring R+72 = 1.21R (m)",
+    "big_d_px": "72 (m)",
+    "small_d_px": "43 (m)",
+    "groups": "blue big@13 small@3,337; green big@94 small@66,54; yellow big@162 small@149,139; red big@259 small@289,300 (math deg CCW) (m)"
+   },
+   "colors": [
+    "#3F8DF9",
+    "#6678F9",
+    "#9D96FA",
+    "#4CE154",
+    "#2CE38C",
+    "#47E7F3",
+    "#F7DB10",
+    "#FBF627",
+    "#E5FF66",
+    "#EB2E3E",
+    "#F14E8A",
+    "#EE4AA6"
+   ],
+   "typography": [],
+   "effects": [
+    "tangential motion-blur stretch proportional to angular velocity: 149x65 at f410, 71x77 at f440 (m)",
+    "radial stretch during collapse 54x87 (m)"
+   ],
+   "motion": [
+    {
+     "property": "birth",
+     "value": "big discs f408-412 from ring rim r~375; satellite1 split f412-418, satellite2 f430-434 (m)"
+    },
+    {
+     "property": "orbit angle",
+     "value": "~91deg CW decelerating (m)",
+     "duration_ms": 930,
+     "easing": "cubic-bezier(0.12,0.5,0.35,1)"
+    },
+    {
+     "property": "collapse",
+     "value": "follows ring with lag, r/R 1.21->1.35 (m)",
+     "duration_ms": 170,
+     "easing": "cubic-bezier(0.55,0,1,0.45) (e)"
+    }
+   ],
+   "recipe": "Canvas/SVG circles; theta_i(t)=theta_rest+91deg*(1-ease(t)); r(t)=R(t)+72; blur as 6 alpha-stacked copies along tangent or ellipse stretched by k*omega; satellites lerp from parent with 4-22 frame stagger.",
+   "trademark": false,
+   "neutral_variant": "Generic as is."
+  },
+  {
+   "id": "E7",
+   "name": "planet-moons half-dome",
+   "kind": "shape+particles",
+   "t0": 7.583,
+   "t1": 9.6,
+   "geometry": {
+    "dome_circle": "R~718, centre ~(950,1440), top y~721 (m)",
+    "big_ball": "centre ~(956,493), d 183-195 (m)",
+    "satellite_d": "84-93 (m)",
+    "moon_orbit": "concentric with dome r~935 (m)",
+    "final_angles_deg": "green 67/54, red 113/125, blue 74/56, yellow 106/115 (m)"
+   },
+   "colors": [
+    "#4CE154",
+    "#EB2E3E",
+    "#408DF9",
+    "#F7DC10",
+    "#2CE38C",
+    "#46E6F3",
+    "#F14E8B",
+    "#EC4AA7",
+    "#6679F9",
+    "#9D96F9",
+    "#FBF627",
+    "#DAFE57"
+   ],
+   "dome_gradients_x440_to_1560": {
+    "green": "#DDE824 #B0EC38 #7FEC4A #4BE156 #20D661 #1AD562 #15C493 #17B4C1 #25ABCE",
+    "red": "#C361E3 #E553C5 #EC3B72 #EB2F40 #EB2F3E #EC3C39 #EE5A2F #F37A25 #F4961B",
+    "blue": "#12BEA8 #1AB2C5 #28A7D8 #3D95F3 #3E8CF9 #537FF9 #A269F1 #D35BDA #EB6AC6",
+    "yellow": "#55E455 #77EC49 #B8EB35 #F5E317 #F8DB11 #F8D20B #F6BB0F #F3971C #EF8333"
+   },
+   "typography": [],
+   "effects": [
+    "rack focus on big ball: blur ~80px->0 over 370ms (m/e)",
+    "outgoing hue smeared on leading side at cut: edge width 100-280px -> 3-4px in 10-15 frames (m)",
+    "dome gradient scrolls ~8px/frame decelerating in satellite direction (m)"
+   ],
+   "motion": [
+    {
+     "property": "beat",
+     "duration_ms": 500,
+     "easing": "hard cut"
+    },
+    {
+     "property": "satellite orbit angle",
+     "value": "outer 72.6->54.0deg, radius 904->955 spiral out (m)",
+     "easing": "exp decay tau~13 frames = cubic-bezier(0.12,0.5,0.35,1)"
+    },
+    {
+     "property": "dome top",
+     "value": "settles ~10px down after cut (m)"
+    }
+   ],
+   "recipe": "Dome div 1436px circle at left 232 top 722, linear-gradient(90deg, 9 stops) background-size 200% scrolled 140px per beat; balls placed by angle on r=935 around (950,1440); filter blur 80px->0 370ms; 4 beats x 500ms, direction alternates R,L,R,L.",
+   "trademark": false,
+   "neutral_variant": "Generic as is; hero loop cycling four hues."
+  },
+  {
+   "id": "E8",
+   "name": "stroke-draw-glow (macro smile)",
+   "kind": "stroke+background",
+   "t0": 42.083,
+   "t1": 42.35,
+   "geometry": {
+    "stroke_width_px": "~165 (m)",
+    "caps": "round",
+    "bbox_growth": "511-676 -> 378-1502 x (m)"
+   },
+   "colors": [
+    "#7BCFF1",
+    "#5FCDCC",
+    "#45CEA5",
+    "#31CE82",
+    "#22D36B",
+    "#1AD560",
+    "#FFFFFF",
+    "#83FFDA",
+    "#5EFAB2",
+    "#49E39F"
+   ],
+   "typography": [],
+   "effects": [
+    "vertical sky->green linear background, boundary rising ~180px in 16 frames (m)",
+    "screen-like mint tip glow, falls to background by +120px (m)"
+   ],
+   "motion": [
+    {
+     "property": "stroke-dashoffset",
+     "duration_ms": 280,
+     "easing": "ease-out (e)"
+    }
+   ],
+   "recipe": "SVG path stroke-dasharray draw-on 280ms; circle radial-gradient(#B9FFE8, transparent 120px) on offset-path at stroke end, mix-blend-mode screen.",
+   "trademark": true,
+   "neutral_variant": "Generic arc or check-mark stroke with same glow."
+  },
+  {
+   "id": "E9",
+   "name": "soft-glyph app icons (parade)",
+   "kind": "icon",
+   "t0": 42.367,
+   "t1": 46.317,
+   "geometry": {
+    "sizes_px": "chat 519x434, cloud 522x421, M 484x396, pin 403x514, triangle 487x453, sparkle 507x506, doc 369x508, house 432x445, calendar 469x502, green card 513x374, play 372x398, heart 404x354, pinwheel 376x376, bulb 285x362, doc-small 245x336, wallet 275x241, house-small 257x257 (m)",
+    "corner_radius": "doc 50@370w, doc-small 28-30@245w, wallet 42@275w, calendar 55@450w (m); superellipse-like (e)",
+    "back_layer_offset_px": "40-60 (m chat 50)"
+   },
+   "colors": [
+    "#F24D9D",
+    "#E82F41",
+    "#F9D811",
+    "#35DB68",
+    "#11BFA6",
+    "#4491F7",
+    "#0FC858",
+    "#7BCFF2",
+    "#1AD560",
+    "#5CE391",
+    "#BFE5FC",
+    "#A4A1FA",
+    "#4390F9",
+    "#9DA0FB",
+    "#8C9BFA",
+    "#F8ABE2",
+    "#F1AE07",
+    "#EEA309",
+    "#D2D8FC",
+    "#766BF8",
+    "#0DAD53"
+   ],
+   "typography": [
+    {
+     "text": "31",
+     "family": "Google Sans/Product Sans style geometric (e)",
+     "weight": "500 (e)",
+     "size_px": "~310 (e, cap ~225px)",
+     "color": "#FFFFFF"
+    }
+   ],
+   "effects": [
+    "path-following multi-hue blends 80-120px (m)",
+    "tint blob of neighbour hue inside flat icons (m)",
+    "offset back layer darker/lighter (m)",
+    "white crisp cut-outs",
+    "partial directional smear on one arriving sub-part (m)",
+    "no drop shadows (m)"
+   ],
+   "motion": [
+    {
+     "property": "push-in scale",
+     "value": "+3% to +8.8% over hold (m)",
+     "easing": "cubic-bezier(0.12,0.5,0.35,1) (e)"
+    },
+    {
+     "property": "hold cadence",
+     "value": "550,433,317,217,183,167,133,117,83,83 ms then 83ms x11 static (m)"
+    },
+    {
+     "property": "internal gradient drift",
+     "value": "~270deg/s linear (m, pin)"
+    },
+    {
+     "property": "sub-part entry smear",
+     "duration_ms": "170-250",
+     "easing": "exp-out"
+    }
+   ],
+   "recipe": "Per icon SVG: colour regions as paths with gradients blurred 18-30px inside clipPath of silhouette (crisp edge, soft interior); back layer path offset 40-60px 8-15% darker/lighter; radialGradient tint blob 50-70% opacity; entry: one sub-path translate + feGaussianBlur stdDeviation='0 12' decaying 150-300ms; whole icon scale .94->1 over hold; sequencer with geometric holds then steps 12fps.",
+   "trademark": true,
+   "neutral_variant": "Generic bubble (three dots), cloud without hook, rounded document, house outline, pin, plain triangle (not 3-segment), concave 4-point star, heart, bulb, wallet, play card, calendar with dots; avoid M, Drive triangle, pinwheel, '31', Home house, G."
+  },
+  {
+   "id": "E10",
+   "name": "end card + black",
+   "kind": "end-card",
+   "t0": 46.333,
+   "t1": 50.0,
+   "geometry": {
+    "G_rest": "232x237 at (959,540) (m)"
+   },
+   "colors": [
+    "#FFFFFF",
+    "#000000"
+   ],
+   "typography": [],
+   "effects": [
+    "hard cut to black at 49.000s, no fade (m)"
+   ],
+   "motion": [
+    {
+     "property": "scale+spin settle",
+     "duration_ms": 1080,
+     "easing": "cubic-bezier(0.12,0.5,0.35,1)"
+    },
+    {
+     "property": "hold",
+     "duration_ms": 1567
+    },
+    {
+     "property": "cut to black",
+     "duration_ms": 0
+    }
+   ],
+   "recipe": "Mark spin-settle on white, hold ~1.6s, cut to #000 for 1s.",
+   "trademark": true,
+   "neutral_variant": "Neutral C-ring or wordless mark with same settle."
+  }
+ ],
+ "palette": [
+  {
+   "name": "blue",
+   "hex": "#3A87F9",
+   "role": "brand plateau"
+  },
+  {
+   "name": "green",
+   "hex": "#1BD560",
+   "role": "brand plateau"
+  },
+  {
+   "name": "yellow",
+   "hex": "#F8D40C",
+   "role": "brand plateau"
+  },
+  {
+   "name": "red",
+   "hex": "#EB2F3E",
+   "role": "brand plateau"
+  },
+  {
+   "name": "teal-bridge",
+   "hex": "#14B7BB",
+   "role": "blue-green bridge"
+  },
+  {
+   "name": "lime-bridge",
+   "hex": "#92EF44",
+   "role": "green-yellow bridge"
+  },
+  {
+   "name": "orange-bridge",
+   "hex": "#F47B27",
+   "role": "yellow-red bridge"
+  },
+  {
+   "name": "pink-bridge",
+   "hex": "#EB3661",
+   "role": "red-magenta bridge"
+  },
+  {
+   "name": "magenta-bridge",
+   "hex": "#EA52C6",
+   "role": "red-blue bridge (hidden in G gap)"
+  },
+  {
+   "name": "violet-bridge",
+   "hex": "#B465EC",
+   "role": "red-blue bridge"
+  },
+  {
+   "name": "periwinkle-bridge",
+   "hex": "#697BFB",
+   "role": "violet-blue bridge"
+  },
+  {
+   "name": "cyan-satellite",
+   "hex": "#47E7F3",
+   "role": "green satellite tint"
+  },
+  {
+   "name": "mint-satellite",
+   "hex": "#2CE38C",
+   "role": "green satellite tint"
+  },
+  {
+   "name": "lemon-satellite",
+   "hex": "#FBF627",
+   "role": "yellow satellite tint"
+  },
+  {
+   "name": "lime-satellite",
+   "hex": "#DAFE57",
+   "role": "yellow satellite tint"
+  },
+  {
+   "name": "rose-satellite",
+   "hex": "#F14E8B",
+   "role": "red satellite tint"
+  },
+  {
+   "name": "lavender-satellite",
+   "hex": "#9D96FA",
+   "role": "blue satellite/tint blob"
+  },
+  {
+   "name": "sky",
+   "hex": "#7BCFF2",
+   "role": "top-light gradient / macro background"
+  },
+  {
+   "name": "mint-glow",
+   "hex": "#83FFDA",
+   "role": "stroke tip glow"
+  },
+  {
+   "name": "stage-white",
+   "hex": "#FFFFFF",
+   "role": "background"
+  },
+  {
+   "name": "end-black",
+   "hex": "#000000",
+   "role": "end"
+  }
+ ],
+ "motion_tokens": [
+  {
+   "name": "energy-settle",
+   "duration_ms": 930,
+   "easing": "cubic-bezier(0.12,0.5,0.35,1)",
+   "used_for": "ring spin/scale, orbits, satellites, icon push-in (m fit)"
+  },
+  {
+   "name": "hero-arrive",
+   "duration_ms": 870,
+   "easing": "cubic-bezier(0.08,0.95,0.6,1)",
+   "used_for": "hero mark scale-in after cut (m fit)"
+  },
+  {
+   "name": "collapse-in",
+   "duration_ms": 170,
+   "easing": "cubic-bezier(0.55,0,1,0.45)",
+   "used_for": "implosion into hard cut (e fit)"
+  },
+  {
+   "name": "morph-at-peak",
+   "duration_ms": 100,
+   "easing": "linear crossfade + 6px blur peak",
+   "used_for": "topology morph"
+  },
+  {
+   "name": "hue-step",
+   "duration_ms": 67,
+   "easing": "steps, centre-out",
+   "used_for": "energy-fill wipe, 400ms total"
+  },
+  {
+   "name": "arc-draw",
+   "duration_ms": 330,
+   "easing": "cubic-bezier(0.3,0,0.2,1)",
+   "used_for": "macro arc draw-on (e)"
+  },
+  {
+   "name": "stroke-draw",
+   "duration_ms": 280,
+   "easing": "ease-out",
+   "used_for": "stroke with tip glow"
+  },
+  {
+   "name": "rack-focus",
+   "duration_ms": 370,
+   "easing": "cubic-bezier(0.12,0.5,0.35,1)",
+   "used_for": "ball defocus 80px->0"
+  },
+  {
+   "name": "dome-beat",
+   "duration_ms": 500,
+   "easing": "hard cut",
+   "used_for": "four-hue cycle"
+  },
+  {
+   "name": "smear-decay",
+   "duration_ms": 200,
+   "easing": "exp-out",
+   "used_for": "directional blur on arriving parts"
+  },
+  {
+   "name": "gradient-drift",
+   "duration_ms": 1333,
+   "easing": "linear (270deg/s, 1333ms per 360deg)",
+   "used_for": "idle conic spin in icons"
+  },
+  {
+   "name": "stop-motion-12",
+   "duration_ms": 83,
+   "easing": "steps(1)",
+   "used_for": "12fps strobe burst"
+  },
+  {
+   "name": "end-settle",
+   "duration_ms": 1080,
+   "easing": "cubic-bezier(0.12,0.5,0.35,1)",
+   "used_for": "end card mark"
+  }
+ ],
+ "components": [
+  {
+   "name": "hue-wheel-tokens",
+   "purpose": "12-stop wheel (4 plateaus + bridges) as CSS custom properties + OKLCH interpolation"
+  },
+  {
+   "name": "conic-glyph",
+   "purpose": "SVG silhouette mask over animatable conic gradient with hidden-gap stop placement"
+  },
+  {
+   "name": "energy-ring",
+   "purpose": "conic rainbow ring with spin/scale settle and collapse"
+  },
+  {
+   "name": "orbit-particles",
+   "purpose": "1 big + 2 satellite particle groups with velocity-linked motion blur"
+  },
+  {
+   "name": "energy-fill",
+   "purpose": "SDF centre-out colour wipe leaving outgoing-hue rim"
+  },
+  {
+   "name": "macro-arc-sweep",
+   "purpose": "full-bleed close-up arc draw-on transition with tangential smear"
+  },
+  {
+   "name": "stroke-draw-glow",
+   "purpose": "dash-offset stroke with screen-blend tip glow"
+  },
+  {
+   "name": "planet-moons",
+   "purpose": "half-dome with scrolling hue gradient, rack-focused ball, spiralling moons, 4 beats"
+  },
+  {
+   "name": "soft-glyph-icon",
+   "purpose": "generic icon builder: clipped blurred colour regions, back layer, tint blob, white cut-out"
+  },
+  {
+   "name": "icon-parade",
+   "purpose": "sequencer with geometric hold cadence, partial-smear entries, push-in, 12fps finale"
+  },
+  {
+   "name": "directional-smear",
+   "purpose": "feGaussianBlur x/y utility with exp-decay"
+  },
+  {
+   "name": "end-card-mark",
+   "purpose": "neutral mark spin-settle then hard cut to black"
+  }
+ ],
+ "reference_files": [
+  "work/s02-brand-glyphs/ref/01_macro_arc_f270.png",
+  "work/s02-brand-glyphs/ref/02_bar_inner_colour_wipe_f308.png",
+  "work/s02-brand-glyphs/ref/03_G_settled_f375_2x.png",
+  "work/s02-brand-glyphs/ref/04_ring_particles_f440.png",
+  "work/s02-brand-glyphs/ref/05_dome_balls_blue_entry_f520.png",
+  "work/s02-brand-glyphs/ref/06_icon_parade_montage.png",
+  "work/s02-brand-glyphs/ref/07_icon_entry_frames.png",
+  "work/s02-brand-glyphs/ref/08_endG_gradient_spin_f2780-2800.png"
+ ]
+}

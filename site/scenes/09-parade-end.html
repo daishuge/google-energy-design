@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parade and end mark · Energy</title>
+  <meta name="description" content="Frame-accurate rebuild of the closing 8 seconds: macro stroke, gradient-icon parade, 12 fps strobe and the C end mark.">
+  <link rel="canonical" href="https://energy.daishuge.win/scenes/09-parade-end.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Energy">
+  <meta property="og:title" content="Parade and end mark · Energy">
+  <meta property="og:description" content="Frame-accurate rebuild of the closing 8 seconds: macro stroke, gradient-icon parade, 12 fps strobe and the C end mark.">
+  <meta property="og:url" content="https://energy.daishuge.win/scenes/09-parade-end.html">
+  <meta property="og:image" content="https://energy.daishuge.win/assets/posters/09-parade-end.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="540">
+  <meta property="og:image:alt" content="Still from the rebuilt scene: Parade and end mark.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Parade and end mark · Energy">
+  <meta name="twitter:description" content="Frame-accurate rebuild of the closing 8 seconds: macro stroke, gradient-icon parade, 12 fps strobe and the C end mark.">
+  <meta name="twitter:image" content="https://energy.daishuge.win/assets/posters/09-parade-end.webp">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/energy/c-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/energy/energy-fonts.css">
+  <link rel="stylesheet" href="/assets/energy/energy.css">
+  <link rel="stylesheet" href="/assets/stage.css">
+  <link rel="stylesheet" href="/scenes/css/09-parade-end.css">
+  <link rel="modulepreload" href="/assets/energy/energy.js">
+  <link rel="modulepreload" href="/scenes/js/09-parade-end.js">
+  <link rel="modulepreload" href="/scenes/js/09-parade-end-icons.js">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="ge-stage-page ge-stage-page--notes p09-page">
+  <div id="ge-stage" data-scene="/scenes/js/09-parade-end.js"></div>
+
+  <main class="p09-notes" aria-labelledby="p09-title">
+
+    <nav class="ge-scene-nav" aria-label="Scene navigation">
+
+      <p class="ge-scene-nav__where">Scene 09 of 9 · 42.083–50.000 s</p>
+
+      <ul class="ge-scene-nav__links">
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/scenes/">All scenes</a></li>
+
+        <li><a href="/film?t=42.083">Watch in the film</a></li>
+
+        <li><a href="/scenes/08-lavender-voice.html" rel="prev">Previous: Lavender voice</a></li>
+
+      </ul>
+
+    </nav>
+    <h1 id="p09-title">Parade and end mark</h1>
+    <p class="p09-lede">The closing eight seconds: a macro stroke, a parade of gradient icons whose cuts get faster and faster, a 12 fps strobe, then the C mark spins its hue wheel into rest and the film cuts to black.</p>
+    <ol class="p09-shots">
+      <li><span class="p09-tc">42.083 to 42.350</span><p><b>Macro stroke draw.</b> A white 165 px round-capped arc draws itself over a sky-to-green field that keeps rising. A mint glow rides the leading cap; the trailing start is motion-smeared for three frames because the cut lands mid-stroke. The head angle decays exponentially (tau 100 ms).</p></li>
+      <li><span class="p09-tc">42.367 to 42.867</span><p><b>Chat bubble.</b> The darker back layer settles with a vertical smear, the icon pushes in about 6 % on <code>settle</code>, the sky tint inside the body rises, and the last of three dots pops in with the same mint tip glow.</p></li>
+      <li><span class="p09-tc">42.883 to 45.400</span><p><b>Icon parade.</b> Cloud, envelope, push pin, music note, spark, clipboard, house, calendar, picture card, folder, ticket, each in soft fields of one colour family (the slots where the film has product icons get one two-colour ramp each). The film shows product icons in a four-colour palette here; the rebuild keeps their cadence, sizes and motion with generic objects. Each one is held for less time than the one before: 250, 550, 433, 317, 217, 183, 167, 133, 117, 83 and 83 ms. Most icons enter with one part smeared along a single axis (the cloud's top arc, the note's left edge, the house wall, the calendar's lower half folding toward you) and push in 3 to 9 %. The hue wheel inside the pin turns counter-clockwise and slows down; the clipboard's short bar draws itself left to right.</p></li>
+      <li><span class="p09-tc">45.417 to 46.317</span><p><b>12 fps strobe.</b> Eleven static icons, five frames each, shrinking from about 500 px to about 250 px so the last one already matches the size of the mark.</p></li>
+      <li><span class="p09-tc">46.333 to 48.983</span><p><b>C end mark.</b> The mark cuts in at 266 px and its conic gradient spins about 218 deg counter-clockwise into rest, fast at first and slowing exponentially, with the hues motion-blurred around the ring while it is fast. The magenta and violet bridge sweeps through the opening and stays parked there, so at rest the C reads as one continuous ramp, coral to blue. It settles to 232 px by 47.42 s, then holds.</p></li>
+      <li><span class="p09-tc">49.000 to 50.000</span><p><b>Cut to black.</b> No fade.</p></li>
+    </ol>
+    <h2>Techniques</h2>
+    <ul class="p09-tech">
+      <li><b>Gradient icon.</b> Each colour region is blurred once into a field, then clipped by a crisp silhouette, so the inside is soft and the edge stays sharp. Depth comes from an offset back layer, never a shadow. Cut-outs are pure white.</li>
+      <li><b>Directional smear.</b> Only the part that moves is blurred, and only along its direction of travel, with a smooth Gaussian falloff; the blur decays over 50 to 300 ms. The smeared part sits behind the rest of the icon, so the colour stays solid where they overlap.</li>
+      <li><b>Cadence.</b> Hold times shrink by about 0.8 per cut, then lock to a 12 fps strobe. After that comes a long, calm hold on the mark and a hard cut.</li>
+      <li><b>Conic glyph.</b> One continuous hue wheel inside the C silhouette. The bridge hues stay hidden in the opening at rest and only show while the gradient spins.</li>
+    </ul>
+    <p class="p09-muted">All icons are generic objects drawn for this rebuild. Seek with <kbd>,</kbd> and <kbd>.</kbd> one frame at a time, or add <code>?t=46.4&amp;paused=1</code> to the URL.</p>
+  </main>
+
+  <script type="module" src="/assets/stage.js"></script>
+</body>
+</html>

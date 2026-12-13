@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectral night · Energy</title>
+  <meta name="description" content="Frame-accurate rebuild of the opening 4.37 seconds: a spectral aurora on black, a light streak that becomes a pill, a letter-by-letter blur reveal and a comet orbit that accelerates into the cut.">
+  <link rel="canonical" href="https://energy.daishuge.win/scenes/01-spectral-night.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Energy">
+  <meta property="og:title" content="Spectral night · Energy">
+  <meta property="og:description" content="Frame-accurate rebuild of the opening 4.37 seconds: a spectral aurora on black, a light streak that becomes a pill, a letter-by-letter blur reveal and a comet orbit that accelerates into the cut.">
+  <meta property="og:url" content="https://energy.daishuge.win/scenes/01-spectral-night.html">
+  <meta property="og:image" content="https://energy.daishuge.win/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A prompt pill reading Ask C, outlined by a comet of coloured light on black.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Spectral night · Energy">
+  <meta name="twitter:description" content="Frame-accurate rebuild of the opening 4.37 seconds: a spectral aurora on black, a light streak that becomes a pill, a letter-by-letter blur reveal and a comet orbit that accelerates into the cut.">
+  <meta name="twitter:image" content="https://energy.daishuge.win/assets/og.png">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/assets/energy/c-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/energy/energy-fonts.css">
+  <link rel="stylesheet" href="/assets/energy/energy.css">
+  <link rel="stylesheet" href="/assets/stage.css">
+  <link rel="stylesheet" href="/scenes/css/01-spectral-night.css">
+  <link rel="modulepreload" href="/assets/energy/energy.js">
+  <link rel="modulepreload" href="/scenes/js/01-spectral-night.js">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="ge-stage-page ge-stage-page--notes s01-page">
+  <div id="ge-stage" data-scene="/scenes/js/01-spectral-night.js"></div>
+
+  <main class="s01-notes" aria-labelledby="s01-title">
+
+    <nav class="ge-scene-nav" aria-label="Scene navigation">
+
+      <p class="ge-scene-nav__where">Scene 01 of 9 · 0.000–4.367 s</p>
+
+      <ul class="ge-scene-nav__links">
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/scenes/">All scenes</a></li>
+
+        <li><a href="/film?t=0.000">Watch in the film</a></li>
+
+        <li><a href="/scenes/02-brand-c.html" rel="next">Next: Brand C</a></li>
+
+      </ul>
+
+    </nav>
+    <h1 id="s01-title">Spectral night</h1>
+    <p class="s01-lede">The opening has no surfaces at all. Light is the only ink: a rainbow blooms along the bottom edge, a streak of light races in and turns out to be the outline of a prompt pill, and the pill only exists where a moving comet touches it. Every element enters right to left on a long ease-out, and the exit accelerates into a hard cut.</p>
+
+    <ol class="s01-shots">
+      <li>
+        <span class="s01-tc">0.000 – 0.083</span>
+        <h2>Black</h2>
+        <p>Five frames of pure <code>#000</code>. No vignette, grain or texture anywhere in the scene.</p>
+      </li>
+      <li>
+        <span class="s01-tc">0.083 – 1.500</span>
+        <h2>Spectral aurora</h2>
+        <p>One horizontal hue strip along the bottom edge (navy, teal, green, lime, yellow, orange, red, magenta, violet, blue) slides from far right to left over 1417 ms on <code>cubic-bezier(.25,.9,.55,1)</code>. Its brightness peaks at 0.27–0.37 s and falls to 13% by 1.37 s; the violet tail lingers as a faint haze until 2.5 s and is gone at 3.25 s.</p>
+        <p class="s01-tech">The light is a hue strip times an exponential falloff (about <code>e<sup>−h/215px</sup></code>) times a brightness envelope; there is no vertical motion, the rise is only the envelope. The rebuild uses the strip's colour measured at three heights every 2–4 frames, interpolated in log space between heights and shifted with the strip's travel between samples.</p>
+      </li>
+      <li>
+        <span class="s01-tc">0.900 – 1.683</span>
+        <h2>Light streak</h2>
+        <p>At 0.900 a streak pops on already about 230 px long, a needle-thin blue head and a fat, bloomy tail. The head runs left at 1100–1700 px/s along what becomes the pill's bottom edge and curls up the left cap, while the whole group slides 443 px left on a strong expo ease-out (2.5 s).</p>
+        <p class="s01-tech">The tail stays pinned at the start of the path; the head taper (3 px at the tip) and the outward bloom come from the fitted cross-section.</p>
+      </li>
+      <li>
+        <span class="s01-tc">1.633 – 2.970</span>
+        <h2>Top edge, plus and placeholder</h2>
+        <p>The top edge lights up in about 150 ms. The "+" (45 px, 4 px stroke, centred on the left cap's arc centre) de-blurs from 10 px. "Ask anything" develops letter by letter from blur to sharp, left to right; later letters take longer, so the word settles softly at its end.</p>
+        <p class="s01-tech">Each letter has two curves: opacity <code>g(p)</code> with <code>g = cubic-bezier(.81,.03,.5,.5)</code>, and a blur that falls linearly from 10 px to 0. All letters start brightening at about 1.15 s; their opacity durations grow from 1.0 s to 1.6 s left to right, and each letter is fully sharp at its own time, from 2.19 s for "A" to 3.00 s for "g". Both were fitted to the measured brightness and sharpness of every letter. The blur is drawn as a stack of copies with fixed blur radii whose opacities are cross-faded, so it stays smooth on every compositor. Google Sans Flex at weight 330 and 45.1 px with optical size 20 (cap height 32.3 px, stems about 3.8 px); the cap-height centre sits on the pill's axis.</p>
+      </li>
+      <li>
+        <span class="s01-tc">1.850 – 4.350</span>
+        <h2>Comet orbit and pull-back</h2>
+        <p>A comet about half the perimeter long circles the otherwise invisible pill clockwise: about 500 px/s, slowing to 140 px/s near 3.0 s, then accelerating past 1300 px/s as it rounds the right cap. Warm hues linger in the left cap while the comet slides through them. From about 2.9 s the group pulls back to ×0.96, still accelerating at the cut.</p>
+        <p class="s01-tech">One fragment shader draws all the light. For each pixel the nearest point on the pill centreline gives an arc position and a signed distance. Colour along the arc comes from the measured perimeter LUT (0.05 s × 20 px), resampled between LUT frames with motion compensation. The cross-section is a sharp two-gaussian core, an outward-only bloom at two widths with a crisp inner edge, and a faint inner wash; the bloom takes the colour blurred along the arc, and the bloom strengths per arc and time were fitted to the footage. The type has its own pull-back, which ends with a faster push in the last five frames.</p>
+      </li>
+      <li>
+        <span class="s01-tc">4.367</span>
+        <h2>Hard cut</h2>
+        <p>The scene ends on a frame boundary while the comet and the pull-back are both still accelerating, so the motion carries across the cut.</p>
+      </li>
+    </ol>
+
+    <p class="s01-foot">Copy and light are kept as in the film; no logo appears in this scene. Keys: Space play/pause, Left/Right step one frame, J/L reverse/forward, C toggles the controls. <a href="/scenes/">All scenes</a></p>
+  </main>
+
+  <script type="module" src="/assets/stage.js"></script>
+</body>
+</html>

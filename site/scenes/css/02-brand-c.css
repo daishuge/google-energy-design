@@ -1,0 +1,23 @@
+/* Scene page 02-brand-c: stage.css `ge-stage-page--notes` makes the stage fill the first viewport
+   and lets the page scroll; these rules only style the shot notes below the stage. */
+.c02-notes {
+  box-sizing: border-box;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  color: #D8D8E0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.c02-eyebrow { margin: 0 0 8px; color: #8A8A96; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.c02-notes h1 { margin: 0 0 12px; color: #F2F2F6; font-size: 32px; line-height: 1.2; font-weight: 500; }
+.c02-lede { margin: 0 0 32px; color: #B9B9C4; font-size: 18px; }
+.c02-shots { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.c02-shots li { padding-left: 16px; border-left: 2px solid #26262E; }
+.c02-shots h2 { margin: 2px 0 6px; color: #F2F2F6; font-size: 20px; font-weight: 500; }
+.c02-shots p { margin: 0 0 8px; }
+.c02-tc { color: #7CC4FF; font-size: 13px; font-variant-numeric: tabular-nums; }
+.c02-tech { color: #9A9AA6; font-size: 14px; }
+.c02-notes code { font-size: .92em; color: #E6E6EE; }
+.c02-foot { margin-top: 40px; color: #8A8A96; font-size: 14px; }
+.c02-foot a { color: #7CC4FF; }

@@ -1,0 +1,162 @@
+/* Scene-local styles for 06-teal-agentic (video 21.400-27.800 s). Stage px, 1920x1080.
+   Every value that moves is written from update(t) as an inline style or custom property.
+   Colour basis: BT.709 (BT.601-tuned literals converted with tools/fix709.py in foundation v2). */
+
+.ta-root { position: absolute; inset: 0; overflow: hidden; background: #000D0F; font-family: var(--ge-font-sans); color: #DCEFEC; }
+.ta-root * { box-sizing: border-box; }
+.ta-shot { position: absolute; inset: 0; overflow: hidden; display: none; }
+.ta-abs { position: absolute; }
+.ta-root .ge-icon { display: block; }
+.ta-cv { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* ------------------------------------------------------------------ S3 phone bottom */
+.s3-phone { position: absolute; left: 413px; width: 1094px; height: 1400px; border-radius: 171px; background: #000403;
+  box-shadow: 0 0 0 1.5px #1A423D, 0 0 60px 10px rgba(26, 66, 61, 0.18); }
+.s3-screen { position: absolute; left: 31px; right: 31px; bottom: 33px; height: 1300px; border-radius: 144px; overflow: hidden;
+  box-shadow: 0 0 22px 4px rgba(36, 86, 88, 0.32);
+  background: linear-gradient(180deg, #000104 0%, #000104 37.3%, #000E14 52.7%, #001A23 61.9%, #002632 71.2%, #032B39 74.2%, #07353B 83.5%, #0F4548 92.7%, #175053 100%); }
+.s3-glowB { position: absolute; left: 0; right: 0; bottom: 0; height: 200px;
+  background: linear-gradient(180deg, rgba(40,90,91,0) 0%, rgba(40,90,91,.6) 40%, #285A5B 52.5%, #5FA9AF 72.5%, #78C7CC 92.5%, #83D0D5 100%);
+  /* fades out toward the sides, so the lit side strips (glowL/glowR) carry the corners as in the film */
+  -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.25) 0%, #000 24%, #000 74%, rgba(0,0,0,.25) 100%);
+          mask: linear-gradient(90deg, rgba(0,0,0,.25) 0%, #000 24%, #000 74%, rgba(0,0,0,.25) 100%); }
+/* lit rim only along the bottom: the film's side edges have no crisp line, they turn into soft strips near the top */
+.s3-screen-rim { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 -2px 0 1px rgba(145, 223, 229, 0.75), inset 0 0 18px 3px rgba(102, 178, 179, 0.3);
+  -webkit-mask: linear-gradient(0deg, #000 0%, #000 10%, transparent 30%); mask: linear-gradient(0deg, #000 0%, #000 10%, transparent 30%); }
+.s3-glow { position: absolute; top: 0; bottom: 0; }
+.s3-glowL { left: 0; width: 320px;
+  background: linear-gradient(180deg, rgba(4,13,14,0) 0%, rgba(4,13,14,0) 36%, #040D0E 37.3%, #264C4D 52.7%, #579DA0 68.1%, #6CB9BF 77.3%, #7DCCD1 83.5%, #89D7DF 86.5%, #82D3DA 92.7%, #82D3DA 100%);
+  -webkit-mask: linear-gradient(90deg, rgba(0,0,0,.8) 0px, #000 10px, rgba(0,0,0,.66) 36px, rgba(0,0,0,.4) 76px, rgba(0,0,0,.14) 170px, rgba(0,0,0,0) 300px);
+          mask: linear-gradient(90deg, rgba(0,0,0,.8) 0px, #000 10px, rgba(0,0,0,.66) 36px, rgba(0,0,0,.4) 76px, rgba(0,0,0,.14) 170px, rgba(0,0,0,0) 300px); }
+.s3-glowR { right: 0; width: 400px;
+  background: linear-gradient(180deg, rgba(5,18,18,0) 0%, rgba(5,18,18,0) 36%, #051212 37.3%, #0C1B1D 40.4%, #112929 43.5%, #1A3E3D 46.5%, #204D4C 49.6%, #275E5D 52.7%, #327071 55.8%, #398282 58.8%, #419091 61.9%, #479C9C 65%, #4FA8A9 68.1%, #55B0B0 71.2%, #5BB6B8 74.2%, #5DBABC 77.3%, #61BEC0 80.4%, #64BFC1 83.5%, #67C2C4 86.5%, #6DC7C9 92%, #75CDD0 100%);
+  -webkit-mask: linear-gradient(270deg, rgba(0,0,0,.8) 0px, #000 10px, rgba(0,0,0,.74) 36px, rgba(0,0,0,.52) 76px, rgba(0,0,0,.3) 176px, rgba(0,0,0,.12) 260px, rgba(0,0,0,0) 380px);
+          mask: linear-gradient(270deg, rgba(0,0,0,.8) 0px, #000 10px, rgba(0,0,0,.74) 36px, rgba(0,0,0,.52) 76px, rgba(0,0,0,.3) 176px, rgba(0,0,0,.12) 260px, rgba(0,0,0,0) 380px); }
+.s3-dock { position: absolute; left: 0; top: 0; width: 1920px; height: 0; }
+.s3-disc { position: absolute; width: 151px; height: 151px; margin: -75.5px 0 0 -75.5px; border-radius: 50%;
+  background: linear-gradient(180deg, #2A8F87 0%, #2F9F95 50%, #38AAA0 100%); color: #012321; display: grid; place-items: center; --ge-icon-size: 90px; }
+.s3-home { position: absolute; left: 825px; width: 270px; height: 10px; border-radius: 5px; background: #9ADEE3; }
+.s3-pill { position: absolute; left: 960px; top: 0; width: 0; height: 0; }
+.s3-pill-bg { position: absolute; border-radius: 999px; background: #022421; filter: blur(12px); }
+.s3-pill-rim { position: absolute; border-radius: 999px; box-shadow: inset 0 3px 2px -1px rgba(144, 214, 211, 0.85), inset 0 10px 18px -8px rgba(113, 192, 189, 0.6); filter: blur(2px); }
+.s3-pill-content { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.s3-plus { position: absolute; left: -343.5px; top: -23.5px; width: 47px; height: 47px; }
+.s3-plus::before, .s3-plus::after { content: ''; position: absolute; background: #BBDEDA; border-radius: 2px; }
+.s3-plus::before { left: 22px; top: 0; width: 3px; height: 47px; }
+.s3-plus::after { left: 0; top: 22px; width: 47px; height: 3px; }
+.s3-text { position: absolute; left: -245px; top: -26px; font-size: 50px; line-height: 50px; font-weight: 400; color: #9BB6B3; white-space: nowrap; letter-spacing: 0.1px; }
+/* soft radial glow offset down-left of the glyph, crisp only along its lower edge */
+.s3-micdisc { position: absolute; left: 130px; top: -50px; width: 116px; height: 116px; border-radius: 50%;
+  background: radial-gradient(70% 70% at 45% 62%, #26796F 0%, #24756C 55%, rgba(36, 117, 108, 0) 100%);
+  -webkit-mask: linear-gradient(0deg, #000 0%, #000 30%, rgba(0,0,0,.4) 70%, transparent 100%);
+          mask: linear-gradient(0deg, #000 0%, #000 30%, rgba(0,0,0,.4) 70%, transparent 100%); }
+.s3-mic { position: absolute; left: 166px; top: -32px; width: 64px; height: 64px; color: #B1EAE3; --ge-icon-size: 64px; }
+.s3-wave { position: absolute; left: 0; top: 0; }
+.s3-wave i { position: absolute; width: 3.2px; border-radius: 2px; background: #BBDEDA; }
+
+/* ------------------------------------------------------------------ S4 agent task card */
+/* S4 card: a soft-edged glass body lit from below only. No rim on the top or sides and no all-round halo: the top
+   rises smoothly from the background (#04080C -> #172B2C over ~35 px), the sides carry a lit inner band that is
+   brightest low down, and the light line + halftone spill sit on and below the bottom edge (24.983: x 960 profile). */
+.ta-card { position: absolute; left: 0; top: 0; width: 824px; height: 425px; border-radius: 64px; }
+.ta-card-bg { position: absolute; inset: 0; border-radius: 64px; filter: blur(9px);
+  background: radial-gradient(420px 330px at 412px 425px, #316269 0%, #305F65 14%, #2A5357 29%, #234447 47%, #1D3739 62%, #142423 83%, #101B19 100%),
+    #101B19; }
+.ta-card-bg::after { content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(25, 46, 47, 0) 0px, rgba(25, 46, 47, 0.95) 34px, rgba(23, 42, 43, 0.75) 70px, rgba(20, 35, 35, 0) 130px); }
+.ta-card-edge { position: absolute; inset: 0; border-radius: 64px; pointer-events: none; filter: blur(2.5px);
+  box-shadow: inset 0 0 14px 5px rgba(56, 108, 112, 0.6), inset 0 -10px 18px -4px rgba(78, 160, 166, 0.55);
+  -webkit-mask: linear-gradient(0deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.15) 100%);
+          mask: linear-gradient(0deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.15) 100%); }
+.ta-card--mini { border-radius: 64px;
+  box-shadow: inset 0 0 2px 1px rgba(89, 158, 156, 0.16), inset 0 0 22px 6px rgba(37, 69, 70, 0.9), inset 0 -3px 5px -2px rgba(106, 208, 214, 0.8),
+    0 2px 0 -0.5px #6AD0D6, 0 0 26px 12px rgba(53, 116, 118, 0.34), 0 0 60px 18px rgba(35, 89, 91, 0.18), 0 14px 34px -8px rgba(106, 208, 214, 0.35); }
+.ta-card-halo { position: absolute; left: -46px; top: -40px; width: 916px; height: 530px; border-radius: 110px; pointer-events: none;
+  background: radial-gradient(circle, rgba(126, 222, 230, 0.95) 0.95px, rgba(126, 222, 230, 0) 1.75px) 0 0 / 4.5px 4.5px;
+  -webkit-mask: radial-gradient(40% 4.5% at 52% 88.5%, #000 30%, transparent 100%), radial-gradient(38% 8% at 56% 93%, rgba(0,0,0,.45) 0%, transparent 100%),
+    radial-gradient(8% 7% at 90% 86%, #000 0%, transparent 100%), radial-gradient(6% 6% at 10% 86%, rgba(0,0,0,.7) 0%, transparent 100%),
+    radial-gradient(2.6% 22% at 5.4% 70%, rgba(0,0,0,.75) 0%, transparent 100%), radial-gradient(2.8% 24% at 94.6% 69%, rgba(0,0,0,.85) 0%, transparent 100%);
+          mask: radial-gradient(40% 4.5% at 52% 88.5%, #000 30%, transparent 100%), radial-gradient(38% 8% at 56% 93%, rgba(0,0,0,.45) 0%, transparent 100%),
+    radial-gradient(8% 7% at 90% 86%, #000 0%, transparent 100%), radial-gradient(6% 6% at 10% 86%, rgba(0,0,0,.7) 0%, transparent 100%),
+    radial-gradient(2.6% 22% at 5.4% 70%, rgba(0,0,0,.75) 0%, transparent 100%), radial-gradient(2.8% 24% at 94.6% 69%, rgba(0,0,0,.85) 0%, transparent 100%); }
+.ta-card-line { position: absolute; left: 130px; right: 90px; top: 417px; height: 9px; border-radius: 5px; filter: blur(4px);
+  background: linear-gradient(90deg, rgba(120, 214, 222, 0.55) 0%, #9CEBF2 45%, #A9F4FA 75%, rgba(150, 236, 243, 0.8) 100%);
+  box-shadow: 0 4px 10px 0 rgba(96, 196, 204, 0.3); }
+.ta-card--mini .ta-card-line { left: 110px; right: 110px; top: 420px; height: 5px; background: #86E3E7; filter: blur(2.5px); opacity: 0.9; box-shadow: none; }
+.ta-badge { position: absolute; border-radius: 50%; display: grid; place-items: center; }
+.ta-badge--app { left: 38.5px; top: 58.5px; width: 85px; height: 85px; background: #FFFFFF; }
+.ta-badge--brand { left: 700px; top: 67px; width: 68px; height: 68px; background: #FFD200; color: #1A203C; font-weight: 700; font-size: 38px; line-height: 1; }
+.ta-title { position: absolute; left: 161px; top: 68px; font-size: 29px; line-height: 29px; font-weight: 580; color: #DCEFEC; white-space: nowrap; }
+.ta-body { position: absolute; left: 161px; top: 110px; font-size: 30px; line-height: 43px; font-weight: 400; color: #D8E8E6; white-space: nowrap; }
+.ta-thin { position: absolute; left: 42px; top: 259px; height: 3.5px; border-radius: 2px; background: linear-gradient(90deg, #415A5B, #5B7979); }
+.ta-thick { position: absolute; top: 254px; height: 13px; border-radius: 7px; background: #839190; }
+.ta-btn { position: absolute; top: 304px; height: 85px; border-radius: 42.5px; border: 2px solid rgba(106, 150, 150, 0.5);
+  display: grid; place-items: center; font-size: 30px; font-weight: 500; color: #52B8AD; white-space: nowrap; }
+
+/* ------------------------------------------------------------------ S5 round watch */
+/* glass lens lit from inside: the zone inside the edge brightens toward a hard rim; a 1 px dark ring outside, no halo */
+.s5-watch { position: absolute; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle, #000B0A 0%, #000B0A 52%, #051817 76%, #091E1D 88%, #0F2625 100%);
+  box-shadow: 0 0 0 1.5px #00090D; }
+.s5-content { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.s5-kim { position: absolute; left: -13px; top: -436px; font-size: 38px; line-height: 50px; font-weight: 500; color: #D2EAE7; white-space: nowrap; }
+.s5-bubble { position: absolute; left: -78px; top: -380px; width: 534px; height: 262px; border-radius: 54px; background: #0F2D2A; }
+.s5-btext { position: absolute; left: 38px; top: 30px; font-size: 46px; line-height: 52.5px; font-weight: 400; color: #DBFAF7; white-space: nowrap; }
+.s5-chip { position: absolute; left: -79px; top: -102px; width: 571px; height: 209px; border-radius: 96px; background: #000B0D;
+  box-shadow: inset 0 0 0 3px rgba(87, 140, 141, 0.70), inset 0 -10px 14px -2px rgba(96, 146, 148, 0.70), inset 0 6px 10px -2px rgba(16, 36, 38, 1), inset 0 0 22px 4px rgba(56, 105, 105, 0.35); }
+.s5-chip-dots { position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(circle, rgba(165, 219, 218, 0.9) 1px, rgba(165, 219, 218, 0) 1.8px) 0 0 / 5px 5px;
+  -webkit-mask: radial-gradient(45% 16% at 50% 98%, #000 10%, transparent 100%); mask: radial-gradient(45% 16% at 50% 98%, #000 10%, transparent 100%); }
+.s5-spark { position: absolute; left: -29px; top: -29px; width: 58px; height: 58px; color: #99CAC5; }
+.s5-spark svg { width: 58px; height: 58px; display: block; }
+.s5-ctitle { position: absolute; left: 60px; top: -76px; font-size: 44px; line-height: 51px; font-weight: 500; color: #DEF7F6; white-space: nowrap; }
+.s5-csub { position: absolute; left: 60px; top: 37px; font-size: 38px; line-height: 40px; font-weight: 500; color: #AFDDD9; white-space: nowrap; }
+.s5-reply { position: absolute; width: 137px; height: 137px; margin: -68.5px 0 0 -68.5px; border-radius: 50%; background: #194946; color: #37958D; display: grid; place-items: center; --ge-icon-size: 62px; }
+/* lit from below: brightest along the bottom of the rim, none at the top (rim luma by angle at 25.067) */
+.s5-lens { position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle closest-side, rgba(66, 130, 130, 0) 80%, rgba(62, 124, 124, 0.3) 88%, rgba(64, 128, 128, 0.45) 94%, rgba(72, 140, 138, 0.72) 98.5%, rgba(78, 150, 146, 0.8) 100%);
+  -webkit-mask: linear-gradient(0deg, #000 0%, #000 22%, rgba(0,0,0,.62) 50%, rgba(0,0,0,.2) 72%, transparent 86%);
+          mask: linear-gradient(0deg, #000 0%, #000 22%, rgba(0,0,0,.62) 50%, rgba(0,0,0,.2) 72%, transparent 86%); }
+.s5-time { position: absolute; left: 0; top: 0; overflow: visible; }
+.s5-scroll { position: absolute; }
+
+/* ------------------------------------------------------------------ phones (S6 mosaic, S7 row) */
+.ta-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.ta-phone { position: absolute; background: #010505; box-shadow: 0 0 0 1.2px #1F514C, 0 0 0 3px rgba(25, 84, 78, 0.22); }
+.ta-screen { position: absolute; overflow: hidden; }
+.ta-txt { position: absolute; white-space: nowrap; }
+.ta-pct { margin-left: 0.25em; }
+.ta-edge { position: absolute; pointer-events: none;
+  box-shadow: inset 0 0 0 1.5px rgba(142, 230, 226, 0.8), inset 0 0 12px 3px rgba(100, 213, 206, 0.75), inset 0 0 46px 8px rgba(51, 158, 151, 0.45);
+  -webkit-mask: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.45) 60%, #000 88%); mask: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.45) 60%, #000 88%); }
+.ta-shape { position: absolute; left: 0; top: 0; overflow: visible; }
+.ta-runpill { position: absolute; border-radius: 999px; background: #0A3232;
+  box-shadow: inset 0 -14px 18px -6px rgba(76, 168, 170, 0.85), inset 0 -3px 2px -1px rgba(112, 201, 201, 0.8); filter: blur(1.5px); }
+.ta-stopdisc { position: absolute; border-radius: 50%; background: radial-gradient(circle, #189997 0%, #149090 25%, #128285 42%, rgba(16, 105, 106, 0.8) 60%, rgba(15, 76, 75, 0.4) 80%, rgba(15, 76, 75, 0) 100%); }
+.ta-stopsq { position: absolute; border: 2.6px solid #ACF3F7; border-radius: 6px; }
+.ta-dockdisc { position: absolute; border-radius: 50%; background: linear-gradient(180deg, #268A81, #2F9C8E); color: #0B3936; display: grid; place-items: center; }
+.ta-whitedisc { position: absolute; border-radius: 50%; background: #F4F7F6; display: grid; place-items: center; }
+.ta-home { position: absolute; border-radius: 4px; background: #E5F4F2; }
+.ta-cam-hole { position: absolute; border-radius: 50%; background: #000; }
+.ta-ico { position: absolute; display: grid; place-items: center; }
+.ta-battery { position: absolute; border-radius: 6px; background: #F1FEFE; }
+.ta-bubble-in { position: absolute; border-radius: 999px; background: #02221F; color: #9FBCB7; }
+.ta-bubble-out { position: absolute; border-radius: 28px; background: linear-gradient(180deg, #03B19E, #00B9A6); color: #02342E; }
+.ta-key { position: absolute; border-radius: 12px; background: rgba(16, 64, 58, 0.75); color: #ACE9E1; display: grid; place-items: center; }
+.ta-key--bare { background: none; }
+.ta-key--soft { background: rgba(12, 57, 52, 0.6); }
+.ta-shot--s6, .ta-shot--s7 { background: #04080C; }
+.ta-outline { position: absolute; border-radius: 999px; border: 1.3px solid rgba(116, 165, 160, 0.42); display: grid; place-items: center; color: #CEE7E4; }
+.ta-agentchip { position: absolute; border-radius: 999px; background: #061D1B; box-shadow: inset 0 0 0 1px rgba(135, 194, 190, 0.35); color: #FFFFFF; display: grid; place-items: center; }
+.ta-avatar { position: absolute; border-radius: 50%; background: linear-gradient(160deg, #F6CBA6, #CF9268); color: #3C2517; display: grid; place-items: center; font-weight: 500; }
+
+/* ------------------------------------------------------------------ page caption (outside the stage) */
+/* Page scrolling and stage height come from stage.css (.ge-stage-page--notes); only the typography is local. */
+.ta-notes { max-width: 980px; margin: 0 auto; padding: 32px 24px 64px; color: #C8D5D3; font: 15px/1.6 var(--ge-font-sans, system-ui); background: #000; }
+.ta-notes h1 { font-size: 22px; font-weight: 500; color: #E9F4F2; margin: 0 0 8px; }
+.ta-notes h2 { font-size: 16px; font-weight: 500; color: #E9F4F2; margin: 22px 0 6px; }
+.ta-notes p { margin: 6px 0; }
+.ta-notes ol { padding-left: 20px; }
+.ta-notes li { margin: 8px 0; }
+.ta-notes code, .ta-notes .tc { font-family: var(--ge-font-mono); font-size: 13px; color: #88DAD2; }
+.ta-notes a { color: #88DAD2; }

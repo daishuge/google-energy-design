@@ -1,0 +1,121 @@
+/* Scene 08 — lavender voice (video 30.917-42.083 s).
+   Stage coordinates are 1920x1080 px. Everything inside .s8-dev is laid out in device dp
+   (1px = 1dp): outer shell 434 x 945.5, screen 412.3 x 923.8 inset 10.85 (E02 geometry:
+   aspect .459, outer r .105 w, screen r .083 w, bezel .025 w). The scene module scales the
+   device with CSS zoom on .s8-dev__zoom (layout at stage scale, so text stays crisp) and tilts
+   it with one 3D transform per frame. */
+
+.s8-bg { position: absolute; inset: 0; background: #FFFFFF; }
+.s8-shot { position: absolute; inset: 0; overflow: hidden; }
+.s8-abs { position: absolute; left: 0; top: 0; }
+.s8-txt { position: absolute; white-space: nowrap; line-height: 1; font-family: var(--ge-font-sans); }
+
+/* ---------- device (E02) ---------- */
+.s8-dev { position: absolute; left: 0; top: 0; width: 434px; height: 945.5px; }
+.s8-dev__zoom { position: absolute; left: 0; top: 0; width: 434px; height: 945.5px; }
+.s8-dev__shell { position: absolute; inset: 0; border-radius: 45.6px; background: #ECF1F5; }
+.s8-dev__screen {
+  position: absolute; left: 10.85px; top: 10.85px; width: 412.3px; height: 923.8px;
+  border-radius: 36px; overflow: hidden; background: #FFFFFF; isolation: isolate;
+  clip-path: inset(0 round 36px); /* keeps composited children (blend, transforms) inside the rounded screen */
+}
+.s8-dev__over { position: absolute; inset: 0; }
+.s8-fill { position: absolute; inset: 0; }
+.s8-home { position: absolute; left: 152.15px; top: 909.8px; width: 108px; height: 3px; border-radius: 2px; background: #1E1F20; }
+
+/* status bar */
+.s8-status { position: absolute; left: 0; top: 0; width: 412.3px; height: 58px; color: #000; }
+.s8-status__time { position: absolute; left: 31px; top: 22.2px; font: 600 14.3px/1 var(--ge-font-sans); letter-spacing: .1px; }
+.s8-status__cam { position: absolute; left: 192.15px; top: 15px; width: 28px; height: 28px; border-radius: 50%; background: #000; }
+.s8-status__icons { position: absolute; left: 306px; top: 22px; width: 77px; height: 14px; fill: currentColor; }
+
+/* ---------- S1 aurora card ---------- */
+.s8-card { position: absolute; left: 0; top: 0; width: 480px; height: 610px; overflow: hidden; background: #0d2b2a; }
+.s8-card img, .s8-photo img, .s8-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- S2 social post + overlay ---------- */
+.s8-post { position: absolute; inset: 0; background: #FFFFFF; color: #111; }
+.s8-post .s8-txt { color: #121212; }
+.s8-photo { position: absolute; left: 0; width: 412.3px; height: 555px; overflow: hidden; }
+.s8-scrim { position: absolute; inset: 0; background: rgba(31, 74, 60, .2); }
+/* S2 header protection: neutral grey over the white post (film #9F9D9E over the app bar, then
+   #A5A3A4 -> #C4C2C3 down the author row; no green tint up here) */
+.s8-band {
+  position: absolute; left: 0; top: 0; right: 0; height: 175px;
+  background: linear-gradient(to bottom, rgba(58, 55, 57, .49) 0, rgba(58, 55, 57, .49) 112px, rgba(58, 55, 57, .455) 120px, rgba(58, 55, 57, .39) 145px, rgba(58, 55, 57, .30) 175px);
+}
+.s8-trayglow { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: linear-gradient(to top, rgba(174, 193, 238, .42), rgba(174, 193, 238, 0)); }
+.s8-ovbtn { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: rgba(39, 45, 46, .36); color: #fff; display: grid; place-items: center; --ge-icon-size: 22px; }
+.s8-wordmark { position: absolute; left: 206.15px; transform: translateX(-50%); white-space: nowrap; font: 500 26px/1 var(--ge-font-sans); color: #FFFFFF; text-shadow: 0 1px 4px rgba(0, 0, 0, .22); }
+.s8-follow { position: absolute; left: 322px; top: 80px; width: 76px; height: 30px; border-radius: 9px; background: #EEF0F1; font: 500 13px/30px var(--ge-font-sans); text-align: center; color: #1b1b1b; }
+.s8-avatar { position: absolute; border-radius: 50%; display: grid; place-items: center; color: #fff; font-family: var(--ge-font-sans); font-weight: 600; overflow: hidden; }
+.s8-tray { position: absolute; left: 24px; top: 829px; width: 368px; height: 68px; border-radius: 34px; background: rgba(255, 255, 255, .62); }
+.s8-tray__pill { position: absolute; left: 7px; top: 10px; width: 248px; height: 48px; border-radius: 24px; background: #fff; }
+.s8-tray__circ { position: absolute; top: 10px; width: 48px; height: 48px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: #1f1f1f; --ge-icon-size: 22px; }
+.s8-ico { position: absolute; display: grid; place-items: center; }
+.s8-canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* ---------- S3 visual result ---------- */
+.s8-dim { position: absolute; border-radius: 28.6px; box-shadow: 0 0 0 1600px rgba(0, 0, 0, .3); }
+.s8-brackets { position: absolute; overflow: visible; }
+.s8-sheet { position: absolute; left: 0; width: 412.3px; height: 520px; background: #FFFFFF; border-radius: 28px 28px 0 0; }
+.s8-sheet__handle { position: absolute; left: 190px; top: 17px; width: 32px; height: 4px; border-radius: 2px; background: #C4C7C5; }
+.s8-field { position: absolute; left: 14.6px; top: 36px; width: 322px; height: 51px; border-radius: 26px; background: #EFF1F4; }
+.s8-sheet .s8-txt { color: #1F1F1F; }
+.s8-strip { position: absolute; left: 12.5px; top: 324px; width: 420px; height: 150px; border-radius: 16px; overflow: hidden; }
+.s8-tab-ul { position: absolute; height: 2.5px; border-radius: 2px; background: #1F1F1F; }
+
+/* ---------- S4 call controls ---------- */
+.s8-callbtn {
+  position: absolute; height: 56px; border-radius: 28px; display: grid; place-items: center;
+  background: linear-gradient(#F6FAFD 0 62%, rgba(246, 245, 251, .80) 100%); color: #1F1F1F;
+}
+.s8-calllabel { position: absolute; width: 120px; text-align: center; color: #fff; font: 360 10.8px/1 var(--ge-font-sans); }
+
+/* ---------- S5 mail ---------- */
+.s8-mail { position: absolute; inset: 0; background: #DFE7F3; } /* measured, BT.709 */
+.s8-mail .s8-txt { color: #1F1F1F; }
+.s8-askpill { position: absolute; left: 60px; top: 50px; width: 239px; height: 53px; border-radius: 26.5px; background: #F6FAFD; }
+.s8-msgcard { position: absolute; left: 2px; top: 152px; width: 408.3px; height: 760px; border-radius: 28px 28px 0 0; background: #F6FAFD; }
+.s8-chip { position: absolute; left: 73px; top: 239px; width: 168px; height: 29px; border-radius: 15px; border: 1px solid #8E9293; box-sizing: border-box; }
+.s8-cx { position: absolute; overflow: hidden; }
+.s8-cx__solid { position: absolute; inset: 0; background: #F6FAFD; }
+.s8-cx__live { position: absolute; width: 412.3px; height: 923.8px; }
+.s8-live-bg {
+  background:
+    radial-gradient(30% 9% at 24% 3%, rgba(211, 242, 252, .95), rgba(211, 242, 252, 0) 100%),
+    radial-gradient(55% 18% at 92% 33%, rgba(211, 217, 248, .9), rgba(211, 217, 248, 0) 100%),
+    radial-gradient(45% 14% at 4% 31%, rgba(237, 243, 251, .85), rgba(237, 243, 251, 0) 100%),
+    linear-gradient(to bottom, #CBE2F9 0%, #D0E3F9 20%, #DBE6F9 34%, #EDF1FB 50%, #FAFBFE 68%, #FFFFFF 80%);
+}
+.s8-livehead { position: absolute; left: 0; top: 71px; width: 412.3px; height: 26px; display: flex; justify-content: center; align-items: center; gap: 6.5px; color: #1F1F1F; font: 500 15.8px/1 var(--ge-font-sans); }
+.s8-wave { flex: none; } /* size from the width/height attributes */
+
+/* ---------- S7 greeting ---------- */
+.s8-greet { position: absolute; left: 0; width: 1920px; text-align: center; white-space: nowrap; line-height: 1; font-family: var(--ge-font-sans); }
+.s8-greet span { display: inline-block; }
+.s8-greet .s8-dots { display: inline-flex; gap: 7px; vertical-align: middle; margin-right: 19px; }
+.s8-greet .s8-dots i { width: 6.5px; height: 6.5px; border-radius: 50%; background: currentColor; display: block; }
+
+/* ---------- S8 / S10 voice ---------- */
+.s8-vbtn { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: #F5F8FD; display: grid; place-items: center; box-shadow: 0 1px 8px rgba(77, 102, 163, .08); }
+.s8-bubble {
+  position: absolute; left: 0; top: 0; height: 101px; border-radius: 28px; background: #FFFFFF; box-sizing: border-box;
+  white-space: nowrap; color: #0B0B0B; font: 400 34px/101px var(--ge-font-sans); box-shadow: 0 12px 52px rgba(66, 101, 173, .10);
+}
+.s8-chipstar { position: absolute; width: 67px; height: 67px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 6px 30px rgba(88, 105, 204, .08); }
+.s8-topfade { position: absolute; left: 0; right: 0; top: 0; height: 300px; background: linear-gradient(#FFFFFF 0%, rgba(255, 255, 255, .85) 30%, rgba(255, 255, 255, 0) 100%); }
+.s8-sources { position: absolute; border-radius: 24px; background: rgba(240, 243, 251, .80); }
+.s8-sources__card { position: absolute; border-radius: 20px; background: #FFFFFF; }
+
+/* ---------- S9 status pill ---------- */
+.s8-pill { position: absolute; left: 0; top: 0; height: 209px; border-radius: 104.5px; background: #FFFFFF; }
+.s8-pill__icon { position: absolute; left: 79px; top: 81px; width: 47px; height: 47px; }
+.s8-pill__text {
+  position: absolute; left: 165px; top: 0; height: 209px; font: 500 47px/209px var(--ge-font-sans); white-space: nowrap;
+  background-image: linear-gradient(90deg, #3C4043 0%, #3C4043 20%, #4571D5 40%, #A7AAE9 60%, #A7AAE9 100%);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* The notes page under the stage uses the shared .ge-stage-page--notes / .ge-stage-notes styles (stage.css). */
+

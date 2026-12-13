@@ -1,0 +1,23 @@
+.lab-page { position: absolute; inset: 0; }
+.lab-light { position: absolute; left: 1200px; top: 880px; width: 680px; height: 180px; display: grid; place-items: center; border-radius: 24px; }
+.lab-type { position: absolute; left: 560px; top: 80px; }
+.lab-reveal { position: absolute; left: 560px; top: 140px; color: #fff; }
+.lab-words { position: absolute; left: 560px; top: 230px; width: 420px; color: #C5C5CA; }
+.lab-counter { position: absolute; left: 560px; top: 300px; color: #9CB1AC; }
+.lab-status { position: absolute; left: 560px; top: 600px; width: 560px; color: #8A8A96; font: 400 14px/1.4 var(--ge-font-sans); }
+.lab-morph { position: absolute; left: 1060px; top: 380px; }
+.lab-spark { position: absolute; left: 1220px; top: 400px; }
+.lab-comet-css { position: absolute; left: 700px; top: 720px; width: 300px; height: 80px; border-radius: 40px; display: grid; place-items: center; color: #fff; font: 400 18px/1 var(--ge-font-sans); }
+.lab-cmark { position: absolute; left: 1700px; top: 380px; }
+
+/* page 2 (foundation v2 primitives), 4 x 4 cells of 480 x 270 */
+.lab2-label { position: absolute; width: 450px; color: #8A8A96; font: 500 13px/1.3 var(--ge-font-sans); }
+.lab2-info { position: absolute; left: 16px; top: 1030px; width: 450px; color: #8A8A96; font: 400 12px/1.35 var(--ge-font-sans); }
+.lab2-type { position: absolute; left: 16px; top: 880px; width: 450px; color: #C9C7C9; }
+.lab2-reveal { position: absolute; left: 496px; top: 850px; width: 450px; color: #fff; font: 400 40px/1.25 var(--ge-font-sans); }
+.lab2-hero { position: absolute; left: 496px; top: 990px; color: #fff; font: 400 40px/1 var(--ge-font-sans); }
+.lab2-bubble { position: absolute; right: 500px; top: 900px; max-width: 420px; padding: 18px 26px; border-radius: 30px; background: #E8E1FB; color: #1F1F1F; font: 400 26px/1.2 var(--ge-font-sans); white-space: nowrap; }
+.lab2-icons { position: absolute; left: 1456px; top: 860px; display: flex; gap: 14px; color: #E6E8EA; }
+.lab2-sparks { position: absolute; left: 1456px; top: 330px; display: flex; gap: 30px; }
+.lab2-sparks figure { margin: 0; display: grid; justify-items: center; gap: 6px; color: #8A8A96; font: 400 13px/1 var(--ge-font-sans); }
+.lab2-pan { left: 1456px; top: 920px; width: 440px; }

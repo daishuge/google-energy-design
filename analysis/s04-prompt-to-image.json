@@ -1,0 +1,805 @@
+{
+ "segment": "s04-prompt-to-image",
+ "window": [
+  14.7,
+  18.7
+ ],
+ "timing_note": "Times are true video times (frame/60). The 4 fps frames and contact sheets in work/frames and work/sheets are +0.117 s late against their labels (measured).",
+ "shots": [
+  {
+   "t0": 14.7,
+   "t1": 14.833,
+   "description": "Tail of previous segment: multicolour 4-point spark falls to bottom centre and fades; hard cut at 14.850 (measured)."
+  },
+  {
+   "t0": 14.85,
+   "t1": 15.483,
+   "description": "Phone with dark assistant home: pull-back zoom (1.6x→1x), greeting fades in ~80 ms, keyboard slides up pushing the input bar; halftone star background drifts red→violet."
+  },
+  {
+   "t0": 15.5,
+   "t1": 16.567,
+   "description": "Scale match cut to standalone glass prompt bar; 'Help me imagine Alaska' typed at 50 ms/char with accent-tinted trail; bar widens with text; camera pull-back; caret off at 16.500."
+  },
+  {
+   "t0": 16.583,
+   "t1": 17.083,
+   "description": "Image card 1 (4:3 mountain) on flat #b6e9fc: scale 0.82→0.97, depth/luminance fog reveal from #89d7eb, blur resolves, radius 89.5→69 px."
+  },
+  {
+   "t0": 17.1,
+   "t1": 17.117,
+   "description": "Colour-wash cut: 50% then 75% #ed3c42 over outgoing frame, hard cut at 17.133."
+  },
+  {
+   "t0": 17.133,
+   "t1": 17.633,
+   "description": "Image card 2 (3:4 red-lit portrait) on flat #ed3c42: starts flat #210f0d, red blurry forms sharpen near-first, radius 73.5→54 px."
+  },
+  {
+   "t0": 17.65,
+   "t1": 17.667,
+   "description": "Colour-wash cut: 50% then 75% #ddb5f4, hard cut at 17.683."
+  },
+  {
+   "t0": 17.683,
+   "t1": 18.633,
+   "description": "Image card 3 (~1:1→0.95 fireweed) on flat #ddb5f4: starts white, stalk → flat lavender flower silhouettes → texture → background white→mint→green; radius 67.5→48 px. Hard cut to black at 18.650."
+  }
+ ],
+ "elements": [
+  {
+   "id": "E1",
+   "name": "Halftone star field",
+   "kind": "background/texture",
+   "t0": 14.85,
+   "t1": 16.567,
+   "geometry": {
+    "lattice": "square lattice rotated 45deg, FFT peaks at ±45±7deg (measured)",
+    "nn_pitch_px_bar_shot": "22.5±2 (19–26 due to warp) (measured)",
+    "horizontal_neighbour_px": "≈32 (measured)",
+    "nn_pitch_px_phone_shot": "16–19 at 14.88s, 13–15 at 15.48s (measured)",
+    "star_shape": "4-point concave star, tips on screen x/y axes, tip-to-tip ≈16 px in bright areas (≈0.7×pitch) (measured); size 0→0.75×pitch (estimated)",
+    "warp": "low-freq displacement wavelength 400–700 px, amplitude ±8–12 px (estimated)",
+    "light_field": "soft blobs 300–600 px, darker behind centre object (estimated)",
+    "frame_mean_luminance": "1.9–5.0/255 (measured)"
+   },
+   "colors": [
+    "#361b17 ember (14.88) (measured)",
+    "#3f141a crimson (15.07) (measured)",
+    "#4e2539 raspberry (15.23) (measured)",
+    "#4d345f violet (15.48) (measured)",
+    "#2c1018 (15.50 restart) (measured)",
+    "#59233c/#5c274f (15.73) (measured)",
+    "#683061 (15.98) (measured)",
+    "#5f3367 (16.23) (measured)",
+    "#52366c sides / #483772 bottom (16.48) (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "no bloom; flat-coloured stars (measured)",
+    "bottom of frame 15–25deg bluer than top (measured)",
+    "brightness ramp p99 lum 21.5→49.7 over 15.50–16.00 (measured)"
+   ],
+   "motion": [
+    "hue drift red→violet ≈1.0 s, restarts each shot (measured)",
+    "zooms with camera: phone shot ≈0.25%/frame vs phone 0.54%/frame (parallax ≈0.5) (measured); bar shot ≈0.15%/frame equal to bar (measured)",
+    "light field evolves (phase-corr peak 0.07–0.35) (measured); drift 20–40 px/s (estimated)"
+   ],
+   "recipe": "WebGL fragment shader: warp coords by fbm (λ≈550px, amp≈10px); rotate 45deg, cell=fract(q/pitch)-0.5; rotate back; superellipse n≈0.6 star SDF; radius=0.36*L where L=smoothstep(.25,.85,fbm(p/480+t*.03)) times centre darkening; colour = hue(u_prog + 0.25*(y-0.5)) * alpha * gain; hue stops #3a1416→#5c1f30→#683061→#4c376e; gain 0.45→1 in 500 ms. Canvas fallback: path stars on rotated grid sized from low-res noise texture.",
+   "trademark": false,
+   "neutral_variant": "Generic technique; keep as is."
+  },
+  {
+   "id": "E2",
+   "name": "Phone device frame",
+   "kind": "device frame",
+   "t0": 14.85,
+   "t1": 15.483,
+   "geometry": {
+    "outer_bbox_at_15.483": "x745–1174 (w≈430), y94–992 (h≈898) (measured)",
+    "aspect": "2.09 (measured)",
+    "screen": "x757–1163, y105–981; 393x852 pt at 1.033 px/pt (estimated)",
+    "rim": "1–2 px #2b1f33–#33253c + ≈10 px bezel #170a1c (measured)",
+    "corner": "squircle, ≈56 px equivalent radius (13% width) (estimated)",
+    "camera_hole": "28 px circle #0f0f0f at (959.5,134.5) (measured)"
+   },
+   "colors": [
+    "#33253c rim (env-tinted) (measured)",
+    "#170a1c bezel (measured)",
+    "#000000 screen (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "rim picks up halftone hue (red at 14.9s, violet at 15.5s) (measured)"
+   ],
+   "motion": [
+    "width 688→429 px over 14.850→15.483 (measured)",
+    "fit w=410+75e^(-t/28ms)+202e^(-t/280ms), rms 1.2 px (measured)",
+    "scale about (960,543) (measured)"
+   ],
+   "recipe": "div.phone 430x898, border-radius 56px (squircle mask if possible), inset box-shadow 1.5px env-tinted rim + 11px #170a1c; screen radius 46px; 28px punch-hole at top 29px. Animate scale 1.68→1 over 1200ms cubic-bezier(.21,.84,.48,.96), cut at ~0.62 progress.",
+   "trademark": true,
+   "neutral_variant": "Generic rounded slab with small punch-hole camera (no pill island), no brand hardware cues."
+  },
+  {
+   "id": "E3",
+   "name": "Status bar and app top bar",
+   "kind": "status bar / top bar",
+   "t0": 14.85,
+   "t1": 15.483,
+   "geometry": {
+    "time_text": "'9:30' cap 10 px, bbox x789–816 y130–139 (measured)",
+    "status_icons": "x1058–1130 y129–141 (measured)",
+    "top_bar_y": "187.5 (measured)",
+    "menu_button": "42 px circle #1f1f1f centred x795; hamburger 24x15 px, 3x2px lines (measured)",
+    "new_chat_button": "41–42 px circle #1f1f1f centred x1123.5; dashed-circle pencil glyph 28x25 (measured)"
+   },
+   "colors": [
+    "#ffffff glyphs (measured)",
+    "#1f1f1f buttons (measured)"
+   ],
+   "typography": [
+    {
+     "text": "9:30",
+     "family": "system/Google Sans style",
+     "size_px": "≈14 semibold (estimated)",
+     "color": "#ffffff"
+    }
+   ],
+   "effects": [
+    "faint title text near menu at ~8–10% contrast (estimated)"
+   ],
+   "motion": [
+    "moves with phone zoom only"
+   ],
+   "recipe": ".icon-btn{width:40px;height:40px;border-radius:50%;background:#1f1f1f;display:grid;place-items:center;color:#fff} with 24px stroke icons.",
+   "trademark": true,
+   "neutral_variant": "Plain pencil or '+' new-chat icon instead of the dashed-circle product glyph."
+  },
+  {
+   "id": "E4",
+   "name": "Assistant greeting",
+   "kind": "typography",
+   "t0": 14.85,
+   "t1": 15.483,
+   "geometry": {
+    "bbox_at_15.483": "x819–1094, y342–408 (measured)",
+    "cap_height_px": "22 (measured)",
+    "x_height_px": "15.5 (measured)",
+    "line_pitch_px": "38 (measured)",
+    "centre_x": "958 (measured)"
+   },
+   "colors": [
+    "#ffffff (measured)"
+   ],
+   "typography": [
+    {
+     "text": "Hi Jordan, what’s on / your mind?",
+     "family": "Google Sans",
+     "weight": "400 (estimated)",
+     "size_px": "≈30.7 at phone width 430 (estimated)",
+     "line_height": "≈1.24 (estimated)",
+     "tracking": "0 (estimated)",
+     "align": "center",
+     "color": "#ffffff"
+    }
+   ],
+   "effects": [],
+   "motion": [
+    "fade grey→white: p99.9 brightness 69→214→235→246→251→255 over 14.850–14.933 (≈80 ms ease-out) (measured)",
+    "rides up with content as keyboard rises (measured)"
+   ],
+   "recipe": "font:400 30px/38px 'Google Sans',system-ui;color:#fff;text-align:center; keyframes color #444→#fff, 100ms cubic-bezier(.2,.8,.2,1).",
+   "trademark": false,
+   "neutral_variant": "Any first name."
+  },
+  {
+   "id": "E5",
+   "name": "In-app prompt bar with halftone glow",
+   "kind": "input",
+   "t0": 14.85,
+   "t1": 15.483,
+   "geometry": {
+    "bbox_at_15.483": "x774–1145 (371 px ≈359 pt), y538–616 (78 px ≈75.5 pt) (measured)",
+    "radius": "39 (pill) (measured)",
+    "side_margin": "17 px (measured)",
+    "plus_icon": "19x19 at x804 (measured)",
+    "mic_icon": "14x19 at x1050 (measured)",
+    "voice_icon": "14x19 at x1097 (measured)",
+    "placeholder_cap_px": "12.5 → ≈17 px font (estimated)",
+    "glow_band": "≈100 px above bar, halftone pitch 8–10 px (estimated)"
+   },
+   "colors": [
+    "#0c080e→#141220 fill gradient (measured)",
+    "#827b88 placeholder (measured)",
+    "#0a0a12→#362b61 glow band (measured)",
+    "#343777 under-bar rim glow (measured)"
+   ],
+   "typography": [
+    {
+     "text": "Ask Gemini",
+     "family": "Google Sans Text",
+     "weight": "400",
+     "size_px": "≈17 (estimated)",
+     "color": "#827b88"
+    }
+   ],
+   "effects": [
+    "halftone-textured ambient glow behind bar following world hue (measured)",
+    "1px top highlight line (measured)"
+   ],
+   "motion": [
+    "rises with keyboard (see E6)"
+   ],
+   "recipe": "Pill height 78px, radius 39, linear-gradient(#0c080e,#141220); behind it a halftone-glow band (E1 shader clipped to a vertical gradient mask, 100px tall).",
+   "trademark": true,
+   "neutral_variant": "Placeholder 'Ask anything'; generic voice glyph."
+  },
+  {
+   "id": "E6",
+   "name": "Dark virtual keyboard",
+   "kind": "keyboard",
+   "t0": 14.9,
+   "t1": 15.483,
+   "geometry": {
+    "panel_top_y": "≈629 (measured)",
+    "letter_key": "32x44 px (31x42.6 pt) (measured)",
+    "h_pitch": "38.3 px, gap 6–7 (measured)",
+    "row_pitch": "55 px, gap 11 (measured)",
+    "row_tops": "654,709,764,820 (measured)",
+    "side_margin": "14 px (measured)",
+    "shift_backspace_w": "43 px (measured)",
+    "bottom_row": "ABC 89, space 185, return 89 px (measured)",
+    "emoji_icon": "25 px (measured)",
+    "mic_icon": "18x27 (measured)",
+    "key_radius": "≈6 px (estimated)"
+   },
+   "colors": [
+    "#252526 keys (measured)",
+    "#aaaaab glyphs (measured)",
+    "#221626 panel top (measured)",
+    "#090d15 panel bottom (measured)"
+   ],
+   "typography": [
+    {
+     "text": "q w e r t y u i o p / a s d f g h j k l / z x c v b n m / ABC",
+     "family": "Google Sans style",
+     "size_px": "≈20 (estimated)",
+     "color": "#aaaaab"
+    }
+   ],
+   "effects": [
+    "no key shadows (measured)"
+   ],
+   "motion": [
+    "slide-up: bar position fraction of phone height 0.846→0.539; progress 0/38/64/79/97/100% at 14.883/14.917/14.950/14.983/15.083/15.217 (measured); ≈250 ms, τ≈60 ms (estimated)"
+   ],
+   "recipe": "CSS grid of keys 31x42.6pt, gap 6pt/11pt, background linear-gradient(#221626,#090d15); translateY(100%)→0 over 250ms cubic-bezier(.1,.9,.2,1), input bar sits on top of panel.",
+   "trademark": false,
+   "neutral_variant": "Generic keyboard; no vendor logo key."
+  },
+  {
+   "id": "E7",
+   "name": "Hero glass prompt bar",
+   "kind": "input",
+   "t0": 15.5,
+   "t1": 16.567,
+   "geometry": {
+    "centre": "(960,544.5) (measured)",
+    "at_15.500": "x486–1435, y412–677 (W949,H265) (measured)",
+    "at_16.483": "x528–1392, y450–638 (W864,H188) (measured)",
+    "width_over_H": "3.58→4.60 (grows with text) (measured)",
+    "radius": "0.5H (measured)",
+    "plus": "0.25H square, stroke 0.019H, centred 0.5H from left end (measured)",
+    "text_start": "0.90–0.93H from left end (measured)",
+    "cap_height": "0.15H → font ≈0.21H (measured)",
+    "caret": "0.011H x 0.21H (measured)",
+    "mic": "0.18H x 0.25H (measured)",
+    "voice_icon": "3 bars heights 0.15/0.26/0.07H, pitch 0.09H, round caps (measured)",
+    "mic_to_voice_pitch": "0.58H (measured)",
+    "voice_centre_to_right_end": "0.55H (measured)",
+    "caret_to_mic_gap": "0.33H (measured)"
+   },
+   "colors": [
+    "fill #060201→#0b040b (≈rgba(6,3,8,.9) over blurred backdrop) (measured)",
+    "rim top peak #504a49 (lum 119) at 33% width (measured)",
+    "rim bottom peak #444244 (lum 116) at 70% width (measured)",
+    "text #989698 (measured)",
+    "caret #939091 (measured)",
+    "icons #ffffff (measured)"
+   ],
+   "typography": [
+    {
+     "text": "Help me imagine Alaska",
+     "family": "Google Sans Text / Google Sans",
+     "weight": "400 (estimated)",
+     "size": "0.21H (≈56 px at H=265) (estimated)",
+     "tracking": "0 (estimated)",
+     "color": "#989698"
+    }
+   ],
+   "effects": [
+    "frosted translucency: backdrop blurred so dots disappear (blur ≥ 1.5–2× pitch) (estimated)",
+    "rim 2–3 px at H=265 (measured)",
+    "no outer shadow or halo (measured)"
+   ],
+   "motion": [
+    "bar widens symmetrically with typed text; mic left 1110→1166 px despite zoom-out (measured)",
+    "camera pull-back H 265→186, τ=315 ms (measured)"
+   ],
+   "recipe": ".prompt-bar{--H:64px;height:var(--H);border-radius:calc(var(--H)/2);background:rgba(6,3,8,.9);backdrop-filter:blur(calc(var(--H)*.25)) saturate(1.2);gap:calc(var(--H)*.29);font:400 calc(var(--H)*.21)/1 'Google Sans Text';color:#989698} ::before rim: 1px masked border with radial-gradient(40% 2px at 33% 0,rgba(255,255,255,.47),transparent) + radial-gradient(35% 2px at 70% 100%,rgba(255,255,255,.45),transparent) + 6% white base. Voice icon SVG path 'M5 8.4v7.2M12 5v14M19 10.5v3' stroke 1.8 round.",
+   "trademark": true,
+   "neutral_variant": "Replace 3-bar live-voice glyph with a generic waveform or headphone icon; keep glass pill technique."
+  },
+  {
+   "id": "E8",
+   "name": "Typewriter text with accent trail and caret",
+   "kind": "text animation",
+   "t0": 15.5,
+   "t1": 16.567,
+   "geometry": {
+    "caret": "3x57 px at H=265, 6–8 px after last glyph (measured)"
+   },
+   "colors": [
+    "accent #9b3d56 (15.50) → #97466e (15.73) → #8f4688 (15.95) → #8e3e9a (16.03) (measured)",
+    "settled grey #989698 (measured)",
+    "age ramp at 16.033: 0:#8e3e9a 3f:#913e96 6f:#8d4c93 9f:#8f5d91 12f:#916d92 15f:#957b96 21f:#989297 (measured)"
+   ],
+   "typography": [
+    {
+     "text": "Help me imagine Alaska",
+     "family": "Google Sans Text",
+     "weight": "400",
+     "color": "#989698"
+    }
+   ],
+   "effects": [
+    "accent ≈ halftone peak hue lifted to ~60% lightness (estimated)"
+   ],
+   "motion": [
+    "one char every 3 frames = 50 ms, linear, frames 63–93 (measured)",
+    "11 chars pre-typed at cut ⇒ typing began ≈14.95 s (estimated)",
+    "tint decays to grey over ≈350–450 ms, ease-out (measured)",
+    "caret solid during typing and 467 ms after, off at 16.500 (measured); blink period ≥1000 ms (estimated)"
+   ],
+   "recipe": "setInterval(addChar,50); each span animates color accentNow→#989698 over 420ms cubic-bezier(.3,0,.4,1); caret steady while typing, blink 530/530 ms after 500 ms idle.",
+   "trademark": false,
+   "neutral_variant": "Any prompt text."
+  },
+  {
+   "id": "E9",
+   "name": "Camera pull-back settle",
+   "kind": "camera move",
+   "t0": 14.85,
+   "t1": 18.633,
+   "geometry": {
+    "phone_shot": "scale ≈1.68→1 (asymptote w≈410) (measured)",
+    "bar_shot": "H 258.5→185 asymptote, start/asym 1.43 (measured)",
+    "cards": "0.82→1.0 of target (measured)"
+   },
+   "colors": [],
+   "typography": [],
+   "effects": [
+    "shots are cut at ≈0.97 of settle (on velocity) (measured)"
+   ],
+   "motion": [
+    "exponential settle τ=280 ms (phone main), 315 ms (bar), 280–290 ms (mountain/portrait), 330–335 ms (flower) (measured)",
+    "equivalent cubic-bezier(0.21,0.84,0.48,0.96) over 1200 ms (measured) (fit to exp k=4)"
+   ],
+   "recipe": "transform: scale(k)→scale(1) over 1200ms cubic-bezier(.21,.84,.48,.96), origin centre; start at cut, cut to next shot ~500–1000 ms in.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E10",
+   "name": "Flat colour field stage",
+   "kind": "background",
+   "t0": 16.583,
+   "t1": 18.633,
+   "geometry": {
+    "fill": "full-bleed, std 0–0.6 (measured)"
+   },
+   "colors": [
+    "#b6e9fc sky blue (measured)",
+    "#ed3c42 signal red (measured)",
+    "#ddb5f4 lilac (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "no vignette, no shadow under cards (measured)",
+    "field colour = key hue of the image (estimated)"
+   ],
+   "motion": [
+    "hard swap at cuts"
+   ],
+   "recipe": "section{background:var(--field)} with --field taken from the image's dominant key hue.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E11",
+   "name": "Generated-image card with depth-fog reveal",
+   "kind": "image card",
+   "t0": 16.583,
+   "t1": 18.633,
+   "geometry": {
+    "centre": "(959.5,540) (measured)",
+    "mountain": "ar 1.333; 724x545 → 858x644; asymptote 885x665; radius 89.5→69 px (measured)",
+    "portrait": "ar 0.751; 411x547 → 485x645; asymptote 500x666; radius 73.5→54 px (measured)",
+    "flower": "ar 0.989→0.951; 522x528 → 603x634; asymptote 608x640; radius 67.5→48 px (measured)",
+    "shared_target_height": "640–666 px ≈60% frame height (measured)",
+    "edges": "crisp 1px AA, no border, no shadow (measured)"
+   },
+   "colors": [
+    "fog start #89d7eb (mountain) (measured)",
+    "fog start #210f0d (portrait) (measured)",
+    "fog start #ffffff (flower) (measured)",
+    "intermediate flat lavender silhouettes ≈#c8b4f0, mint bg ≈#bfeedd (estimated)"
+   ],
+   "typography": [],
+   "effects": [
+    "mountain: L<96 bins ≥85% revealed by +120 ms; mid bins 65–75% by +235 ms; brightest 50% at +335 ms, 99% at +435 ms (measured)",
+    "spatial order near→far (foreground first, sky/background last) (measured)",
+    "blur σ ≥25 px → ≈4 px (+270 ms) → ≈1 px (+430 ms) in portrait (measured)",
+    "radius tightens 23–29% per shot following scale (measured)"
+   ],
+   "motion": [
+    "scale 0.82→1 exponential τ≈280–335 ms (measured)",
+    "reveal ≈450 ms (mountain, portrait), ≈750–800 ms (flower) (measured)",
+    "darkest bins already ≈40% at cut (measured)"
+   ],
+   "recipe": "WebGL: col=mix(u_fog,photo_lod,1-smoothstep(T-0.18,T,map)), map=depth (near=0) or luminance; T 0.15→1.15 over 450ms cubic-bezier(.25,.6,.35,1); lod/blur 24px→0 same span. CSS approx: fog layer + photo with filter blur(24px→0) saturate(.6→1) + mask-image from pre-rendered reveal map with threshold sweep (SVG feComponentTransfer feFuncA slope≈6, animated intercept). Card: centred, height min(61.6vh,665px), aspect var(--ar), animation scale .82→1 and --r 90px→66px over 1200ms cubic-bezier(.21,.84,.48,.96).",
+   "trademark": false,
+   "neutral_variant": "Use your own images or procedural art with their own depth/luminance maps; never reuse the source photos."
+  },
+  {
+   "id": "E12",
+   "name": "Colour-wash cut",
+   "kind": "transition",
+   "t0": 17.1,
+   "t1": 17.683,
+   "geometry": {
+    "coverage": "full frame, normal alpha over everything (measured)"
+   },
+   "colors": [
+    "next field colour (#ed3c42, #ddb5f4) (measured)"
+   ],
+   "typography": [],
+   "effects": [
+    "mix fractions 0.49–0.51 then 0.74–0.77 at all sampled pixels (measured)"
+   ],
+   "motion": [
+    "frame N 50%, N+1 75%, N+2 hard cut to new shot; 17.100/17.117→17.133 and 17.650/17.667→17.683 (measured)",
+    "≈33–50 ms total (measured)"
+   ],
+   "recipe": "Overlay div with next field colour; @keyframes wash{0%{opacity:0}33%{opacity:.5}66%{opacity:.75}100%{opacity:1}} 50ms steps(3,end); swap scene at end and remove overlay.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E13",
+   "name": "Shot hand-offs / match cuts",
+   "kind": "transition",
+   "t0": 14.833,
+   "t1": 18.65,
+   "geometry": {
+    "bar_match_cut_scale": "371→949 px width (×2.56) (measured)"
+   },
+   "colors": [],
+   "typography": [],
+   "effects": [],
+   "motion": [
+    "14.850 position match (spark lands where bar is) (estimated)",
+    "15.500 scale match cut on bar, halftone restarts at dark red (measured)",
+    "16.583 hard cut (measured)",
+    "18.650 hard cut to black (measured)"
+   ],
+   "recipe": "Scene switch preserving the focal element's centre; next scene starts with that element ~2.5x larger and already in camera-settle motion.",
+   "trademark": false,
+   "neutral_variant": "Generic."
+  },
+  {
+   "id": "E14",
+   "name": "Falling spark (tail of previous segment)",
+   "kind": "brand mark / particle",
+   "t0": 14.7,
+   "t1": 14.833,
+   "geometry": {
+    "path": "vertical drop to bottom centre (≈x960,y1050) (estimated)"
+   },
+   "colors": [
+    "multicolour conic (blue/green/yellow/red) (estimated)"
+   ],
+   "typography": [],
+   "effects": [
+    "soft glow halo (estimated)"
+   ],
+   "motion": [
+    "falls and fades out by 14.833 (measured)"
+   ],
+   "recipe": "See previous segment analysis; here only its exit.",
+   "trademark": true,
+   "neutral_variant": "Generic 4-point star with a single brand-free gradient."
+  }
+ ],
+ "palette": [
+  {
+   "name": "stage-black",
+   "hex": "#000000",
+   "role": "UI stage base (mean lum 2–5/255)"
+  },
+  {
+   "name": "halftone-ember",
+   "hex": "#3f141a",
+   "role": "star colour, shot start"
+  },
+  {
+   "name": "halftone-magenta",
+   "hex": "#683061",
+   "role": "star colour, mid shot peak"
+  },
+  {
+   "name": "halftone-violet",
+   "hex": "#4d376c",
+   "role": "star colour, shot end"
+  },
+  {
+   "name": "halftone-indigo-bottom",
+   "hex": "#483772",
+   "role": "bottom-of-frame star colour"
+  },
+  {
+   "name": "accent-crimson",
+   "hex": "#9b3d56",
+   "role": "typed text accent (early)"
+  },
+  {
+   "name": "accent-orchid",
+   "hex": "#8e3e9a",
+   "role": "typed text accent (late)"
+  },
+  {
+   "name": "text-grey",
+   "hex": "#989698",
+   "role": "settled typed text"
+  },
+  {
+   "name": "caret-grey",
+   "hex": "#939091",
+   "role": "caret"
+  },
+  {
+   "name": "placeholder",
+   "hex": "#827b88",
+   "role": "in-app placeholder"
+  },
+  {
+   "name": "glass-fill",
+   "hex": "#060308",
+   "role": "prompt bar fill (≈90% over blurred backdrop)"
+  },
+  {
+   "name": "rim-highlight",
+   "hex": "#504a49",
+   "role": "bar specular peak (≈rgba(255,255,255,.47))"
+  },
+  {
+   "name": "icon-btn",
+   "hex": "#1f1f1f",
+   "role": "round icon buttons"
+  },
+  {
+   "name": "key",
+   "hex": "#252526",
+   "role": "keyboard keys"
+  },
+  {
+   "name": "key-glyph",
+   "hex": "#aaaaab",
+   "role": "keyboard labels"
+  },
+  {
+   "name": "kb-panel-top",
+   "hex": "#221626",
+   "role": "keyboard panel top"
+  },
+  {
+   "name": "kb-panel-bottom",
+   "hex": "#090d15",
+   "role": "keyboard panel bottom"
+  },
+  {
+   "name": "phone-rim",
+   "hex": "#33253c",
+   "role": "device rim (env tinted)"
+  },
+  {
+   "name": "phone-bezel",
+   "hex": "#170a1c",
+   "role": "device bezel band"
+  },
+  {
+   "name": "field-sky",
+   "hex": "#b6e9fc",
+   "role": "result field 1"
+  },
+  {
+   "name": "fog-cyan",
+   "hex": "#89d7eb",
+   "role": "card 1 reveal start"
+  },
+  {
+   "name": "field-red",
+   "hex": "#ed3c42",
+   "role": "result field 2"
+  },
+  {
+   "name": "fog-maroon",
+   "hex": "#210f0d",
+   "role": "card 2 reveal start"
+  },
+  {
+   "name": "field-lilac",
+   "hex": "#ddb5f4",
+   "role": "result field 3"
+  },
+  {
+   "name": "fog-white",
+   "hex": "#ffffff",
+   "role": "card 3 reveal start; UI text/icons"
+  }
+ ],
+ "motion_tokens": [
+  {
+   "name": "type-cadence",
+   "duration_ms": 50,
+   "easing": "linear (steps)",
+   "used_for": "one character per 3 frames @60fps (measured)"
+  },
+  {
+   "name": "type-tint-decay",
+   "duration_ms": 420,
+   "easing": "cubic-bezier(0.3,0,0.4,1) (estimated)",
+   "used_for": "new glyph accent→grey (measured) 350–450 ms"
+  },
+  {
+   "name": "caret-idle-blink",
+   "duration_ms": 1060,
+   "easing": "steps(2)",
+   "used_for": "caret off 467 ms after last key; period ≥1000 ms (estimated)"
+  },
+  {
+   "name": "camera-settle",
+   "duration_ms": 1200,
+   "easing": "cubic-bezier(0.21,0.84,0.48,0.96)",
+   "used_for": "pull-back zoom; exp τ 280–335 ms (measured); cut at ≈0.97"
+  },
+  {
+   "name": "intro-snap",
+   "duration_ms": 80,
+   "easing": "exponential τ≈28 ms (measured)",
+   "used_for": "first frames of phone shot"
+  },
+  {
+   "name": "greeting-fade",
+   "duration_ms": 80,
+   "easing": "cubic-bezier(0.2,0.8,0.2,1) (estimated)",
+   "used_for": "grey→white greeting (measured)"
+  },
+  {
+   "name": "keyboard-rise",
+   "duration_ms": 250,
+   "easing": "cubic-bezier(0.1,0.9,0.2,1) (estimated)",
+   "used_for": "keyboard slide-up pushing input (τ≈60 ms) (measured)"
+  },
+  {
+   "name": "fog-reveal",
+   "duration_ms": 450,
+   "easing": "cubic-bezier(0.25,0.6,0.35,1) (estimated)",
+   "used_for": "image card depth/luminance reveal (flower ≈750–800 ms) (measured)"
+  },
+  {
+   "name": "blur-resolve",
+   "duration_ms": 450,
+   "easing": "ease-out (estimated)",
+   "used_for": "photo blur 24px→0 (estimated)"
+  },
+  {
+   "name": "radius-tighten",
+   "duration_ms": 1200,
+   "easing": "cubic-bezier(0.21,0.84,0.48,0.96)",
+   "used_for": "card radius −23…29% (measured)"
+  },
+  {
+   "name": "color-wash-cut",
+   "duration_ms": 50,
+   "easing": "steps(3): 0→.5→.75 then cut",
+   "used_for": "between result shots (measured)"
+  },
+  {
+   "name": "halftone-hue-drift",
+   "duration_ms": 1000,
+   "easing": "linear (estimated)",
+   "used_for": "background hue red→violet per shot (measured)"
+  },
+  {
+   "name": "halftone-gain-in",
+   "duration_ms": 500,
+   "easing": "ease-out (estimated)",
+   "used_for": "background brightness ramp at shot start (measured)"
+  }
+ ],
+ "components": [
+  {
+   "name": "halftone-star-field",
+   "purpose": "WebGL/canvas warped 45deg sparkle-dot halftone background with shaded noise field, hue drift and parallax zoom."
+  },
+  {
+   "name": "halftone-glow",
+   "purpose": "Same halftone clipped to a soft gradient band as in-UI ambient glow behind inputs/keyboards."
+  },
+  {
+   "name": "device-frame",
+   "purpose": "Generic phone shell with environment-tinted rim, bezel band and punch-hole; screen slot."
+  },
+  {
+   "name": "status-bar",
+   "purpose": "Time left, signal/wifi/battery right, white on black."
+  },
+  {
+   "name": "app-top-bar",
+   "purpose": "Two 40 px circular #1f1f1f icon buttons (menu, new)."
+  },
+  {
+   "name": "assistant-greeting",
+   "purpose": "Centred 2-line 30/38 px greeting with fast grey→white fade-in."
+  },
+  {
+   "name": "prompt-bar-glass",
+   "purpose": "Frosted dark pill input with dual specular rim, +, text, caret, mic, voice; widens with content; H-unit proportions."
+  },
+  {
+   "name": "typewriter-accent-trail",
+   "purpose": "50 ms/char typer whose new glyphs fade from accent hue to grey (~420 ms)."
+  },
+  {
+   "name": "caret-blink",
+   "purpose": "Thin grey caret, solid while typing, blinking after 500 ms idle."
+  },
+  {
+   "name": "virtual-keyboard-dark",
+   "purpose": "Dark keyboard (#252526 keys, purple→navy panel) with slide-up that pushes the input."
+  },
+  {
+   "name": "camera-settle",
+   "purpose": "Exponential pull-back zoom utility (scale k→1, 1200 ms, cubic-bezier(.21,.84,.48,.96)), cut early."
+  },
+  {
+   "name": "match-cut-zoom",
+   "purpose": "Scene switch keeping a focal element centred and scaled ~2.5x at the cut."
+  },
+  {
+   "name": "color-field-stage",
+   "purpose": "Full-bleed flat colour stage keyed to the image's dominant hue."
+  },
+  {
+   "name": "generative-image-card",
+   "purpose": "Centred rounded card with depth/luminance fog reveal, blur→sharp, scale 0.82→1 and radius tighten."
+  },
+  {
+   "name": "color-wash-cut",
+   "purpose": "3-frame 50%/75% overlay of the next scene colour, then hard cut."
+  }
+ ],
+ "reference_images": [
+  "work/s04-prompt-to-image/ref/01_phone_ui_t15.483.png",
+  "work/s04-prompt-to-image/ref/02_halftone_star_lattice_t16.483_x5.png",
+  "work/s04-prompt-to-image/ref/03_prompt_bar_tinted_typing_t15.733.png",
+  "work/s04-prompt-to-image/ref/04_prompt_bar_glass_boost6x_t16.483.png",
+  "work/s04-prompt-to-image/ref/05_bar_icons_t15.500_x2.png",
+  "work/s04-prompt-to-image/ref/06_reveal_mountain_sequence.png",
+  "work/s04-prompt-to-image/ref/07_reveal_portrait_flower_sequence.png",
+  "work/s04-prompt-to-image/ref/08_color_wash_transitions.png"
+ ]
+}

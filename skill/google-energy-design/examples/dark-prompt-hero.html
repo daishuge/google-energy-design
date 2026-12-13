@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark prompt hero · Energy starter</title>
+  <!-- Paths: this starter lives in examples/ beside ../assets/. In your project, put the page next to
+       your copy of assets/ and change every "../assets/" to "assets/" here and in the .js import. -->
+  <link rel="icon" href="../assets/c-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/energy-fonts.css">
+  <link rel="stylesheet" href="../assets/energy.css">
+  <style>
+    /* Night mode: pure black, no surfaces. The pill has no fill and no border:
+       moving light is the only thing that draws it (principle 1). */
+    html, body { height: 100%; margin: 0; }
+    body { display: grid; place-items: center; overflow: hidden; }
+    .hero { position: relative; z-index: 1; display: grid; justify-items: center; gap: 28px; width: min(760px, 92vw); }
+    .hero-pill {
+      --ge-h: 72px;
+      width: 100%;
+      /* idle: a 1 px hairline keeps the hit area discoverable; --hair is driven from JS */
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, calc(0.14 * var(--hair, 0)));
+    }
+    .hero-pill input {
+      position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0 calc(var(--ge-h) * 1.7) 0 calc(var(--ge-h) * 1.02);
+      border: 0; outline: 0; background: transparent; color: var(--ge-ink); caret-color: var(--ge-caret);
+      font: 400 calc(var(--ge-h) * 0.24) / 1 var(--ge-font-sans); border-radius: inherit;
+    }
+    .hero-pill input:focus-visible { box-shadow: 0 0 0 2px rgba(124, 196, 255, 0.5); }
+    .hero-pill .ge-prompt-pill__lead, .hero-pill .ge-prompt-pill__trail { position: relative; z-index: 1; pointer-events: none; }
+    .hero-pill .ge-prompt-pill__trail { padding-right: calc(var(--ge-h) * 0.12); }
+    .hero-status { min-height: 20px; color: var(--ge-ink-3); font: 400 14px/20px var(--ge-font-sans); }
+    canvas.hero-light { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+  </style>
+</head>
+<body class="ge-mode-night">
+  <canvas class="hero-light" aria-hidden="true"></canvas>
+  <main class="hero">
+    <label class="ge-prompt-pill ge-prompt-pill--comet hero-pill">
+      <span class="ge-prompt-pill__lead" data-icon="add"></span>
+      <span class="ge-prompt-pill__text" aria-hidden="true"></span>
+      <span class="ge-prompt-pill__trail" data-icon="mic"></span>
+      <input type="text" aria-label="Describe your idea" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="hero-status" role="status">Press Enter to see the working state.</p>
+  </main>
+  <script type="module" src="dark-prompt-hero.js"></script>
+</body>
+</html>

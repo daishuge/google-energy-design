@@ -1,0 +1,844 @@
+{
+ "segment": "s05-device-continuum",
+ "window": [
+  18.7,
+  21.5
+ ],
+ "actual_span": [
+  18.65,
+  21.383
+ ],
+ "cuts": {
+  "in": 18.65,
+  "internal": [
+   19.233,
+   19.783,
+   20.267
+  ],
+  "out": 21.4
+ },
+ "measurement_note": "60fps frame i at t=18.500+(i-1)/60; coordinates at 1920x1080; (measured)/(estimated) tags inline",
+ "shots": [
+  {
+   "t0": 18.65,
+   "t1": 19.217,
+   "description": "S1 'Create' glow pill hero centred on black with 4 keylines; width spring stretch, rim light creeps around, accelerating zoom into cut"
+  },
+  {
+   "t0": 19.233,
+   "t1": 19.767,
+   "description": "S2 round watch face hero (10:10, skeleton hands, listening waveform, blue bottom light); size-matched cut in, zoom into cut out"
+  },
+  {
+   "t0": 19.783,
+   "t1": 20.25,
+   "description": "S3 'Packing list' checklist card hero; rows reveal top->bottom (33ms stagger); exits sliding right +80px while fading"
+  },
+  {
+   "t0": 20.267,
+   "t1": 21.383,
+   "description": "S4 device continuum lineup: 7 surfaces bottom-aligned at y=1017 ascending in size; pan settles rightwards (exp tau 250ms) with gap compression; glows ignite right->left; hard cut 21.400 to teal pill (next segment)"
+  }
+ ],
+ "elements": [
+  {
+   "id": "keyline-grid",
+   "name": "Bounding-box keylines",
+   "kind": "background/guide",
+   "t0": 18.65,
+   "t1": 21.383,
+   "geometry": {
+    "line_width_px": "2 rendered (measured); recipe 1px (estimated)",
+    "solo": "4 lines tangent to hero bbox (measured)",
+    "lineup_V": [
+     60,
+     122,
+     144,
+     272,
+     296,
+     460,
+     486,
+     689,
+     713,
+     974,
+     998,
+     1374,
+     1402,
+     1856
+    ],
+    "lineup_H": [
+     90,
+     493,
+     681,
+     816,
+     866,
+     938,
+     960,
+     1017
+    ],
+    "note": "lines extend full frame, sit under surfaces (measured)"
+   },
+   "colors": [
+    "#2d2d2d vertical peak (measured)",
+    "#313034 horizontal peak (measured)",
+    "rgba(255,255,255,0.22) @1px equivalent (estimated)"
+   ],
+   "typography": [],
+   "effects": [
+    "none (flat hairline)"
+   ],
+   "motion": [
+    "bound to element geometry every frame; no fade-in (present from first frame) (measured)"
+   ],
+   "recipe": "Full-viewport SVG overlay below surfaces; per element draw x=left,x=right (full height) and y=top (full width) + shared baseline; stroke #fff opacity .22, width 1, crispEdges, non-scaling-stroke; update in same rAF as animation.",
+   "trademark": false,
+   "neutral_variant": "Generic; keep."
+  },
+  {
+   "id": "underglow",
+   "name": "Light-from-below under-glow surface treatment",
+   "kind": "effect",
+   "t0": 18.65,
+   "t1": 21.383,
+   "geometry": {
+    "profile_px_from_bottom": {
+     "3": "#6aa1f1",
+     "6": "#6096ee",
+     "10": "#5381da",
+     "15": "#4469c0",
+     "20": "#3955a3",
+     "30": "#293c71",
+     "40": "#1f2e53",
+     "60": "#182236",
+     "80": "#151b29",
+     "120": "body #16151a"
+    },
+    "half_point_px": "13-18 lineup (measured); ~33 hero (measured)",
+    "tenth_point_px": "50-60 lineup; ~120 hero (measured)",
+    "edge_vs_center": "1.4x brighter at side rims (measured)",
+    "side_climb_px": "~300 on hero card (measured)"
+   },
+   "colors": [
+    "#6aa1f1",
+    "#5d8be1",
+    "#5381da",
+    "#3955a3",
+    "#1f2e53",
+    "#151b29"
+   ],
+   "typography": [],
+   "effects": [
+    "additive/screen-like inner glow",
+    "fixed-pixel falloff (not proportional to element height) (measured)",
+    "hero close-ups ~2x wider (measured)"
+   ],
+   "motion": [
+    "glow-ignite 150-200ms ease-out, stagger 70ms right->left in lineup (measured)"
+   ],
+   "recipe": "linear-gradient(to top, rgba(106,161,241,.95) 0, rgba(96,150,238,.85) 6px, rgba(83,129,218,.72) 10px, rgba(68,105,192,.55) 15px, rgba(57,85,163,.42) 20px, rgba(41,60,113,.25) 30px, rgba(31,46,83,.16) 40px, rgba(24,34,54,.07) 60px, transparent 120px) with mix-blend-mode:screen on ::after; ::before inset 0 0 18px 2px rgba(98,140,230,.55) masked linear-gradient(to top,#000 0 12%,transparent 55%)",
+   "trademark": false,
+   "neutral_variant": "Generic technique; any hue."
+  },
+  {
+   "id": "create-pill-hero",
+   "name": "'Create' glow pill (hero)",
+   "kind": "button",
+   "t0": 18.65,
+   "t1": 19.217,
+   "geometry": {
+    "first_frame_wh": [
+     281.5,
+     205
+    ],
+    "peak_width": 385,
+    "settled_wh": [
+     374.5,
+     243
+    ],
+    "pre_cut_wh": [
+     454,
+     292
+    ],
+    "radius": "h/2",
+    "center": [
+     959,
+     540.5
+    ],
+    "tags": "(measured)",
+    "lineup_wh": [
+     128,
+     80
+    ]
+   },
+   "colors": [
+    "fill #16151a (measured)",
+    "rim 3px: top #486bbd, bottom #618fda, left #4c79d3, right #384b86 (measured)",
+    "text #e4e3eb (measured)"
+   ],
+   "typography": [
+    {
+     "text": "Create",
+     "family": "Google Sans",
+     "weight": 400,
+     "size_px": "62-64 hero (estimated) (cap 46 (measured)); 20 in lineup",
+     "color": "#e8e8f0",
+     "align": "center"
+    }
+   ],
+   "effects": [
+    "all-round inset rim glow, light from lower-left",
+    "top 50% at ~18px, left 50% at ~15px (measured)"
+   ],
+   "motion": [
+    "width spring k~480 c~25 (zeta 0.57, 11.3% overshoot, peak 142ms, settle 233ms) (estimated)",
+    "height ease-out 205->243 over 233ms (measured)",
+    "rim-creep: bottom glow 0-230ms then sides 0-430ms (measured)",
+    "text opacity 0.12->1 over ~400ms ease-out (measured)",
+    "zoom-into-cut 1.00->1.21 over 333ms, power-in cubic-bezier(0.55,0,0.9,0.45) (estimated)"
+   ],
+   "recipe": "height:266px;padding:0 76px;border-radius:999px;background:#16151a;font:400 63px Google Sans;box-shadow:inset 0 -12px 30px -6px rgba(97,143,230,.95),inset 12px 0 26px -8px rgba(76,121,211,.8),inset -12px 0 26px -8px rgba(56,75,134,.6),inset 0 10px 24px -8px rgba(72,107,189,.75); keyframes width 281->385->374, height 205->243.",
+   "trademark": false,
+   "neutral_variant": "Same; any verb label."
+  },
+  {
+   "id": "watch-face-listening",
+   "name": "Round watch face with listening waveform",
+   "kind": "device/watch",
+   "t0": 19.233,
+   "t1": 21.383,
+   "geometry": {
+    "hero_diameter": "399.5 -> 489 -> 549 (measured)",
+    "lineup_diameter": "202 (measured)",
+    "hour_hand": "0.59r (measured)",
+    "minute_hand": "0.76r (measured)",
+    "time": "10:10",
+    "hand_width": "~17px outline, 5.5px stroke (estimated)",
+    "hub": "r 24 white ring, r 10 grey centre (estimated)",
+    "numerals": "00..55 every 5 min at r~0.90, tangential (estimated)",
+    "markers": "bars at 1,2,4,5,7,8,10,11; triangle at 12; dots d~32 at 3,9,(6) (estimated)",
+    "waveform": "5 bars w5 pitch 11.75 heights 12/40/50/26/10 at r=245 (measured)"
+   },
+   "colors": [
+    "face #151419 (measured)",
+    "glow 1.4% #abccfa, 7.5% #7eadeb, 10.6% #4e7fcb, 13.7% #3355a0, 16.7% #263b7a, 19.8% #222d5d, 22.8% #1f2548, 29% #1e2334, 41% #15181f (measured)",
+    "hands #ebebef (estimated)",
+    "grey #6b6b70 (estimated)"
+   ],
+   "typography": [
+    {
+     "text": "00 05 10 15 20 25 30 35 40 45 50 55",
+     "family": "Google Sans",
+     "size_px": "~19 at hero (estimated)",
+     "color": "#d8d8dc (estimated)"
+    }
+   ],
+   "effects": [
+    "vertical linear glow clipped by circle, near-white core",
+    "numerals in glow zone tinted"
+   ],
+   "motion": [
+    "scale entry 383ms cubic-bezier(0.10,0.75,0.95,1) (measured)",
+    "zoom-into-cut +12% in last ~150ms (measured)",
+    "glow 0->1 ~100ms; hands opacity ~300ms ease-out (measured)",
+    "seconds hand sweep 12.9 deg/s (measured)",
+    "waveform jitter +/-20% ~6-8Hz (measured)"
+   ],
+   "recipe": "SVG viewBox 0 0 491 491, clipPath circle; face circle #151419; rect with vertical linearGradient stops above + radial ellipse 60%x35% at bottom (opacity .5); ticks via rotate(i*6); skeleton hands = white round-capped stroke with dark inner slot; waveform rect rx2.5 with JS noise heights.",
+   "trademark": false,
+   "neutral_variant": "As is; optionally plain tick ring instead of numerals."
+  },
+  {
+   "id": "checklist-card",
+   "name": "'Packing list' checklist card",
+   "kind": "card",
+   "t0": 19.783,
+   "t1": 21.383,
+   "geometry": {
+    "lineup": {
+     "x": 998,
+     "y": 493,
+     "w": 376,
+     "h": 524,
+     "radius": 63
+    },
+    "hero": "509x709 -> 578x805 (measured)",
+    "padding": "48 top (icon), 33 sides, 41 bottom (measured)",
+    "row_pitch": 40.6,
+    "radio_d": 20,
+    "radio_stroke": "~2 (estimated)",
+    "radio_text_gap": 17,
+    "star": 22,
+    "moon_icon": 27,
+    "kebab_h": 21,
+    "tags": "(measured)"
+   },
+   "colors": [
+    "#16151a",
+    "#ebebf5"
+   ],
+   "typography": [
+    {
+     "text": "Packing list",
+     "family": "Google Sans",
+     "weight": 400,
+     "size_px": "35 (estimated) (cap 25 (measured))",
+     "color": "#ebebf5"
+    },
+    {
+     "text": "Base Layers / Hiking Boots / Camera / Water Bottle / Snacks / Eye Protection / Sleeping Bag / Batteries",
+     "family": "Google Sans Text",
+     "weight": 400,
+     "size_px": "24 (estimated) (cap 17 (measured))",
+     "line_height_px": "40.6 (measured)",
+     "color": "#ebebf5"
+    }
+   ],
+   "effects": [
+    "underglow (reference card)",
+    "hero light biased lower-right (measured)"
+   ],
+   "motion": [
+    "entry scale 0.88->1 over 317ms cubic-bezier(0.15,0.8,1,1) (measured)",
+    "row reveal stagger 33ms, 250ms each, cubic-bezier(0.45,0,0.55,1), translateY ~9px (measured)/(estimated)",
+    "exit translateX +80px ease-in over 133ms, opacity 1->0.52 (measured)"
+   ],
+   "recipe": "grid rows 40.6px; columns 20px 1fr 22px gap 17px; radio border 2px solid currentColor radius 50%; li animation row-in 250ms cubic-bezier(.45,0,.55,1) both, delay calc(var(--i)*33ms) from {opacity:.1; translateY(9px)}.",
+   "trademark": false,
+   "neutral_variant": "Same; any list. Moon glyph is Material-symbol style (Apache-2.0)."
+  },
+  {
+   "id": "device-continuum-lineup",
+   "name": "Device continuum lineup",
+   "kind": "layout/camera",
+   "t0": 20.267,
+   "t1": 21.383,
+   "geometry": {
+    "baseline_y": 1017,
+    "gap_px": "24-28 (avg 25.5) (measured)",
+    "items": [
+     {
+      "el": "icon button",
+      "x": [
+       60,
+       122
+      ],
+      "top": 959
+     },
+     {
+      "el": "Create pill",
+      "x": [
+       144,
+       272
+      ],
+      "top": 938
+     },
+     {
+      "el": "suggestion card",
+      "x": [
+       296,
+       460
+      ],
+      "top": 866,
+      "r": 36
+     },
+     {
+      "el": "watch",
+      "x": [
+       486,
+       689
+      ],
+      "top": 816
+     },
+     {
+      "el": "image card",
+      "x": [
+       713,
+       974
+      ],
+      "top": 681,
+      "r": 46
+     },
+     {
+      "el": "packing card",
+      "x": [
+       998,
+       1374
+      ],
+      "top": 493,
+      "r": 63
+     },
+     {
+      "el": "phone",
+      "x": [
+       1402,
+       1856
+      ],
+      "top": 90,
+      "r": 101
+     }
+    ],
+    "tags": "(measured)"
+   },
+   "colors": [
+    "#000000",
+    "#16151a",
+    "#6aa1f1"
+   ],
+   "typography": [],
+   "effects": [
+    "shared underglow",
+    "keylines for every element"
+   ],
+   "motion": [
+    "pan settle: offset_phone = -152px*exp(-t/250ms) (measured); CSS cubic-bezier(0.05,0.2,0.1,1) 1100ms (measured)",
+    "gap compression: offset ratio 1+0.11*n (n items to the right) (measured) -> gap 41.7->25px (estimated)",
+    "lineup dissolve-in 50-100ms from ~50% (measured)",
+    "glow ignite right->left: phone 100-200ms, packing 170-300, image 230-400, watch 280-450, suggestion/create 400-550, icon 450-650 (measured)",
+    "hold last 2 frames, hard cut 21.400 (measured)"
+   ],
+   "recipe": "@property --k number; .lineup{display:flex;align-items:flex-end;gap:calc(25px + 16.7px*var(--k));transform:translateX(calc(-152px*var(--k)));animation:settle 1100ms cubic-bezier(.05,.2,.1,1) both} @keyframes settle{from{--k:1}to{--k:0}}; children ignite 170ms ease-out delay calc(100ms + var(--from-right)*70ms).",
+   "trademark": false,
+   "neutral_variant": "Generic; swap flagged content per children."
+  },
+  {
+   "id": "glow-icon-button",
+   "name": "Circular sparkle icon button",
+   "kind": "button",
+   "t0": 20.35,
+   "t1": 21.383,
+   "geometry": {
+    "diameter": "~60 (measured)",
+    "bbox": [
+     60,
+     959,
+     122,
+     1018
+    ],
+    "icon": "18x18 4-point sparkle centred (measured)"
+   },
+   "colors": [
+    "#161b27 fill (measured)",
+    "rim glow #324675 top / bottom stronger (measured)",
+    "icon #ffffff"
+   ],
+   "typography": [],
+   "effects": [
+    "all-round rim glow, bottom-weighted"
+   ],
+   "motion": [
+    "slides in from off-screen with lineup; glow ignite ~450-650ms (measured)"
+   ],
+   "recipe": "width/height 60px;border-radius:50%;background:#161b27;box-shadow:inset 0 -6px 12px -2px rgba(98,140,230,.7), inset 0 0 8px rgba(72,107,189,.4); icon svg 18px.",
+   "trademark": true,
+   "neutral_variant": "Straight-edged 4-point star polygon or plus/dot glyph instead of the concave AI spark."
+  },
+  {
+   "id": "suggestion-card",
+   "name": "Suggestion card",
+   "kind": "card",
+   "t0": 20.3,
+   "t1": 21.383,
+   "geometry": {
+    "w": 164,
+    "h": 151,
+    "radius": 36,
+    "padding_left": 15,
+    "icon": "17px at top 21 (measured)",
+    "tags": "(measured)"
+   },
+   "colors": [
+    "#16151a",
+    "#eef1fa label",
+    "#ffffff body"
+   ],
+   "typography": [
+    {
+     "text": "Suggestion",
+     "size_px": "11 (estimated) (cap 8 (measured))",
+     "weight": "400-500 (estimated)"
+    },
+    {
+     "text": "Create a packing list for tonight",
+     "size_px": "18 (estimated) (cap 13 (measured))",
+     "line_height_px": "22 (measured)",
+     "weight": 400
+    }
+   ],
+   "effects": [
+    "small underglow peak #4863a9 at 10px (measured)"
+   ],
+   "motion": [
+    "glow ignite 400-550ms (measured)"
+   ],
+   "recipe": "surface --r:36px; padding 21px 15px 23px; icon 17px; label 11px; body 18/22.",
+   "trademark": true,
+   "neutral_variant": "Generic star/dot icon; same layout."
+  },
+  {
+   "id": "media-suggestion-card",
+   "name": "Image suggestion card",
+   "kind": "card",
+   "t0": 20.3,
+   "t1": 21.383,
+   "geometry": {
+    "w": 261,
+    "h": 336,
+    "radius": 46,
+    "photo": {
+     "x": [
+      731,
+      957
+     ],
+     "y": [
+      697,
+      860
+     ],
+     "radius": "~24 (estimated)"
+    },
+    "inset": "17-18 sides, 16 top (estimated)",
+    "tags": "(measured)"
+   },
+   "colors": [
+    "#16151a",
+    "photo sky #538ade/#90baf5, trees #010308 (measured)"
+   ],
+   "typography": [
+    {
+     "text": "Northern lights viewing map",
+     "size_px": "24 (estimated) (cap 17 (measured))",
+     "line_height_px": "29 (measured)",
+     "weight": 400
+    },
+    {
+     "text": "Suggestion",
+     "size_px": "11 (estimated)"
+    }
+   ],
+   "effects": [
+    "underglow #689fec@3px, #456bc5@10px, #2f478b@20px (measured)"
+   ],
+   "motion": [
+    "glow ignite 230-400ms (measured)"
+   ],
+   "recipe": "surface --r:46px; img inset 16px 18px, radius 24px, height 163px; title 24/29 left 19px; label 11px bottom 37px.",
+   "trademark": true,
+   "neutral_variant": "Replace third-party photo with radial-gradient sky (#9cc3f7 -> #4f86db -> #0c1a3a) + SVG tree-line silhouette."
+  },
+  {
+   "id": "phone-slab",
+   "name": "Phone slab with query bubble and map",
+   "kind": "device/phone",
+   "t0": 20.267,
+   "t1": 21.383,
+   "geometry": {
+    "w": 454,
+    "h": 927,
+    "radius": "100-103 (measured)",
+    "bubble": {
+     "x": 1531,
+     "y": 263,
+     "w": 300,
+     "h": 73,
+     "radius": 36.5
+    },
+    "map": {
+     "x": 1425,
+     "y": 358,
+     "w": 297,
+     "h": 393,
+     "radius": "~25"
+    },
+    "pin": {
+     "x": 1595,
+     "y": 543,
+     "w": 21,
+     "h": 29
+    },
+    "tags": "(measured)"
+   },
+   "colors": [
+    "#16151a slab",
+    "#202427 bubble",
+    "map #2b364d/#232743/#27354b/#393653",
+    "pin #df6685"
+   ],
+   "typography": [
+    {
+     "text": "Where’s the best place to view the northern lights in Alaska?",
+     "size_px": "18 (estimated) (cap 13 (measured))",
+     "line_height_px": "23 (measured)",
+     "weight": 400,
+     "color": "#ffffff"
+    },
+    {
+     "text": "Wiseman / Coldfoot",
+     "size_px": "12-13 (estimated)",
+     "weight": "500 (estimated)",
+     "color": "#ffffff with dark halo"
+    }
+   ],
+   "effects": [
+    "underglow, rim climbs ~250px (estimated)",
+    "no bezel/status bar (measured)"
+   ],
+   "motion": [
+    "first element visible; glow ignite 100-200ms (measured)"
+   ],
+   "recipe": "surface --r:101px 454x927; bubble pill #202427 padding 0 23px, 18/23; map card radius 25 with SVG feTurbulence+feDiffuseLighting terrain tinted blue-violet, 2px white route path, marker.",
+   "trademark": true,
+   "neutral_variant": "Procedural SVG terrain, circular dot marker (14px #df6685, 3px white ring) instead of teardrop pin, generic place names."
+  }
+ ],
+ "palette": [
+  {
+   "name": "void",
+   "hex": "#000000",
+   "role": "stage background"
+  },
+  {
+   "name": "keyline",
+   "hex": "#2d2d2d",
+   "role": "construction lines (peak of 2px; ~rgba(255,255,255,.22) at 1px)"
+  },
+  {
+   "name": "keyline-h",
+   "hex": "#313034",
+   "role": "horizontal keylines"
+  },
+  {
+   "name": "slab",
+   "hex": "#16151a",
+   "role": "card/pill/phone surface"
+  },
+  {
+   "name": "watch-face",
+   "hex": "#151419",
+   "role": "watch dial"
+  },
+  {
+   "name": "icon-slab",
+   "hex": "#161b27",
+   "role": "circular button fill"
+  },
+  {
+   "name": "bubble",
+   "hex": "#202427",
+   "role": "chat bubble fill"
+  },
+  {
+   "name": "rim",
+   "hex": "#26252a",
+   "role": "1px surface edge highlight"
+  },
+  {
+   "name": "glow-core",
+   "hex": "#6aa1f1",
+   "role": "under-glow at 3px"
+  },
+  {
+   "name": "glow-edge",
+   "hex": "#5d8be1",
+   "role": "side rim glow near bottom corners"
+  },
+  {
+   "name": "glow-mid",
+   "hex": "#5381da",
+   "role": "under-glow at 10px"
+  },
+  {
+   "name": "glow-low",
+   "hex": "#3955a3",
+   "role": "under-glow at 20px"
+  },
+  {
+   "name": "glow-deep",
+   "hex": "#1f2e53",
+   "role": "under-glow at 40px"
+  },
+  {
+   "name": "glow-tail",
+   "hex": "#151b29",
+   "role": "under-glow at 80px"
+  },
+  {
+   "name": "watch-glow-core",
+   "hex": "#abccfa",
+   "role": "watch bottom light"
+  },
+  {
+   "name": "watch-glow-mid",
+   "hex": "#7eadeb",
+   "role": "watch glow at 7.5% of diameter"
+  },
+  {
+   "name": "text",
+   "hex": "#ebebf5",
+   "role": "primary text and icons"
+  },
+  {
+   "name": "dial-grey",
+   "hex": "#6b6b70",
+   "role": "watch triangle/hub/seconds hand (estimated)"
+  },
+  {
+   "name": "pin",
+   "hex": "#df6685",
+   "role": "map marker"
+  },
+  {
+   "name": "sky-mid",
+   "hex": "#90baf5",
+   "role": "photo grade"
+  }
+ ],
+ "motion_tokens": [
+  {
+   "name": "cut-spring-stretch",
+   "duration_ms": 233,
+   "easing": "spring(mass 1, stiffness ~480, damping ~25) on width; height ease-out",
+   "used_for": "pill entering at a cut"
+  },
+  {
+   "name": "hero-enter",
+   "duration_ms": 350,
+   "easing": "cubic-bezier(0.12,0.78,0.95,1)",
+   "used_for": "watch/card scale-in from 0.81-0.88 at a cut"
+  },
+  {
+   "name": "zoom-into-cut",
+   "duration_ms": 130,
+   "easing": "cubic-bezier(0.55,0,0.9,0.45)",
+   "used_for": "+10-21% scale accelerate before each hero cut"
+  },
+  {
+   "name": "exit-slide-right",
+   "duration_ms": 133,
+   "easing": "cubic-bezier(0.7,0,0.84,0)",
+   "used_for": "card exits +80px with opacity->0.5"
+  },
+  {
+   "name": "dissolve-micro",
+   "duration_ms": 80,
+   "easing": "linear",
+   "used_for": "S3/S4 seam crossfade"
+  },
+  {
+   "name": "lineup-settle",
+   "duration_ms": 1100,
+   "easing": "cubic-bezier(0.05,0.2,0.1,1)",
+   "used_for": "lineup pan (152*exp(-t/250ms)) + gap 41.7->25px"
+  },
+  {
+   "name": "glow-ignite",
+   "duration_ms": 170,
+   "easing": "ease-out; stagger 70ms right->left",
+   "used_for": "under-glow switching on"
+  },
+  {
+   "name": "rim-creep",
+   "duration_ms": 440,
+   "easing": "ease-out",
+   "used_for": "hero pill glow travelling from bottom up the sides"
+  },
+  {
+   "name": "row-reveal",
+   "duration_ms": 250,
+   "easing": "cubic-bezier(0.45,0,0.55,1); stagger 33ms; translateY 9->0",
+   "used_for": "checklist rows"
+  },
+  {
+   "name": "text-fade",
+   "duration_ms": 350,
+   "easing": "ease-out",
+   "used_for": "labels/hands opacity at shot start"
+  },
+  {
+   "name": "wave-jitter",
+   "duration_ms": 50,
+   "easing": "step to random target, smoothed",
+   "used_for": "waveform bars +/-20%"
+  },
+  {
+   "name": "seconds-sweep",
+   "duration_ms": 1000,
+   "easing": "linear 12.9deg/s",
+   "used_for": "watch seconds hand"
+  }
+ ],
+ "components": [
+  {
+   "name": "keyline-grid",
+   "purpose": "Full-bleed hairlines generated from element bounding boxes, animated with them"
+  },
+  {
+   "name": "underglow-surface",
+   "purpose": "Near-black slab with blue light-from-below inner glow (--glow-scale, --glow-intensity)"
+  },
+  {
+   "name": "glow-pill-button",
+   "purpose": "Capsule button with all-round rim glow and stretch-spring entrance"
+  },
+  {
+   "name": "glow-icon-button",
+   "purpose": "Circular icon button with rim glow"
+  },
+  {
+   "name": "suggestion-card",
+   "purpose": "Small card: icon, micro label, two-line prompt"
+  },
+  {
+   "name": "media-suggestion-card",
+   "purpose": "Card with inset rounded image, title and micro label"
+  },
+  {
+   "name": "checklist-card",
+   "purpose": "Titled list with radio rings and star toggles, staggered row reveal"
+  },
+  {
+   "name": "watch-face-listening",
+   "purpose": "Analog skeleton-hand face with bottom light and live waveform"
+  },
+  {
+   "name": "waveform-indicator",
+   "purpose": "Five rounded bars with noise-driven heights"
+  },
+  {
+   "name": "phone-slab",
+   "purpose": "Bezel-less rounded screen container"
+  },
+  {
+   "name": "query-bubble",
+   "purpose": "Pill chat bubble for a user question"
+  },
+  {
+   "name": "map-result-card",
+   "purpose": "Stylised terrain map with route and marker (neutral SVG)"
+  },
+  {
+   "name": "device-continuum-lineup",
+   "purpose": "Baseline-aligned ascending-size row with pan-settle and right-to-left glow ignition"
+  },
+  {
+   "name": "staggered-reveal",
+   "purpose": "Utility: 33ms list stagger with opacity + 9px rise"
+  },
+  {
+   "name": "glow-ignite",
+   "purpose": "Utility: animate --glow-intensity 0->1 with stagger"
+  },
+  {
+   "name": "speed-ramp-shot",
+   "purpose": "Hero camera wrapper: exp-out enter, drift, zoom-into-cut"
+  }
+ ],
+ "reference_images": [
+  "work/s05-device-continuum/ref/ref_create_solo_f040.png",
+  "work/s05-device-continuum/ref/ref_create_entrance_seq.png",
+  "work/s05-device-continuum/ref/ref_watch_solo_f068.png",
+  "work/s05-device-continuum/ref/ref_packing_solo_f095.png",
+  "work/s05-device-continuum/ref/ref_handoff_and_pan_strip.png",
+  "work/s05-device-continuum/ref/ref_lineup_final_f172.png",
+  "work/s05-device-continuum/ref/ref_lineup_small_items_2x.png",
+  "work/s05-device-continuum/ref/ref_phone_lineup_f172.png"
+ ]
+}

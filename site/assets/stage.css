@@ -1,0 +1,87 @@
+/* stage.css — chrome and letterboxing for scene pages (site/scenes/*.html). */
+html, body.ge-stage-page { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body.ge-stage-page { font-family: 'Google Sans Flex', 'Inter Tight', Inter, system-ui, sans-serif; color: #EDEDF2; }
+.ge-stage-host { position: fixed; inset: 0; display: flex; flex-direction: column; background: #000; }
+/* embedded in a normal page: a responsive 16:9 box (+ chrome bar) instead of the full viewport */
+.ge-stage-host.is-embedded { position: relative; inset: auto; width: 100%; }
+.ge-stage-host.is-embedded .ge-stage-viewport { flex: none; aspect-ratio: 16 / 9; }
+.ge-stage-host.is-embedded:focus-visible { outline: 2px solid #7CC4FF; outline-offset: 2px; }
+.ge-stage-viewport { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.ge-stage-frame { position: relative; overflow: hidden; background: #000; }
+.ge-stage-root {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden;
+  transform-origin: 0 0; font-family: var(--ge-font-sans, 'Google Sans Flex', system-ui, sans-serif);
+  contain: layout paint;
+}
+.ge-stage-layer { position: absolute; inset: 0; overflow: hidden; }
+.ge-stage-layer.is-warming { pointer-events: none; }
+/* Determinism: nothing inside the stage may animate on its own. */
+.ge-stage-root *, .ge-stage-root *::before, .ge-stage-root *::after { transition: none !important; animation: none !important; }
+.ge-stage-canvas { pointer-events: none; }
+
+/* Notes page variant: <body class="ge-stage-page ge-stage-page--notes"> with the stage host first and a
+   notes/caption section after it. The stage fills the first viewport; the notes scroll below it.
+   With ?chrome=0 the stage still fills the viewport exactly (the scrollbar is hidden so it cannot
+   narrow the stage), so tools/compare.py output is identical to a plain stage page. */
+html:has(> body.ge-stage-page--notes), body.ge-stage-page.ge-stage-page--notes { height: auto; overflow: auto; }
+html:has(> body.ge-stage-page--notes .ge-stage-host.is-chromeless) { scrollbar-width: none; }
+html:has(> body.ge-stage-page--notes .ge-stage-host.is-chromeless)::-webkit-scrollbar { display: none; }
+body.ge-stage-page--notes > .ge-stage-host:not(.is-embedded) { position: relative; inset: auto; height: 100vh; height: 100svh; }
+/* phones: a 16:9 stage plus its control bar instead of a full-height letterbox, so the scene nav
+   and title are visible on load */
+@media (max-width: 600px) {
+  body.ge-stage-page--notes > .ge-stage-host:not(.is-embedded) { height: auto; }
+  body.ge-stage-page--notes > .ge-stage-host:not(.is-embedded) .ge-stage-viewport { flex: none; aspect-ratio: 16 / 9; }
+}
+/* Optional default styling for the notes block (scenes may use their own classes instead). */
+.ge-stage-notes {
+  max-width: 920px; margin: 0 auto; padding: 40px 24px 72px; color: #C9C9D3;
+  font: 400 15px/1.6 'Google Sans Flex', 'Inter Tight', Inter, system-ui, sans-serif;
+}
+.ge-stage-notes h1 { margin: 0 0 6px; font-size: 28px; font-weight: 500; color: #EDEDF2; letter-spacing: -0.01em; }
+.ge-stage-notes h2 { margin: 28px 0 8px; font-size: 17px; font-weight: 500; color: #EDEDF2; }
+.ge-stage-notes p { margin: 0 0 12px; }
+.ge-stage-notes ol { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 14px; }
+.ge-stage-notes li { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding-top: 14px; border-top: 1px solid #1E1E25; }
+.ge-stage-notes .tc { color: #8A8A96; font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 2px; }
+.ge-stage-notes b { color: #EDEDF2; font-weight: 500; }
+.ge-stage-notes code { font: 13px var(--ge-font-mono); color: #D7DAE6; }
+.ge-stage-notes .muted { color: #8A8A96; font-size: 13px; }
+.ge-stage-notes a { color: #9DB8FF; }
+@media (max-width: 640px) { .ge-stage-notes li { grid-template-columns: 1fr; gap: 4px; } }
+/* Code in scene notes: one monospace stack everywhere (energy.css --ge-font-mono). */
+body.ge-stage-page--notes :is(code, kbd, pre, samp) { font-family: var(--ge-font-mono); }
+/* Shared scene-page navigation (first block of every scene's notes). Colours come from the notes
+   block (links keep each scene's link colour); selectors are doubled so scene list styles do not leak in. */
+.ge-scene-nav { margin: 0 0 28px; padding: 0 0 16px; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); font: 400 14px/1.4 'Google Sans Flex', system-ui, sans-serif; }
+.ge-scene-nav p.ge-scene-nav__where { margin: 0 0 6px; font-size: 13px; font-variant-numeric: tabular-nums; opacity: 1; }
+.ge-scene-nav ul.ge-scene-nav__links { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0; padding: 0; list-style: none; }
+.ge-scene-nav .ge-scene-nav__links > li { display: block; margin: 0; padding: 0; border: 0; font-size: 14px; line-height: 1.4; }
+.ge-scene-nav .ge-scene-nav__links a { display: inline-flex; align-items: center; min-height: 32px; text-underline-offset: 3px; }
+
+.ge-stage-chrome {
+  flex: none; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 16px;
+  background: #0B0B0E; border-top: 1px solid #1C1C22; font-size: 13px; user-select: none;
+}
+.ge-stage-host.is-chromeless .ge-stage-chrome { display: none; }
+.ge-stage-btn {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  background: #1B1B21; color: #EDEDF2; cursor: pointer;
+}
+.ge-stage-btn:hover { background: #26262E; }
+.ge-stage-btn:focus-visible, .ge-stage-scrub:focus-visible { outline: 2px solid #7CC4FF; outline-offset: 2px; }
+.ge-stage-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.ge-stage-btn .i-pause { display: none; }
+.ge-stage-btn.is-playing .i-play { display: none; }
+.ge-stage-btn.is-playing .i-pause { display: inline; }
+.ge-stage-loop[aria-pressed='false'] { color: #6B6B76; }
+.ge-stage-time { display: flex; gap: 8px; align-items: baseline; min-width: 132px; font-variant-numeric: tabular-nums; }
+.ge-stage-time b { font-weight: 500; }
+.ge-stage-time i { font-style: normal; color: #9A9AA6; font-size: 12px; }
+.ge-stage-scrub { flex: 1; min-width: 80px; height: 32px; margin: 0; accent-color: #7CC4FF; cursor: pointer; } /* 32 px hit area, native thin track (WCAG 2.5.8) */
+.ge-stage-title { color: #8A8A96; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32vw; }
+.ge-stage-error {
+  position: absolute; left: 16px; top: 16px; z-index: 10; margin: 0; padding: 12px 14px; max-width: 70vw;
+  background: #2A0E12; color: #FFD7DB; border: 1px solid #6B1F29; border-radius: 10px; font: 13px/1.4 var(--ge-font-mono); white-space: pre-wrap;
+}
+@media (max-width: 640px) { .ge-stage-title { display: none; } .ge-stage-time { min-width: 0; } }

@@ -1,0 +1,48 @@
+/* _lab-css.css: layout for the energy.css component lab (dev page, not a stage scene).
+   Only page scaffolding lives here; every component style comes from energy.css. */
+
+html { background: #0C0C0E; color: #E6E6EA; }
+body.lab { margin: 0; font-family: var(--ge-font-sans); font-size: 14px; line-height: 1.5; }
+.lab-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.lab-head, .lab-sec { max-width: 1360px; margin: 0 auto; padding: 0 24px; }
+.lab-head { padding-top: 32px; padding-bottom: 8px; }
+.lab-head h1 { margin: 0 0 6px; font-size: 28px; font-weight: 500; }
+.lab-head p, .lab-sec > p { margin: 0 0 12px; color: #A4A4AC; max-width: 90ch; }
+.lab-head code { font-size: 12.5px; color: #CFCFD6; }
+.lab-head nav { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; }
+.lab-head nav a { color: #9EC3FF; text-decoration: none; }
+.lab-sec { padding-top: 28px; scroll-margin-top: 12px; }
+.lab-sec > h2 { margin: 0 0 2px; font-size: 18px; font-weight: 500; }
+.lab-row { display: flex; flex-wrap: wrap; gap: 1px; background: #26262B; border: 1px solid #26262B; border-radius: 16px; overflow: hidden; }
+
+.lab-tile { position: relative; flex: 1 1 300px; min-width: 0; margin: 0; display: grid; grid-template-rows: 1fr auto; min-height: 220px; isolation: isolate; overflow: hidden; }
+.lab-tile--tall { min-height: 330px; }
+.lab-tile--device { min-height: 520px; }
+.lab-tile--bubbles { flex-basis: 400px; }
+.lab-stage { position: relative; display: grid; place-items: center; padding: 24px 16px 8px; min-width: 0; }
+.lab-tile figcaption { padding: 6px 12px 10px; font: 500 11.5px/1.3 var(--ge-font-sans); color: var(--ge-ink-3); }
+
+.lab-z15 { zoom: 1.5; }
+.lab-z2 { zoom: 2; }
+
+/* F9 demo ground: coloured blobs behind the glass tile */
+.lab-glass-scene { position: relative; width: 260px; height: 150px; }
+.lab-blob { position: absolute; border-radius: 50%; filter: blur(2px); }
+
+/* H6 demo: a small phone-shaped host */
+.lab-phone { position: relative; width: 200px; height: 300px; border-radius: 22px; overflow: hidden; }
+
+/* K15 demo host */
+.lab-cursors { position: relative; width: 170px; height: 60px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ge-line); }
+
+/* H1 dp device at half scale: the host reserves the scaled box, the device keeps its dp size */
+.lab-dp { position: relative; width: 217px; height: 473px; }
+.lab-dp > .ge-device { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+@media (max-width: 520px) {
+  .lab-head, .lab-sec { padding-left: 12px; padding-right: 12px; }
+  .lab-tile { flex-basis: 100%; }
+  .lab-z15 { zoom: 1.25; }
+  .lab-z2 { zoom: 1.6; }
+  .lab-tile--bubbles .ge-action-bubbles { zoom: 0.85; }
+}
