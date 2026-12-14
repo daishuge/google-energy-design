@@ -105,3 +105,7 @@ This is an independent study. It is not affiliated with, sponsored by or endorse
 Energy 是对一支 50 秒 AI 产品宣传片设计语言的非官方研究：按 60 fps 逐帧测量，用 HTML、CSS 和 canvas 从零重建每个镜头，并把规则整理成一个可以直接给编码 agent 使用的 skill。与 Google 无关联，不含 Google 标志、商标或影片画面。
 
 安装：把 `skill/google-energy-design` 复制到 `~/.claude/skills/`（Claude Code）或 `~/.codex/skills/`（Codex）；其他 agent 让它先读 `SKILL.md`。本地预览：`python tools/serve.py 8000`。
+
+
+## 推广
+linux.do
